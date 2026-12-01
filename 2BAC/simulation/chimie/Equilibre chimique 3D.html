@@ -1,0 +1,829 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Équilibre chimique 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout concept: a lab bench. Two lenses side by side (macro beaker, micro box), equation and live explanation under them, a tabbed worksheet beside them. */
+:root{
+  --bg:#e9eff2; --panel:#ffffff; --ink:#10242c; --muted:#4f646d; --line:#c9d6db;
+  --accent:#0b66a8; --accent-ink:#ffffff; --stage:#d7e4ea; --stage2:#f3f8fa; --micro:#0b1822; --micro2:#15303f;
+  --ahc:#8a5cf5; --ac:#14a273; --hc:#ef6a2c; --wc:#6fb8f2; --nac:#9aa5ad;
+  --fwd:#b57600; --rev:#c42a63; --ok:#17783f; --bad:#b3261e;
+  --shadow:0 1px 2px rgba(10,30,40,.08),0 10px 28px rgba(10,30,40,.07);
+  --fs:1;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1318; --panel:#122029; --ink:#e6f0f3; --muted:#9db2bb; --line:#27414d;
+  --accent:#5db6f2; --accent-ink:#03202f; --stage:#0e1c24; --stage2:#17313d;
+  --fwd:#f2b01e; --rev:#ff6b9d; --ok:#4ad28a; --bad:#ff8a80; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0a1318; --panel:#122029; --ink:#e6f0f3; --muted:#9db2bb; --line:#27414d;
+  --accent:#5db6f2; --accent-ink:#03202f; --stage:#0e1c24; --stage2:#17313d;
+  --fwd:#f2b01e; --rev:#ff6b9d; --ok:#4ad28a; --bad:#ff8a80; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35); color-scheme:dark;}
+/* Teacher mode: stronger contrast for a projector */
+.app.prof{--fs:1.3;--bg:#ffffff;--panel:#ffffff;--ink:#000000;--muted:#1b1b1b;--line:#000000;--accent:#0043a8;--accent-ink:#fff;--stage:#e8eef2;--stage2:#ffffff;--fwd:#7a4a00;--rev:#a3003f;--ok:#005c26;--bad:#a30000}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .app.prof{--bg:#000;--panel:#000;--ink:#fff;--muted:#eee;--line:#fff;--accent:#ffd60a;--accent-ink:#000;--stage:#04101a;--stage2:#0a2434;--fwd:#ffd60a;--rev:#ff7ab0;--ok:#5dff9a;--bad:#ff9a90}}
+:root[data-theme="dark"] .app.prof{--bg:#000;--panel:#000;--ink:#fff;--muted:#eee;--line:#fff;--accent:#ffd60a;--accent-ink:#000;--stage:#04101a;--stage2:#0a2434;--fwd:#ffd60a;--rev:#ff7ab0;--ok:#5dff9a;--bad:#ff9a90}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 28px}
+.app{font-size:calc(15px*var(--fs));line-height:1.55;max-width:1500px;margin:0 auto;background:var(--bg);color:var(--ink)}
+h1,h2,h3,h4{margin:0;line-height:1.25;text-wrap:balance}
+.lt{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.rt{direction:rtl;unicode-bidi:isolate;display:inline-block}
+.chem{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.sep{opacity:.45;margin-inline:.2em}
+.math{font-family:"STIX Two Text","Times New Roman",serif;font-size:1.08em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+sub,sup{line-height:0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin-inline:.25em;font-size:.95em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em .1em}
+.frac>span:last-child{padding:.1em .3em 0}
+
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-block:6px 14px}
+.brand h1{font-size:1.45em;font-weight:700}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.9em}
+.topbtns{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:.45em .9em;cursor:pointer;font-weight:500;min-height:2.4em}
+.btn:hover{border-color:var(--accent)}
+.btn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.fwd{border-color:var(--fwd)}.btn.rev{border-color:var(--rev)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25.5em);gap:16px;align-items:start}
+.stage,.panel{min-width:0}
+.views{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:10px;height:clamp(340px,52vh,520px)}
+.view{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);min-width:0}
+.view canvas{width:100%;height:100%;display:block;cursor:grab}
+.view canvas:active{cursor:grabbing}
+.view.macro{background:linear-gradient(180deg,var(--stage2),var(--stage))}
+.view.micro{background:radial-gradient(120% 100% at 50% 40%,var(--micro2),var(--micro));color:#eaf3f7}
+.vtag{position:absolute;top:8px;inset-inline-start:10px;font-size:.78em;font-weight:600;letter-spacing:.04em;padding:.2em .6em;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;pointer-events:none}
+.zoom{position:absolute;bottom:8px;inset-inline-end:8px;display:flex;gap:4px}
+.zoom button{width:2em;height:2em;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;font-size:1em}
+.hud{position:absolute;top:36px;inset-inline-start:8px;display:grid;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.45em .7em;font-size:.86em;box-shadow:var(--shadow);pointer-events:none}
+.hud div{display:flex;justify-content:space-between;gap:1em}
+.hud b{font-family:"IBM Plex Mono",monospace;font-weight:600;font-variant-numeric:tabular-nums}
+.app.prof .hud{font-size:1.15em}
+.legend{position:absolute;bottom:8px;inset-inline-start:8px;display:grid;gap:2px;font-size:.78em;background:rgba(0,0,0,.5);padding:.4em .6em;border-radius:8px;pointer-events:none}
+.legend i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-inline-end:.4em;vertical-align:-1px}
+.legend b{font-family:"IBM Plex Mono",monospace;float:inline-end;margin-inline-start:.8em}
+.rates{position:absolute;top:36px;inset-inline-end:8px;width:min(46%,12em);font-size:.78em;background:rgba(0,0,0,.5);padding:.45em .6em;border-radius:8px;pointer-events:none}
+.rates .bar{height:.55em;border-radius:4px;background:rgba(255,255,255,.14);margin:.15em 0 .4em;overflow:hidden}
+.rates .bar span{display:block;height:100%}
+.rates .lbl{display:flex;justify-content:space-between;gap:.5em}
+.rates .eq{margin-top:.2em;font-weight:600;color:#9be7b5}
+
+.eqbar{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.7em 1em;display:flex;flex-wrap:wrap;gap:.6em 1.4em;align-items:center;justify-content:space-between}
+.eqbar .eqn{font-size:1.25em}
+.arr{margin-inline:.35em;font-size:1.1em}
+.badge{display:inline-flex;align-items:center;gap:.4em;padding:.25em .8em;border-radius:99px;font-weight:600;font-size:.92em;border:1.5px solid currentColor}
+.badge.fwd{color:var(--fwd)}.badge.rev{color:var(--rev)}.badge.eq{color:var(--ok)}
+.explain{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8em 1em;box-shadow:var(--shadow)}
+.explain h3{font-size:1.02em;margin-bottom:.35em}
+.explain p{margin:.3em 0;max-width:70ch}
+details{margin-top:.5em;border-top:1px solid var(--line);padding-top:.45em}
+summary{cursor:pointer;font-weight:600}
+details p{margin:.4em 0 .2em}
+.charts{margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.6em .7em;min-width:0}
+.chartbox h4{font-size:.9em;margin-bottom:.3em;color:var(--muted);font-weight:600}
+.chartbox canvas{width:100%;height:190px;display:block}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tabs button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:.7em .9em;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabbody{padding:.9em 1em 1.1em;display:grid;gap:1em}
+.sec{display:grid;gap:.55em;min-width:0}
+.sec>h3{font-size:1em;color:var(--accent)}
+.row{display:grid;gap:.25em}
+.row label{display:flex;justify-content:space-between;gap:.6em;font-weight:500;font-size:.92em}
+.row output{font-family:"IBM Plex Mono",monospace;font-size:.95em}
+select{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:.45em .6em;width:100%}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.chips,.btns{display:flex;flex-wrap:wrap;gap:.4em}
+.note{font-size:.88em;color:var(--muted);margin:0}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86em}
+th,td{padding:.4em .55em;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--stage);font-weight:600}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+tr.click{cursor:pointer}
+.gauge{position:relative;height:2.2em;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--fwd) 30%,transparent),color-mix(in srgb,var(--ok) 30%,transparent) 50%,color-mix(in srgb,var(--rev) 30%,transparent));border:1px solid var(--line);direction:ltr}
+.gauge .k{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}
+.gauge .qm{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:var(--accent);border-radius:3px;transition:left .15s}
+.gauge .l{position:absolute;bottom:100%;font-size:.75em;color:var(--muted)}
+.cards{display:grid;gap:.5em}
+.ex{border:1px solid var(--line);border-radius:8px;padding:.5em .7em;display:grid;gap:.2em}
+.ex .t{font-size:.8em;color:var(--muted)}
+.bars{display:grid;gap:.4em}
+.bars .b{display:grid;grid-template-columns:5.5em 1fr 3.6em;gap:.5em;align-items:center;font-size:.88em}
+.bars .tr{height:.9em;background:var(--stage);border-radius:5px;overflow:hidden}
+.bars .tr span{display:block;height:100%;background:var(--accent);border-radius:5px}
+.bars .b.sel .tr span{background:var(--hc)}
+.q{display:grid;gap:.5em}
+.q .opt{text-align:start;display:block;width:100%}
+.q .opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.q .opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.fb{padding:.5em .7em;border-radius:8px;background:var(--stage);font-size:.92em}
+.canv{width:100%;height:210px;display:block}
+
+.dock{display:none}
+.app.prof .layout{grid-template-columns:minmax(0,1fr)}
+.app.prof .panel,.app.prof .explain{display:none}
+.app.prof .charts{display:none}
+.app.prof.showcharts .charts{display:grid}
+.app.prof .views{height:clamp(380px,66vh,760px)}
+.app.prof .dock{display:flex;flex-wrap:wrap;gap:.6em 1em;align-items:end;margin-top:10px;padding:.7em .9em;background:var(--panel);border:2px solid var(--line);border-radius:12px}
+.app.prof .dock .row{min-width:11em;flex:1 1 11em}
+.app.prof .eqbar{border-width:2px}
+.app.prof .eqbar .eqn{font-size:1.5em}
+.app.prof .view{border-width:2px}
+.app.prof .btn{border-width:2px}
+
+@media (max-width:1040px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.views{grid-template-columns:minmax(0,1fr);height:auto}.view{height:340px}.charts{grid-template-columns:minmax(0,1fr)}.app.prof .views{height:auto}.app.prof .view{height:46vh}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="app" class="app" dir="rtl" lang="ar">
+  <header class="top">
+    <div class="brand"><h1 id="appTitle"></h1><p id="appSub"></p></div>
+    <div class="topbtns">
+      <button class="btn" id="bLang" data-act="lang"></button>
+      <button class="btn" id="bProf" data-act="prof" aria-pressed="false"></button>
+      <button class="btn" id="bTheme" data-act="theme"></button>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="stage">
+      <div class="views">
+        <div class="view macro">
+          <canvas id="cMacro" aria-label="Macroscopic view"></canvas>
+          <span class="vtag" id="tagMacro"></span>
+          <div class="hud" id="hud"></div>
+          <div class="zoom"><button data-act="zoom" data-v="macro" data-d="-1" aria-label="Zoom in">+</button><button data-act="zoom" data-v="macro" data-d="1" aria-label="Zoom out">−</button></div>
+        </div>
+        <div class="view micro">
+          <canvas id="cMicro" aria-label="Microscopic view"></canvas>
+          <span class="vtag" id="tagMicro"></span>
+          <div class="rates" id="rates"></div>
+          <div class="legend" id="legend"></div>
+          <div class="zoom"><button data-act="zoom" data-v="micro" data-d="-1" aria-label="Zoom in">+</button><button data-act="zoom" data-v="micro" data-d="1" aria-label="Zoom out">−</button></div>
+        </div>
+      </div>
+      <div class="eqbar" id="eqbar"></div>
+      <div class="dock" id="dock"></div>
+      <div class="explain" id="explain"></div>
+      <div class="charts">
+        <div class="chartbox"><h4 id="h4c1"></h4><canvas id="ch1"></canvas></div>
+        <div class="chartbox"><h4 id="h4c2"></h4><canvas id="ch2"></canvas></div>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="tabbody" id="tabbody"></div>
+    </aside>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var app=$('#app');
+var clamp=function(x,a,b){return Math.max(a,Math.min(b,x))};
+
+/* ============ DATA ============ */
+var ACIDS=[
+ {id:'hcl',  nm:['حمض الكلوريدريك','Acide chlorhydrique'],AH:'HCl',A:'Cl<sup>−</sup>',salt:'NaCl',K25:2e6,lamA:7.63,strong:true,dH:0},
+ {id:'hcooh',nm:['حمض الميثانويك','Acide méthanoïque'],AH:'HCOOH',A:'HCOO<sup>−</sup>',salt:'HCOONa',K25:1.8e-4,lamA:5.46,dH:1e4},
+ {id:'ch3cooh',nm:['حمض الإيثانويك','Acide éthanoïque'],AH:'CH<sub>3</sub>COOH',A:'CH<sub>3</sub>COO<sup>−</sup>',salt:'CH<sub>3</sub>COONa',K25:1.8e-5,lamA:4.09,dH:1e4},
+ {id:'c2h5cooh',nm:['حمض البروبانويك','Acide propanoïque'],AH:'C<sub>2</sub>H<sub>5</sub>COOH',A:'C<sub>2</sub>H<sub>5</sub>COO<sup>−</sup>',salt:'C<sub>2</sub>H<sub>5</sub>COONa',K25:1.3e-5,lamA:3.58,dH:1e4},
+ {id:'c6h5cooh',nm:['حمض البنزويك','Acide benzoïque'],AH:'C<sub>6</sub>H<sub>5</sub>COOH',A:'C<sub>6</sub>H<sub>5</sub>COO<sup>−</sup>',salt:'C<sub>6</sub>H<sub>5</sub>COONa',K25:6.4e-5,lamA:3.23,dH:1e4}
+];
+var LAM_H=35.0, LAM_NA=5.01; /* mS·m²·mol⁻¹ at 25 °C */
+function acidById(id){for(var i=0;i<ACIDS.length;i++)if(ACIDS[i].id===id)return ACIDS[i];return ACIDS[2]}
+function Kof(a,T){if(a.strong)return a.K25;return a.K25*Math.exp(a.dH/8.314*(1/298.15-1/(273.15+T)))}
+function yEq(AH0,A0,H0,K){var b=A0+H0+K,c=A0*H0-K*AH0;return -2*c/(b+Math.sqrt(b*b-4*c))}
+function lamFac(T){return 1+0.02*(T-25)}
+function sigmaOf(H,A,Na,a,T){return 1000*lamFac(T)*(LAM_H*H+a.lamA*A+LAM_NA*Na)}
+function xEqPure(C,K){return yEq(C,0,0,K)}
+
+/* ============ STATE ============ */
+var S={lang:'ar',prof:false,tab:'exp',acidId:'ch3cooh',C:0.05,V:250,T:25,playing:true,slow:false,showCharts:false,
+ t:0,AH:0.05,A:0,H:0,Na:0,K:1.8e-5,k1:1,k2:1,sc:3,C0:0.05,stage:null,hist:[],marks:[],lastS:0,vmax:1e-9,pending:0,carryA:0,carryN:0,quiz:{i:0,score:0,ans:null,done:false}};
+function acid(){return acidById(S.acidId)}
+
+function resetSim(){
+  var a=acid();S.C0=S.C;S.K=Kof(a,S.T);
+  var xe=xEqPure(S.C,S.K);S.k1=0.6/(1+2*xe/S.K);S.k2=S.k1/S.K;
+  S.AH=S.C;S.A=0;S.H=0;S.Na=0;S.t=0;S.hist=[];S.marks=[];S.lastS=-1;S.vmax=1e-9;S.pending=0;
+  S.stage={AH0:S.C,A0:0,H0:0,t0:0,add:false};S.sc=150/S.C;
+  sample();microReset();
+}
+function rates(){return {v1:S.k1*S.AH,v2:S.k2*S.A*S.H}}
+function f3(u,o){var v1=S.k1*u[0],v2=S.k2*u[1]*u[2];o[0]=-v1+v2;o[1]=v1-v2;o[2]=v1-v2}
+function stepSim(dt){
+  var lam=S.k1+S.k2*(S.A+S.H),hmax=Math.min(0.02,0.25/Math.max(lam,1e-6)),n=Math.min(600,Math.ceil(dt/hmax)),h=dt/n;
+  var u=[S.AH,S.A,S.H],k1=[0,0,0],k2=[0,0,0],k3=[0,0,0],k4=[0,0,0],t=[0,0,0];
+  for(var i=0;i<n;i++){
+    f3(u,k1);for(var j=0;j<3;j++)t[j]=u[j]+0.5*h*k1[j];
+    f3(t,k2);for(j=0;j<3;j++)t[j]=u[j]+0.5*h*k2[j];
+    f3(t,k3);for(j=0;j<3;j++)t[j]=u[j]+h*k3[j];
+    f3(t,k4);for(j=0;j<3;j++)u[j]=Math.max(0,u[j]+h/6*(k1[j]+2*k2[j]+2*k3[j]+k4[j]));
+  }
+  S.AH=u[0];S.A=u[1];S.H=u[2];S.t+=dt;
+  var r=rates();S.vmax=Math.max(S.vmax,r.v1,r.v2);
+  if(S.t-S.lastS>=0.1){sample()}
+}
+function sample(){var r=rates();S.lastS=S.t;S.hist.push({t:S.t,AH:S.AH,A:S.A,H:S.H,v1:r.v1,v2:r.v2});if(S.hist.length>2500)S.hist.shift()}
+function derived(){
+  var r=rates(),Hd=Math.max(S.H,1e-7),pH=-Math.log10(Hd),Qr=S.AH>1e-12?S.A*S.H/S.AH:0;
+  var st=S.stage,y=yEq(st.AH0,st.A0,st.H0,S.K),xmax=st.AH0;
+  var dir=Qr<S.K*0.99?'fwd':(Qr>S.K*1.01?'rev':'eq');
+  var eq=Math.abs(r.v1-r.v2)<=0.01*Math.max(r.v1,r.v2,1e-15)&&S.t>0.05;
+  if(eq)dir='eq';
+  var tau=(!st.add&&S.C0>0)?(y/xmax):null;
+  return {r:r,Hd:Hd,pH:pH,Qr:Qr,y:y,xmax:xmax,dir:dir,eq:eq,tau:tau,sig:sigmaOf(S.H,S.A,S.Na,acid(),S.T),xnow:S.H-st.H0};
+}
+
+/* ============ FORMAT ============ */
+function fmt(x,d){return x.toFixed(d).replace('.',',')}
+function fmtSci(x,d){if(d===undefined)d=1;if(!isFinite(x))return '∞';if(x===0)return '0';var e=Math.floor(Math.log10(Math.abs(x))),m=x/Math.pow(10,e),s=m.toFixed(d);if(parseFloat(s)>=10){e+=1;s=(m/10).toFixed(d)}return s.replace('.',',')+'·10<sup>'+(e<0?'−':'')+Math.abs(e)+'</sup>'}
+function fmtN(x){if(x===0)return '0';var ax=Math.abs(x);if(ax>=0.1&&ax<1000)return fmt(x,ax>=10?1:2);return fmtSci(x,2)}
+function tx(ar,fr){return S.lang==='ar'?ar:fr}
+function BI(ar,fr){return S.lang==='ar'?ar+' <span class="sep">|</span> <span class="lt">'+fr+'</span>':fr+' <span class="sep">|</span> <span class="rt">'+ar+'</span>'}
+function chem(s){return '<span class="chem">'+s+'</span>'}
+function frac(n,d){return '<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>'}
+function eqHTML(a){return '<span class="math chem">'+a.AH+'<sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub><span class="arr">'+(a.strong?'→':'⇌')+'</span>'+a.A+'<sub>(aq)</sub> + H<sub>3</sub>O<sup>+</sup><sub>(aq)</sub></span>'}
+function QrExpr(a){return '<span class="math chem">Q<sub>r</sub> = '+frac('['+a.A+'] · [H<sub>3</sub>O<sup>+</sup>]','['+a.AH+']')+'</span>'}
+
+/* ============ THREE: views ============ */
+var V1,V2,microGroup,macro={},micro={};
+var THREE_OK=(typeof THREE!=='undefined');
+function mkView(cv,o,onDrag){
+  var r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var v={r:r,scene:new THREE.Scene(),cam:new THREE.PerspectiveCamera(o.fov,1,0.1,200),th:o.th,ph:o.ph,d:o.d,tgt:new THREE.Vector3(o.tgt[0],o.tgt[1],o.tgt[2]),drag:false,o:o};
+  cv.style.touchAction='pan-y';
+  cv.addEventListener('pointerdown',function(e){v.drag=true;v.lx=e.clientX;v.ly=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',function(e){if(!v.drag)return;var dx=e.clientX-v.lx,dy=e.clientY-v.ly;v.lx=e.clientX;v.ly=e.clientY;onDrag(v,dx,dy)});
+  var up=function(){v.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();v.d=clamp(v.d*(1+e.deltaY*0.002),o.dmin,o.dmax)},{passive:false});
+  return v;
+}
+function placeCam(v){var c=v.cam;c.position.set(v.tgt.x+v.d*Math.sin(v.th)*Math.cos(v.ph),v.tgt.y+v.d*Math.sin(v.ph),v.tgt.z+v.d*Math.cos(v.th)*Math.cos(v.ph));c.lookAt(v.tgt)}
+function sizeView(v,el){var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;if(v.w!==w||v.h!==h){v.w=w;v.h=h;v.r.setSize(w,h,false);v.cam.aspect=w/h;v.cam.updateProjectionMatrix()}}
+
+function phColor(pH){
+  var st=[[1,0xe03a2f],[2.5,0xf27b21],[4,0xf6c026],[5.5,0xc6d84a],[7,0x58b878],[9,0x33a7a0],[12,0x3b7fd6]];
+  if(pH<=st[0][0])return new THREE.Color(st[0][1]);
+  for(var i=1;i<st.length;i++){if(pH<=st[i][0]){var t=(pH-st[i-1][0])/(st[i][0]-st[i-1][0]);return new THREE.Color(st[i-1][1]).lerp(new THREE.Color(st[i][1]),t)}}
+  return new THREE.Color(st[st.length-1][1]);
+}
+function texPlane(w,h,cw,ch){var c=document.createElement('canvas');c.width=cw;c.height=ch;var t=new THREE.CanvasTexture(c);var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));return {mesh:m,ctx:c.getContext('2d'),tex:t,w:cw,h:ch,last:''}}
+function drawScreen(s,title,val,unit,col){
+  var g=s.ctx;g.fillStyle='#06140d';g.fillRect(0,0,s.w,s.h);g.fillStyle=col;g.textBaseline='alphabetic';
+  g.font='600 26px monospace';g.textAlign='left';g.fillText(title,14,34);
+  g.font='700 78px monospace';g.textAlign='center';g.fillText(val,s.w/2,s.h*0.72);
+  g.font='600 24px monospace';g.textAlign='right';g.fillText(unit,s.w-14,s.h-14);
+  s.tex.needsUpdate=true;
+}
+function labelPlane(w,h,text){var s=texPlane(w,h,256,64),g=s.ctx;g.fillStyle='#e8eef2';g.fillRect(0,0,256,64);g.fillStyle='#10242c';g.font='700 30px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,34);s.tex.needsUpdate=true;return s.mesh}
+
+function buildMacro(){
+  var sc=V1.scene;
+  sc.add(new THREE.AmbientLight(0xffffff,0.8));
+  var dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(5,10,8);sc.add(dl);
+  var pl=new THREE.PointLight(0x9fd0ff,0.5);pl.position.set(-6,5,-4);sc.add(pl);
+  var bench=new THREE.Mesh(new THREE.CylinderGeometry(7.6,7.6,0.3,64),new THREE.MeshPhongMaterial({color:0x8797a1,shininess:25}));bench.position.set(2.2,-0.15,0);sc.add(bench);
+  var glassMat=new THREE.MeshPhongMaterial({color:0xd5ecff,transparent:true,opacity:0.2,side:THREE.DoubleSide,shininess:120,depthWrite:false});
+  var glass=new THREE.Mesh(new THREE.CylinderGeometry(2,1.9,4.4,48,1,true),glassMat);glass.position.y=2.2;glass.renderOrder=3;sc.add(glass);
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(2,0.05,8,48),new THREE.MeshPhongMaterial({color:0xe9f5ff,transparent:true,opacity:0.6}));rim.rotation.x=Math.PI/2;rim.position.y=4.4;sc.add(rim);
+  var base=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.9,0.12,48),glassMat);base.position.y=0.06;sc.add(base);
+  for(var k=1;k<=3;k++){var gr=new THREE.Mesh(new THREE.TorusGeometry(1.97,0.012,4,48),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.7}));gr.rotation.x=Math.PI/2;gr.position.y=k*1.1;sc.add(gr)}
+  macro.liqMat=new THREE.MeshPhongMaterial({color:0xf6c026,transparent:true,opacity:0.8,shininess:60});
+  macro.liq=new THREE.Mesh(new THREE.CylinderGeometry(1.86,1.86,1,48),macro.liqMat);sc.add(macro.liq);
+  // stand with two arms
+  var metal=new THREE.MeshPhongMaterial({color:0x56626b,shininess:70});
+  var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,8,12),metal);pole.position.set(-3.4,4,-1.2);sc.add(pole);
+  var pb=new THREE.Mesh(new THREE.CylinderGeometry(0.9,0.9,0.14,24),metal);pb.position.set(-3.4,0.07,-1.2);sc.add(pb);
+  var arm=function(y,len){var a=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,len,10),metal);a.rotation.z=Math.PI/2;a.position.set(-3.4+len/2,y,-1.2);sc.add(a)};
+  arm(7,3.4);
+  // electrodes
+  var elec=function(x,z,col,len,r){var e=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,16),new THREE.MeshPhongMaterial({color:col,transparent:true,opacity:0.92,shininess:90}));e.position.set(x,6.9-len/2+0.0,z);sc.add(e);var t=new THREE.Mesh(new THREE.CylinderGeometry(r*1.5,r*1.5,0.5,16),new THREE.MeshPhongMaterial({color:0x222c33}));t.position.set(x,6.9+0.1,z);sc.add(t);return e};
+  var arm2=function(x,z){var c=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,Math.hypot(x+3.4,z+1.2),8),metal);c.position.set((x-3.4)/2,7,(z-1.2)/2);c.rotation.z=Math.PI/2;/*unused*/};
+  elec(-0.9,0.2,0x9ad0ff,6.4,0.1);
+  var cond=elec(0.9,0.3,0xc8cfd4,6.2,0.12);
+  var plates=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.45,0.08),new THREE.MeshPhongMaterial({color:0xf1f3f5,shininess:150}));plates.position.set(0.9,0.75,0.3);sc.add(plates);
+  // bridges from the arm to each electrode
+  var br=function(x,z){var l=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.12,Math.abs(z+1.2)+0.1),metal);l.position.set(x,7,(z-1.2)/2);sc.add(l)};br(-0.9,0.2);br(0.9,0.3);
+  // meters
+  function meter(x,z,name,accent){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=-0.35;
+    var body=new THREE.Mesh(new THREE.BoxGeometry(1.9,2.1,0.9),new THREE.MeshPhongMaterial({color:0x2e3d47,shininess:40}));body.position.y=1.05;g.add(body);
+    var scr=texPlane(1.6,0.8,320,160);scr.mesh.position.set(0,1.55,0.46);g.add(scr.mesh);
+    var lb=labelPlane(1.6,0.4,name);lb.position.set(0,0.78,0.46);g.add(lb);
+    for(var i=0;i<3;i++){var kb=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.1,16),new THREE.MeshPhongMaterial({color:i==1?accent:0x99a5ad}));kb.rotation.x=Math.PI/2;kb.position.set(-0.5+i*0.5,0.32,0.5);g.add(kb)}
+    sc.add(g);return {g:g,scr:scr};
+  }
+  macro.mPH=meter(3.7,-0.6,'pH-mètre',0x3ddc84);macro.mCond=meter(5.7,0.6,'Conductimètre',0x4aa8ff);
+  var wire=function(from,to,col){var cu=new THREE.QuadraticBezierCurve3(from,new THREE.Vector3((from.x+to.x)/2,from.y+1.8,(from.z+to.z)/2),to);var tb=new THREE.Mesh(new THREE.TubeGeometry(cu,24,0.03,6,false),new THREE.MeshPhongMaterial({color:col}));sc.add(tb)};
+  wire(new THREE.Vector3(-0.9,7.2,0.2),new THREE.Vector3(3.55,2.1,-0.5),0xd33);
+  wire(new THREE.Vector3(0.9,7.2,0.3),new THREE.Vector3(5.45,2.1,0.7),0x222);
+  // dropper
+  var dg=new THREE.Group();dg.position.set(0,0,-0.7);
+  var tube=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.17,1.6,14),new THREE.MeshPhongMaterial({color:0xdff1ff,transparent:true,opacity:0.55}));tube.position.y=6.4;dg.add(tube);
+  var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.34,16,12),new THREE.MeshPhongMaterial({color:0xc0392b}));bulb.scale.y=1.5;bulb.position.y=7.5;dg.add(bulb);
+  sc.add(dg);macro.tip=new THREE.Vector3(0,5.5,-0.7);
+  macro.fall=[];macro.rip=[];
+  macro.dropGeo=new THREE.SphereGeometry(0.1,10,8);macro.cubeGeo=new THREE.BoxGeometry(0.16,0.16,0.16);
+  macro.dropMat=new THREE.MeshPhongMaterial({color:0xfff3c4,shininess:100});macro.cubeMat=new THREE.MeshPhongMaterial({color:0xffffff});
+  macro.ph={};
+}
+function liquidTop(){return 0.12+(1.4+2.2*(S.V-50)/450)}
+function updateMacro(d,dt,real){
+  var h=liquidTop()-0.12;macro.liq.scale.y=h;macro.liq.position.y=0.12+h/2;
+  macro.liqMat.color.copy(phColor(d.pH));
+  // instrument screens
+  var s1=fmt(d.pH,2),s2=fmt(d.sig,d.sig>=100?0:2);
+  if(macro.mPH.scr.last!==s1){macro.mPH.scr.last=s1;drawScreen(macro.mPH.scr,'pH',s1,'',"#52ff9a")}
+  if(macro.mCond.scr.last!==s2){macro.mCond.scr.last=s2;drawScreen(macro.mCond.scr,'σ',s2,'mS/m',"#6cc2ff")}
+  // falling drops / cubes
+  for(var i=macro.fall.length-1;i>=0;i--){
+    var f=macro.fall[i];
+    if(f.delay>0){f.delay-=real;continue}
+    if(!f.mesh.visible){f.mesh.visible=true}
+    f.vy-=9*real;f.mesh.position.y+=f.vy*real;if(f.cube){f.mesh.rotation.x+=real*5;f.mesh.rotation.y+=real*4}
+    if(f.mesh.position.y<=liquidTop()){
+      V1.scene.remove(f.mesh);macro.fall.splice(i,1);f.hit();
+      var rg=new THREE.Mesh(new THREE.RingGeometry(0.1,0.16,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.7,side:THREE.DoubleSide}));
+      rg.rotation.x=-Math.PI/2;rg.position.set(f.mesh.position.x,liquidTop()+0.01,f.mesh.position.z);rg.userData.age=0;V1.scene.add(rg);macro.rip.push(rg);
+    }
+  }
+  for(i=macro.rip.length-1;i>=0;i--){var rp=macro.rip[i];rp.userData.age+=real;var a=rp.userData.age;rp.scale.setScalar(1+a*9);rp.material.opacity=Math.max(0,0.7-a*1.4);if(a>0.5){V1.scene.remove(rp);macro.rip.splice(i,1)}}
+}
+function spawnAdd(kind){
+  var a=acid(),total=(kind==='acid'?0.6:0.5)*S.C0;
+  if(S.AH+S.A>0.45)return;
+  var n=5;S.pending+=n;S.marks.push({t:S.t,kind:kind});
+  for(var i=0;i<n;i++){(function(i){
+    var cube=kind==='salt',m=new THREE.Mesh(cube?macro.cubeGeo:macro.dropGeo,cube?macro.cubeMat:macro.dropMat);
+    m.position.set(macro.tip.x+(Math.random()-0.5)*0.3,macro.tip.y+(cube?0.9:0),macro.tip.z+(Math.random()-0.5)*0.3);m.visible=false;V1.scene.add(m);
+    macro.fall.push({mesh:m,vy:0,delay:i*0.22,cube:cube,hit:function(){
+      var dose=total/n;
+      if(kind==='acid'){S.AH+=dose;S.carryA+=dose*S.sc;var k=Math.floor(S.carryA);S.carryA-=k;microAdd(1,k)}
+      else{S.A+=dose;S.Na+=dose;S.carryN+=dose*S.sc;var k2=Math.floor(S.carryN);S.carryN-=k2;microAdd(2,k2);microAdd(4,k2)}
+      S.pending--;if(S.pending<=0){S.pending=0;S.stage={AH0:S.AH,A0:S.A,H0:S.H,t0:S.t,add:true};S.vmax=Math.max(S.vmax,rates().v1,rates().v2);}
+    }});
+  })(i)}
+}
+
+/* ============ MICRO ============ */
+var MAXP=480,PX=new Float32Array(MAXP*3),PV=new Float32Array(MAXP*3),PT=new Uint8Array(MAXP),PB=new Uint8Array(MAXP);
+var pairs=[],protons=[],BOX=3.6;
+var CNT={1:0,2:0,3:0,4:0};
+function buildMicro(){
+  var g=new THREE.Group();V2.scene.add(g);microGroup=g;
+  V2.scene.add(new THREE.AmbientLight(0xffffff,0.75));var dl=new THREE.DirectionalLight(0xffffff,0.9);dl.position.set(4,8,10);V2.scene.add(dl);
+  var box=new THREE.Mesh(new THREE.BoxGeometry(8,8,8),new THREE.MeshBasicMaterial({color:0x6fb8f2,transparent:true,opacity:0.05,side:THREE.DoubleSide,depthWrite:false}));g.add(box);
+  g.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(8,8,8)),new THREE.LineBasicMaterial({color:0x8fd0ff,transparent:true,opacity:0.6})));
+  var sph=function(r){return new THREE.SphereGeometry(r,16,12)};
+  var mat=function(c,o){return new THREE.MeshPhongMaterial({color:c,shininess:70,transparent:o!==undefined,opacity:o===undefined?1:o})};
+  function im(geo,m,n){var x=new THREE.InstancedMesh(geo,m,n);x.instanceMatrix.setUsage(THREE.DynamicDrawUsage);x.count=0;x.frustumCulled=false;g.add(x);return x}
+  micro.AH=im(sph(0.46),mat(0x8a5cf5),MAXP);micro.AHd=im(sph(0.2),mat(0xffffff),MAXP);
+  micro.A=im(sph(0.46),mat(0x14a273),MAXP);micro.H=im(sph(0.34),mat(0xef6a2c),MAXP);micro.Na=im(sph(0.26),mat(0x9aa5ad),MAXP);
+  micro.halo=im(sph(0.78),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.2,depthWrite:false}),MAXP);
+  micro.W=im(sph(0.11),mat(0x6fb8f2,0.55),260);micro.W.count=260;
+  micro.wb=[];for(var i=0;i<260;i++)micro.wb.push([(Math.random()-0.5)*7.6,(Math.random()-0.5)*7.6,(Math.random()-0.5)*7.6,Math.random()*6.28]);
+  micro.m4=new THREE.Matrix4();
+  for(i=0;i<36;i++){var p=new THREE.Mesh(sph(0.17),new THREE.MeshBasicMaterial({color:0xffffff}));p.visible=false;g.add(p);protons.push({m:p,used:false})}
+  micro.a1=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(-3.5,5.3,0),3,0xf2b01e,0.7,0.45);
+  micro.a2=new THREE.ArrowHelper(new THREE.Vector3(-1,0,0),new THREE.Vector3(3.5,6.2,0),3,0xff6b9d,0.7,0.45);
+  V2.scene.add(micro.a1);V2.scene.add(micro.a2);
+}
+function microReset(){
+  if(!micro.AH)return;
+  PT.fill(0);PB.fill(0);pairs.length=0;for(var i=0;i<protons.length;i++){protons[i].used=false;protons[i].m.visible=false}
+  microAdd(1,150);
+}
+function microAdd(type,n){
+  var c=0;for(var i=0;i<MAXP&&c<n;i++){if(PT[i]===0){PT[i]=type;PB[i]=0;for(var k=0;k<3;k++){PX[i*3+k]=(Math.random()-0.5)*(2*BOX-0.6);PV[i*3+k]=(Math.random()-0.5)*1.2}c++}}
+}
+function freeSlot(){for(var i=0;i<MAXP;i++)if(PT[i]===0)return i;return -1}
+function poisson(l){if(l<=0)return 0;if(l>25)return Math.max(0,Math.round(l+Math.sqrt(l)*(Math.random()+Math.random()+Math.random()-1.5)*2));var L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1}
+function pick(type){var c=[],i;for(i=0;i<MAXP;i++)if(PT[i]===type&&!PB[i])c.push(i);return c.length?c[(Math.random()*c.length)|0]:-1}
+function dist(i,j){var dx=PX[i*3]-PX[j*3],dy=PX[i*3+1]-PX[j*3+1],dz=PX[i*3+2]-PX[j*3+2];return Math.sqrt(dx*dx+dy*dy+dz*dz)}
+function takeProton(){for(var i=0;i<protons.length;i++)if(!protons[i].used){protons[i].used=true;protons[i].m.visible=true;return protons[i]}return null}
+function finishPair(p){
+  if(p.kind==='f'){PT[p.donor]=2;PT[p.acc]=3}else{PT[p.donor]=0;PT[p.acc]=1}
+  PB[p.donor]=0;PB[p.acc]=0;if(p.pr){p.pr.used=false;p.pr.m.visible=false}
+}
+function microForward(){
+  var d=pick(1);if(d<0)return;var r=freeSlot();if(r<0)return;
+  var dir=new THREE.Vector3(Math.random()-0.5,Math.random()-0.5,Math.random()-0.5).normalize().multiplyScalar(1.15);
+  PT[r]=6;PB[r]=1;for(var k=0;k<3;k++){PX[r*3+k]=clamp(PX[d*3+k]+[dir.x,dir.y,dir.z][k],-BOX,BOX);PV[r*3+k]=0}
+  PB[d]=1;var pr=pairs.length<14?takeProton():null;
+  var p={kind:'f',donor:d,acc:r,state:'arc',t:0,dur:0.7,pr:pr};
+  if(!pr){finishPair(p)}else pairs.push(p);
+}
+function microReverse(){
+  var a=pick(2);if(a<0)return;var best=-1,bd=1e9,i;
+  for(i=0;i<MAXP;i++)if(PT[i]===3&&!PB[i]){var dd=dist(a,i);if(dd<bd){bd=dd;best=i}}
+  if(best<0)return;PB[a]=1;PB[best]=1;var pr=pairs.length<14?takeProton():null;
+  var p={kind:'r',donor:best,acc:a,state:pr?'app':'arc',t:0,dur:0.6,age:0,pr:pr};
+  if(!pr){finishPair(p)}else pairs.push(p);
+}
+function updateMicro(dt,real,d){
+  var i,k,mdt=dt;
+  // events
+  if(mdt>0){
+    var n1=CNT[1],n2=CNT[2],n3=CNT[3];
+    var e1=poisson(S.k1*n1*mdt),e2=poisson((S.k2/S.sc)*n2*n3*mdt);
+    for(i=0;i<e1&&i<30;i++)microForward();
+    for(i=0;i<e2&&i<30;i++)microReverse();
+  }
+  // motion
+  for(i=0;i<MAXP;i++){
+    if(!PT[i])continue;
+    var b=i*3,still=PB[i]&&PT[i]===6;
+    if(!still&&mdt>0){
+      for(k=0;k<3;k++){
+        PV[b+k]+=(Math.random()-0.5)*9*mdt;PV[b+k]*=(1-1.2*mdt);
+        var vmax=PT[i]===4?1.5:1.1;PV[b+k]=clamp(PV[b+k],-vmax,vmax);
+        PX[b+k]+=PV[b+k]*mdt*(PB[i]?0.3:1);
+        if(PX[b+k]>BOX){PX[b+k]=BOX;PV[b+k]*=-1}else if(PX[b+k]<-BOX){PX[b+k]=-BOX;PV[b+k]*=-1}
+      }
+    }
+  }
+  // pairs
+  for(i=pairs.length-1;i>=0;i--){
+    var p=pairs[i];
+    if(mdt<=0)continue;
+    if(p.state==='app'){
+      p.age+=mdt;var a=p.acc,dn=p.donor,dd=dist(a,dn);
+      for(k=0;k<3;k++){var dx=(PX[a*3+k]-PX[dn*3+k]);PX[dn*3+k]+=dx*Math.min(1,2.2*mdt);PX[a*3+k]-=dx*Math.min(1,0.9*mdt)}
+      if(dd<1.3){p.state='arc';p.t=0}else if(p.age>6){PB[a]=0;PB[dn]=0;p.pr.used=false;p.pr.m.visible=false;pairs.splice(i,1)}
+    }else{
+      p.t+=mdt;var u=Math.min(1,p.t/p.dur),da=p.donor,ac=p.acc;
+      p.pr.m.position.set(PX[da*3]+(PX[ac*3]-PX[da*3])*u,PX[da*3+1]+(PX[ac*3+1]-PX[da*3+1])*u+Math.sin(Math.PI*u)*0.7,PX[da*3+2]+(PX[ac*3+2]-PX[da*3+2])*u);
+      if(u>=1){finishPair(p);pairs.splice(i,1)}
+    }
+  }
+  // instances
+  var c1=0,c2=0,c3=0,c4=0,ch=0,m4=micro.m4;
+  CNT[1]=0;CNT[2]=0;CNT[3]=0;CNT[4]=0;
+  for(i=0;i<MAXP;i++){
+    var t=PT[i];if(!t)continue;var x=PX[i*3],y=PX[i*3+1],z=PX[i*3+2];
+    if(t===1){CNT[1]++;m4.makeTranslation(x,y,z);micro.AH.setMatrixAt(c1,m4);m4.makeTranslation(x+0.36,y+0.3,z+0.18);micro.AHd.setMatrixAt(c1,m4);c1++}
+    else if(t===2){CNT[2]++;m4.makeTranslation(x,y,z);micro.A.setMatrixAt(c2++,m4)}
+    else if(t===3){CNT[3]++;m4.makeTranslation(x,y,z);micro.H.setMatrixAt(c3++,m4)}
+    else if(t===4){CNT[4]++;m4.makeTranslation(x,y,z);micro.Na.setMatrixAt(c4++,m4)}
+    if(PB[i]){m4.makeTranslation(x,y,z);micro.halo.setMatrixAt(ch++,m4)}
+  }
+  micro.AH.count=c1;micro.AHd.count=c1;micro.A.count=c2;micro.H.count=c3;micro.Na.count=c4;micro.halo.count=ch;
+  micro.AH.instanceMatrix.needsUpdate=micro.AHd.instanceMatrix.needsUpdate=micro.A.instanceMatrix.needsUpdate=micro.H.instanceMatrix.needsUpdate=micro.Na.instanceMatrix.needsUpdate=micro.halo.instanceMatrix.needsUpdate=true;
+  // water drift
+  var tm=performance.now()/1000;
+  for(i=0;i<260;i++){var w=micro.wb[i];m4.makeTranslation(w[0]+0.3*Math.sin(tm*0.6+w[3]),w[1]+0.3*Math.cos(tm*0.5+w[3]*1.3),w[2]+0.3*Math.sin(tm*0.4+w[3]*0.7));micro.W.setMatrixAt(i,m4)}
+  micro.W.instanceMatrix.needsUpdate=true;
+  if(!V2.drag)microGroup.rotation.y+=real*0.12*(S.playing?1:0.3);
+  // arrows
+  var vm=Math.max(S.vmax,1e-12);
+  micro.a1.setLength(0.8+4.4*d.r.v1/vm,0.7,0.45);micro.a2.setLength(0.8+4.4*d.r.v2/vm,0.7,0.45);
+  micro.a1.position.x=-3.5;micro.a2.position.x=3.5;
+}
+
+/* ============ CHARTS ============ */
+function cols(){var cs=getComputedStyle(app);return {ink:cs.getPropertyValue('--ink').trim()||'#000',muted:cs.getPropertyValue('--muted').trim()||'#555',line:cs.getPropertyValue('--line').trim()||'#ccc',accent:cs.getPropertyValue('--accent').trim()||'#06c',fwd:cs.getPropertyValue('--fwd').trim()||'#b57600',rev:cs.getPropertyValue('--rev').trim()||'#c42a63',panel:cs.getPropertyValue('--panel').trim()||'#fff'}}
+function niceTicks(a,b,n){var span=b-a;if(span<=0)return[a];var st=Math.pow(10,Math.floor(Math.log10(span/n))),r=span/n/st;st*=r>=5?5:r>=2?2:1;var out=[];for(var v=Math.ceil(a/st)*st;v<=b+st*1e-6;v+=st)out.push(+v.toPrecision(12));return out}
+function chart(cv,o){
+  if(!cv)return;var dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  var g=cv.getContext('2d'),C=cols();g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  var m={l:44,r:10,t:10,b:34},pw=w-m.l-m.r,ph=h-m.t-m.b;
+  var fx=function(x){return m.l+(o.logx?(Math.log10(x)-Math.log10(o.xmin))/(Math.log10(o.xmax)-Math.log10(o.xmin)):(x-o.xmin)/(o.xmax-o.xmin))*pw};
+  var fy=function(y){return m.t+ph-(y-o.ymin)/(o.ymax-o.ymin)*ph};
+  g.font='11px "IBM Plex Mono",monospace';g.lineWidth=1;
+  var yt=niceTicks(o.ymin,o.ymax,4),xt=[];
+  if(o.logx){for(var e=Math.ceil(Math.log10(o.xmin)-1e-9);e<=Math.floor(Math.log10(o.xmax)+1e-9);e++)xt.push(Math.pow(10,e))}else xt=niceTicks(o.xmin,o.xmax,5);
+  g.strokeStyle=C.line;g.fillStyle=C.muted;g.textAlign='right';g.textBaseline='middle';
+  yt.forEach(function(v){var y=fy(v);g.globalAlpha=0.6;g.beginPath();g.moveTo(m.l,y);g.lineTo(w-m.r,y);g.stroke();g.globalAlpha=1;g.fillText((o.fy?o.fy(v):String(+v.toPrecision(3))),m.l-5,y)});
+  g.textAlign='center';g.textBaseline='top';
+  xt.forEach(function(v){var x=fx(v);g.fillText(o.fx?o.fx(v):String(+v.toPrecision(3)),x,h-m.b+5)});
+  g.strokeStyle=C.ink;g.globalAlpha=0.7;g.beginPath();g.moveTo(m.l,m.t);g.lineTo(m.l,m.t+ph);g.lineTo(w-m.r,m.t+ph);g.stroke();g.globalAlpha=1;
+  g.fillStyle=C.muted;g.textAlign='center';g.textBaseline='bottom';g.fillText(o.xl||'',m.l+pw/2,h-2);
+  g.save();g.translate(11,m.t+ph/2);g.rotate(-Math.PI/2);g.textBaseline='top';g.fillText(o.yl||'',0,-4);g.restore();
+  g.save();g.beginPath();g.rect(m.l,m.t,pw,ph);g.clip();
+  (o.marks||[]).forEach(function(mk){var x=fx(mk.x);g.strokeStyle=mk.color||C.muted;g.setLineDash([4,4]);g.beginPath();g.moveTo(x,m.t);g.lineTo(x,m.t+ph);g.stroke();g.setLineDash([])});
+  (o.series||[]).forEach(function(s){g.strokeStyle=s.color;g.lineWidth=s.w||2;g.setLineDash(s.dash||[]);g.beginPath();var first=true;s.pts.forEach(function(p){var x=fx(p[0]),y=fy(p[1]);if(first){g.moveTo(x,y);first=false}else g.lineTo(x,y)});g.stroke();g.setLineDash([])});
+  g.restore();
+  (o.dots||[]).forEach(function(d){g.fillStyle=d.color;g.beginPath();g.arc(fx(d.x),fy(d.y),5,0,6.3);g.fill();g.strokeStyle=C.panel;g.lineWidth=2;g.stroke()});
+  if(o.legend){var lx=m.l+8,ly=m.t+4;g.textAlign='left';g.textBaseline='top';g.font='11px "IBM Plex Sans Arabic",sans-serif';o.legend.forEach(function(L){g.strokeStyle=L.color;g.lineWidth=2.5;g.setLineDash(L.dash||[]);g.beginPath();g.moveTo(lx,ly+6);g.lineTo(lx+16,ly+6);g.stroke();g.setLineDash([]);g.fillStyle=C.ink;g.fillText(L.t,lx+20,ly);lx+=24+g.measureText(L.t).width+8})}
+}
+function drawCharts(){
+  var h=S.hist,tmax=Math.max(10,S.t*1.02),a=acid();
+  var cmax=0;h.forEach(function(p){cmax=Math.max(cmax,p.AH,p.A,p.H)});cmax=Math.max(cmax*1000*1.08,0.01);
+  var s=function(key,sc){return h.map(function(p){return [p.t,p[key]*sc]})};
+  var marks=S.marks.map(function(m){return {x:m.t,color:m.kind==='acid'?cols().fwd:cols().rev}});
+  var C=cols();
+  chart($('#ch1'),{xmin:0,xmax:tmax,ymin:0,ymax:cmax,xl:'t (s)',yl:'c (mmol·L⁻¹)',marks:marks,
+    series:[{pts:s('AH',1000),color:'#8a5cf5'},{pts:s('A',1000),color:'#14a273',dash:[5,3]},{pts:s('H',1000),color:'#ef6a2c'}],
+    legend:[{t:S.lang==='ar'?'AH':'AH',color:'#8a5cf5'},{t:'A⁻',color:'#14a273',dash:[5,3]},{t:'H₃O⁺',color:'#ef6a2c'}]});
+  var vmax=0;h.forEach(function(p){vmax=Math.max(vmax,p.v1,p.v2)});vmax=Math.max(vmax*1000*1.08,1e-6);
+  chart($('#ch2'),{xmin:0,xmax:tmax,ymin:0,ymax:vmax,xl:'t (s)',yl:'v (mmol·L⁻¹·s⁻¹)',marks:marks,fy:function(v){return v>=1?String(+v.toPrecision(2)):v>=0.01?String(+v.toPrecision(2)):v.toExponential(0)},
+    series:[{pts:s('v1',1000),color:C.fwd},{pts:s('v2',1000),color:C.rev,dash:[5,3]}],
+    legend:[{t:'v₁',color:C.fwd},{t:'v₂',color:C.rev,dash:[5,3]}]});
+}
+
+/* ============ UI ============ */
+function ctrlHTML(p,full){
+  var a=acid(),opts=ACIDS.map(function(x){return '<option value="'+x.id+'"'+(x.id===S.acidId?' selected':'')+'>'+x.nm[S.lang==='ar'?0:1]+' ('+x.AH.replace(/<[^>]+>/g,'')+')</option>'}).join('');
+  var h='<div class="row"><label for="'+p+'acid">'+tx('الحمض / التفاعل','Acide / réaction')+'</label><select id="'+p+'acid" data-sel="acid">'+opts+'</select></div>';
+  h+='<div class="row"><label for="'+p+'C"><span>C<sub>i</sub></span><output id="'+p+'Cout"></output></label><input type="range" id="'+p+'C" min="0" max="100" step="0.5" data-sl="C"></div>';
+  if(full){
+    h+='<div class="chips">'+[5e-2,5e-3,1e-3].map(function(c){return '<button class="btn" data-act="preset" data-v="'+c+'">'+fmtSci(c,1)+'</button>'}).join('')+'</div>';
+    h+='<div class="row"><label for="'+p+'V"><span>V</span><output id="'+p+'Vout"></output></label><input type="range" id="'+p+'V" min="50" max="500" step="10" data-sl="V"></div>';
+    h+='<div class="row"><label for="'+p+'T"><span>T</span><output id="'+p+'Tout"></output></label><input type="range" id="'+p+'T" min="15" max="45" step="1" data-sl="T"></div>';
+  }
+  h+='<div class="btns"><button class="btn fwd" data-act="addacid" data-add="acid"><span class="chem">+ '+a.AH+'</span></button><button class="btn rev" data-act="addsalt" data-add="salt"><span class="chem">+ '+a.salt+'</span></button></div>';
+  h+='<div class="btns"><button class="btn" data-act="play" data-pp="1"></button><button class="btn" data-act="slow" data-sl2="1"></button><button class="btn" data-act="reset">'+tx('إعادة ضبط','Réinitialiser')+'</button>'+(full?'':'<button class="btn" data-act="charts">'+tx('الرسوم','Graphiques')+'</button>')+'</div>';
+  return h;
+}
+function sliderToC(v){return Math.pow(10,-3.3+2.3*v/100)}
+function CtoSlider(c){return (Math.log10(c)+3.3)/2.3*100}
+function syncControls(){
+  ['a_','d_'].forEach(function(p){
+    var e=$('#'+p+'acid');if(e)e.value=S.acidId;
+    e=$('#'+p+'C');if(e&&document.activeElement!==e)e.value=CtoSlider(S.C);
+    e=$('#'+p+'Cout');if(e)e.innerHTML=fmtSci(S.C,1)+' mol·L<sup>−1</sup>';
+    e=$('#'+p+'V');if(e&&document.activeElement!==e)e.value=S.V;
+    e=$('#'+p+'Vout');if(e)e.innerHTML=S.V+' mL';
+    e=$('#'+p+'T');if(e&&document.activeElement!==e)e.value=S.T;
+    e=$('#'+p+'Tout');if(e)e.innerHTML=S.T+' °C';
+  });
+  var can=(S.AH+S.A)<=0.45;
+  app.querySelectorAll('[data-add]').forEach(function(b){b.disabled=!can});
+  app.querySelectorAll('[data-pp]').forEach(function(b){b.textContent=S.playing?tx('إيقاف مؤقت','Pause'):tx('تشغيل','Lecture');b.classList.toggle('on',!S.playing)});
+  app.querySelectorAll('[data-sl2]').forEach(function(b){b.textContent=tx('حركة بطيئة','Ralenti');b.classList.toggle('on',S.slow)});
+}
+
+var TABS=[['exp','التجربة','Expérience'],['tab','جدول التقدم','Tableau'],['qr','Qr و K','Qr et K'],['tau','العوامل المؤثرة في τ','Facteurs de τ'],['quiz','اختبار','Quiz']];
+function renderTabs(){
+  $('#tabs').innerHTML=TABS.map(function(t){return '<button role="tab" data-act="tab" data-t="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'">'+(S.lang==='ar'?t[1]:t[2])+'</button>'}).join('');
+}
+function renderBody(){
+  var a=acid(),h='',b=$('#tabbody');
+  if(S.tab==='exp'){
+    h+='<div class="sec"><h3>'+BI('التحول الكيميائي','Transformation chimique')+'</h3><div class="eqn" id="eqx">'+eqHTML(a)+'</div></div>';
+    h+='<div class="sec">'+ctrlHTML('a_',true)+'</div>';
+    h+='<div class="sec"><h3>'+BI('منحى التطور','Sens d\'évolution')+'</h3><p class="note">'+tx('أضف حمضاً نقياً فيتطور النظام في المنحى المباشر وينخفض pH. أضف الملح الصوديومي للقاعدة المرافقة فيتطور في المنحى العكسي ويرتفع pH. جرّب في المشهد المجهري كيف تتبادل الأنواع البروتون في الاتجاهين.','Ajoutez de l\'acide pur : le système évolue dans le sens direct et le pH baisse. Ajoutez le sel de sodium de la base conjuguée : il évolue dans le sens inverse et le pH monte. Observez dans la vue microscopique les échanges de proton dans les deux sens.')+'</p></div>';
+    h+='<div class="sec"><h3>'+BI('الأنواع','Espèces')+'</h3><p class="note">'+tx('اسحب داخل أي مشهد للتدوير. استعمل + و − للتقريب. على الحاسوب: Ctrl + العجلة.','Faites glisser dans une vue pour la faire tourner. Utilisez + et −. Sur ordinateur : Ctrl + molette.')+'</p></div>';
+  }
+  if(S.tab==='tab'){h+='<div id="tabTable"></div>'}
+  if(S.tab==='qr'){h+='<div id="qrBox"></div>'}
+  if(S.tab==='tau'){h+='<div id="tauBox"></div>'}
+  if(S.tab==='quiz'){h+='<div id="quizBox"></div>'}
+  b.innerHTML=h;
+  if(S.tab==='quiz')renderQuiz();
+  syncControls();updateLive(true);
+}
+
+/* ---- Tableau d'avancement ---- */
+function tabHTML(d){
+  var a=acid(),st=S.stage,V=S.V,mm=function(c){return fmtN(c*V)};
+  var x=d.xnow*V,y=d.y*V,xm=d.xmax*V,fv=function(AH,A,H){return '<td>'+AH+'</td><td>'+tx('بوفرة','excès')+'</td><td>'+A+'</td><td>'+H+'</td>'};
+  var h='<div class="sec"><h3>'+BI('جدول التقدم','Tableau d\'avancement')+'</h3><p class="note">'+tx('الكميات بـ mmol، و V = ','Quantités en mmol, V = ')+V+' mL. '+(st.add?tx('بعد الإضافة: الحالة البدئية هي تركيب المحلول لحظة الإضافة.','Après ajout : l\'état initial est la composition au moment de l\'ajout.'):'')+'</p>';
+  h+='<div class="tblwrap"><table><tr><th>'+tx('الحالة','État')+'</th><th>x (mmol)</th><th class="chem">'+a.AH+'</th><th>H<sub>2</sub>O</th><th class="chem">'+a.A+'</th><th class="chem">H<sub>3</sub>O<sup>+</sup></th></tr>';
+  h+='<tr><td>'+tx('بدئية','Initial')+'</td><td>0</td>'+fv(mm(st.AH0),mm(st.A0),mm(st.H0))+'</tr>';
+  h+='<tr class="hl"><td>x(t)</td><td id="tx_x">'+fmtN(x)+'</td>'+fv(fmtN(st.AH0*V-x),fmtN(st.A0*V+x),fmtN(st.H0*V+x))+'</tr>';
+  h+='<tr><td>'+tx('نهائية','Final')+' x<sub>f</sub></td><td>'+fmtN(y)+'</td>'+fv(fmtN(st.AH0*V-y),fmtN(st.A0*V+y),fmtN(st.H0*V+y))+'</tr>';
+  h+='<tr><td>x<sub>max</sub></td><td>'+fmtN(xm)+'</td>'+fv('0',fmtN(st.A0*V+xm),fmtN(st.H0*V+xm))+'</tr></table></div></div>';
+  h+='<div class="sec"><h3>'+BI('نسبة التقدم النهائي','Taux d\'avancement final')+' τ</h3>';
+  if(d.tau===null||d.y<0){h+='<p class="note">'+tx('بعد إضافة متفاعل لم تعد τ معرّفة بهذه الصيغة. اضغط «إعادة ضبط» لاستعادة المحلول الأصلي.','Après un ajout, τ n\'a plus cette définition. Appuyez sur « Réinitialiser » pour retrouver la solution de départ.')+'</p>'}
+  else{
+    h+='<p class="math">τ = '+frac('x<sub>f</sub>','x<sub>max</sub>')+' = '+frac(fmtN(y),fmtN(xm))+' = <b>'+fmt(d.tau,d.tau>0.99?4:3)+'</b> = '+fmt(d.tau*100,d.tau>0.99?2:1)+' %</p>';
+    h+='<p class="math">τ = '+frac('10<sup>−pH</sup>','C')+' = '+frac('10<sup>−'+fmt(-Math.log10(Math.max(S.H+0,1e-7)),2)+'</sup>',fmtSci(S.C0,1))+'</p>';
+    h+='<p>'+(a.strong?tx('x<sub>f</sub> = x<sub>max</sub> و τ = 1: تحول كلي.','x<sub>f</sub> = x<sub>max</sub> et τ = 1 : transformation totale.'):tx('x<sub>f</sub> < x<sub>max</sub> و τ < 1: تحول محدود، والمتفاعل لا يختفي كلياً.','x<sub>f</sub> < x<sub>max</sub> et τ < 1 : transformation limitée, le réactif ne disparaît pas totalement.'))+'</p>';
+  }
+  h+='</div>';
+  return h;
+}
+
+/* ---- Qr & K ---- */
+function qrHTML(d){
+  var a=acid(),h='';
+  h+='<div class="sec"><h3>'+BI('خارج التفاعل','Quotient de réaction')+' Q<sub>r</sub></h3>';
+  h+='<p class="math">aA<sub>(aq)</sub> + bB<sub>(aq)</sub> ⇌ cC<sub>(aq)</sub> + dD<sub>(aq)</sub></p><p class="math">Q<sub>r</sub> = '+frac('[C]<sup>c</sup> · [D]<sup>d</sup>','[A]<sup>a</sup> · [B]<sup>b</sup>')+'</p>';
+  h+='<p>'+QrExpr(a)+'</p>';
+  h+='<div class="gauge" id="gauge"><span class="k"></span><span class="qm" id="gq"></span></div>';
+  h+='<p id="gtxt" class="note"></p></div>';
+  h+='<div class="sec"><h3>'+tx('الماء والأجسام الصلبة لا تظهر','L\'eau et les solides n\'apparaissent pas')+'</h3><p class="note">'+tx('المذيب (H<sub>2</sub>O) بوفرة، وتركيزه شبه ثابت فيدخل في K. أما الأجسام الصلبة فلا تدخل في Q<sub>r</sub> ولا في K.','Le solvant H<sub>2</sub>O est en grand excès : sa concentration est pratiquement constante. Les solides n\'interviennent ni dans Q<sub>r</sub> ni dans K.')+'</p><div class="cards">';
+  var exs=[['CH<sub>3</sub>COOH + H<sub>2</sub>O ⇌ CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>','[CH<sub>3</sub>COO<sup>−</sup>][H<sub>3</sub>O<sup>+</sup>]','[CH<sub>3</sub>COOH]',tx('H<sub>2</sub>O لا يظهر','H<sub>2</sub>O absent')],
+    ['PbI<sub>2(s)</sub> ⇌ Pb<sup>2+</sup> + 2 I<sup>−</sup>','[Pb<sup>2+</sup>][I<sup>−</sup>]<sup>2</sup>','',tx('الصلب PbI<sub>2</sub> لا يظهر','Solide PbI<sub>2</sub> absent')],
+    ['Zn<sub>(s)</sub> + Cu<sup>2+</sup> ⇌ Zn<sup>2+</sup> + Cu<sub>(s)</sub>','[Zn<sup>2+</sup>]','[Cu<sup>2+</sup>]',tx('Zn وCu الصلبان لا يظهران','Zn et Cu solides absents')],
+    ['Cu(OH)<sub>2(s)</sub> ⇌ Cu<sup>2+</sup> + 2 HO<sup>−</sup>','[Cu<sup>2+</sup>][HO<sup>−</sup>]<sup>2</sup>','',tx('الصلب Cu(OH)<sub>2</sub> لا يظهر','Solide Cu(OH)<sub>2</sub> absent')]];
+  exs.forEach(function(e){h+='<div class="ex"><span class="math chem">'+e[0]+'</span><span class="math chem">Q<sub>r</sub> = '+(e[2]?frac(e[1],e[2]):e[1])+'</span><span class="t">'+e[3]+'</span></div>'});
+  h+='</div></div>';
+  h+='<div class="sec"><h3>'+BI('تحديد K بالموصلية','Détermination de K par conductimétrie')+'</h3><p class="note">σ<sub>eq</sub> = λ<sub>H<sub>3</sub>O<sup>+</sup></sub>[H<sub>3</sub>O<sup>+</sup>]<sub>eq</sub> + λ<sub>'+a.A+'</sub>['+a.A+']<sub>eq</sub> · '+tx('عند ','à ')+S.T+' °C</p>';
+  h+='<div class="tblwrap"><table><tr><th>C<sub>i</sub></th><th>σ<sub>eq</sub> (mS·m<sup>−1</sup>)</th><th>[H<sub>3</sub>O<sup>+</sup>]<sub>eq</sub></th><th>τ</th><th>Q<sub>r,eq</sub></th></tr>';
+  [5e-2,5e-3,1e-3].forEach(function(c){
+    var x=xEqPure(c,S.K),sg=sigmaOf(x,x,0,a,S.T),tau=x/c,sel=Math.abs(Math.log10(c/S.C))<0.02;
+    var Q=a.strong?'<span title="K ≥ 10⁴">≫ 10<sup>4</sup></span>':fmtSci(x*x/(c-x),2);
+    h+='<tr class="click'+(sel?' hl':'')+'" data-act="preset" data-v="'+c+'"><td>'+fmtSci(c,1)+'</td><td>'+fmt(sg,sg>=100?0:2)+'</td><td>'+fmtSci(x,2)+'</td><td>'+fmt(tau,tau>0.99?3:3)+'</td><td>'+Q+'</td></tr>';
+  });
+  h+='</table></div>';
+  h+='<p>'+(a.strong?tx('بالنسبة لـ HCl: τ = 1 لذلك [HCl] شبه منعدم عند التوازن، ولا يمكن حساب Q<sub>r,eq</sub> بهذه الطريقة. K ≥ 10<sup>4</sup>: تحول كلي.','Pour HCl, τ = 1 donc [HCl] est quasi nulle à l\'équilibre : Q<sub>r,eq</sub> n\'est pas accessible par cette méthode. K ≥ 10<sup>4</sup> : transformation totale.'):tx('Q<sub>r,eq</sub> = K = ','Q<sub>r,eq</sub> = K = ')+(a.strong?'':'<b>'+fmtSci(S.K,2)+'</b> — '+tx('نفس القيمة مهما كان C<sub>i</sub>، وتتغير مع درجة الحرارة فقط.','même valeur quel que soit C<sub>i</sub>, elle ne dépend que de la température.')))+'</p>';
+  h+='<p class="note">'+tx('اضغط على سطر لتجربة التركيز في المشهد. ','Cliquez sur une ligne pour la tester dans la vue. ')+'K (25 °C) : '+[1,2,4].map(function(i){var q=ACIDS[i];return '<span class="chem">'+q.AH+' '+fmtSci(q.K25,1)+'</span>'}).join(' · ')+'</p></div>';
+  return h;
+}
+
+/* ---- τ factors ---- */
+function tauHTML(d){
+  var a=acid(),h='';
+  h+='<div class="sec"><h3>'+BI('تأثير الحالة البدئية','Effet de l\'état initial')+' C<sub>i</sub></h3><p class="note">'+tx('بالنسبة لنفس الحمض، كلما خففنا المحلول ازدادت τ.','Pour un même acide, plus la solution est diluée, plus τ augmente.')+'</p><canvas id="tauCv" class="canv"></canvas>';
+  h+='<div class="tblwrap"><table><tr><th>C<sub>i</sub></th>'+[1e-1,1e-2,1e-3,1e-4].map(function(c){return '<th>'+fmtSci(c,0)+'</th>'}).join('')+'</tr><tr><td>τ</td>'+[1e-1,1e-2,1e-3,1e-4].map(function(c){return '<td>'+fmt(xEqPure(c,S.K)/c,3)+'</td>'}).join('')+'</tr></table></div></div>';
+  h+='<div class="sec"><h3>'+BI('تأثير ثابتة التوازن','Effet de la constante d\'équilibre')+' K</h3><p class="note">'+tx('عند نفس التركيز C<sub>i</sub> = ','À même concentration C<sub>i</sub> = ')+fmtSci(S.C,1)+' mol·L<sup>−1</sup> : '+tx('كلما كبرت K ازدادت τ.','plus K est grand, plus τ est grand.')+'</p><div class="bars">';
+  ACIDS.slice().sort(function(p,q){return Kof(q,S.T)-Kof(p,S.T)}).forEach(function(q){var K=Kof(q,S.T),t=xEqPure(S.C,K)/S.C;h+='<div class="b'+(q.id===a.id?' sel':'')+'"><span class="chem">'+q.AH+'</span><div class="tr"><span style="width:'+(t*100).toFixed(1)+'%"></span></div><span class="mono">'+fmt(t*100,t>0.99?1:1)+'%</span></div>'});
+  h+='</div><p class="note">K (25 °C) : '+ACIDS.map(function(q){return '<span class="chem">'+q.AH+' '+fmtSci(q.K25,1)+'</span>'}).join(' · ')+'</p></div>';
+  h+='<div class="sec"><h3>'+tx('العلاقة بين K وτ','Relation entre K et τ')+'</h3><p class="math">K = '+frac('C<sub>i</sub> τ<sup>2</sup>','1 − τ')+'</p><p id="tauK" class="note"></p><p>'+tx('إذا كان K ≥ 10<sup>4</sup> فإن التحول يعتبر كلياً.','Si K ≥ 10<sup>4</sup>, la transformation est considérée comme totale.')+'</p></div>';
+  return h;
+}
+function tauChart(){
+  var cv=$('#tauCv');if(!cv)return;var C=cols(),a=acid(),ser=[];
+  var mk=function(q,w,col,dash){var pts=[];for(var e=-4;e<=-1+1e-9;e+=0.1){var c=Math.pow(10,e);pts.push([c,xEqPure(c,Kof(q,S.T))/c])}return {pts:pts,color:col,w:w,dash:dash}};
+  ACIDS.forEach(function(q){if(q.id!==a.id&&!q.strong)ser.push(mk(q,1.2,C.muted,[3,3]))});
+  ser.push(mk(a,2.6,C.accent));
+  var d=derived();
+  chart(cv,{logx:true,xmin:1e-4,xmax:1e-1,ymin:0,ymax:1.05,xl:'C (mol·L⁻¹)',yl:'τ',fx:function(v){return '10'+['⁻⁴','⁻³','⁻²','⁻¹'][Math.round(Math.log10(v))+4]},series:ser,dots:[{x:clamp(S.C0,1e-4,1e-1),y:xEqPure(S.C0,S.K)/S.C0,color:C.rev}]});
+}
+
+/* ---- Quiz ---- */
+function QZ(){
+  return [
+   {q:tx('في حالة توازن محلول حمض الإيثانويك، لماذا يبقى pH ثابتاً؟','À l\'équilibre d\'une solution d\'acide éthanoïque, pourquoi le pH reste-t-il constant ?'),
+    o:[tx('لأن التفاعل توقف نهائياً','Car la réaction s\'est arrêtée'),tx('لأن v<sub>1</sub> = v<sub>2</sub>: التفاعلان المباشر والعكسي يستمران بنفس السرعة','Car v<sub>1</sub> = v<sub>2</sub> : les réactions directe et inverse continuent à la même vitesse'),tx('لأن الماء يمتص H<sub>3</sub>O<sup>+</sup>','Car l\'eau absorbe les ions H<sub>3</sub>O<sup>+</sup>')],c:1,
+    e:tx('التوازن ديناميكي: يستمر انتقال البروتون في الاتجاهين، لكن عدد الأنواع المتكونة يساوي عدد المختفية.','L\'équilibre est dynamique : le transfert de proton continue dans les deux sens, mais autant d\'espèces se forment que disparaissent.')},
+   {q:tx('نخفف محلول حمض الإيثانويك. ماذا يحدث لنسبة التقدم النهائي τ؟','On dilue une solution d\'acide éthanoïque. Que devient le taux d\'avancement final τ ?'),
+    o:[tx('تزداد','Il augmente'),tx('تنقص','Il diminue'),tx('تبقى ثابتة','Il reste constant')],c:0,
+    e:tx('بالتخفيف يصبح Q<sub>r</sub> < K فتتطور المجموعة في المنحى المباشر، فيتأين مزيد من الحمض وتزداد τ.','Par dilution, Q<sub>r</sub> < K : le système évolue dans le sens direct, davantage d\'acide s\'ionise et τ augmente.')},
+   {q:tx('نضيف إيثانوات الصوديوم إلى محلول حمض الإيثانويك في حالة توازن. ماذا يحدث؟','On ajoute de l\'éthanoate de sodium à une solution d\'acide éthanoïque à l\'équilibre. Que se passe-t-il ?'),
+    o:[tx('Q<sub>r</sub> > K: منحى عكسي وpH يرتفع','Q<sub>r</sub> > K : sens inverse, le pH augmente'),tx('Q<sub>r</sub> < K: منحى مباشر وpH ينخفض','Q<sub>r</sub> < K : sens direct, le pH diminue'),tx('لا شيء يتغير','Rien ne change')],c:0,
+    e:tx('زيادة [CH<sub>3</sub>COO<sup>−</sup>] ترفع Q<sub>r</sub> فوق K، فتختفي أيونات H<sub>3</sub>O<sup>+</sup> ويرتفع pH.','L\'augmentation de [CH<sub>3</sub>COO<sup>−</sup>] fait monter Q<sub>r</sub> au-dessus de K : des ions H<sub>3</sub>O<sup>+</sup> disparaissent et le pH monte.')},
+   {q:tx('ما تعبير Q<sub>r</sub> للتفاعل CH<sub>3</sub>COOH + H<sub>2</sub>O ⇌ CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> ؟','Quelle est l\'expression de Q<sub>r</sub> pour CH<sub>3</sub>COOH + H<sub>2</sub>O ⇌ CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> ?'),
+    o:['<span class="math chem">'+frac('[CH<sub>3</sub>COO<sup>−</sup>][H<sub>3</sub>O<sup>+</sup>]','[CH<sub>3</sub>COOH]')+'</span>','<span class="math chem">'+frac('[CH<sub>3</sub>COO<sup>−</sup>][H<sub>3</sub>O<sup>+</sup>]','[CH<sub>3</sub>COOH][H<sub>2</sub>O]')+'</span>','<span class="math chem">'+frac('[CH<sub>3</sub>COOH]','[CH<sub>3</sub>COO<sup>−</sup>][H<sub>3</sub>O<sup>+</sup>]')+'</span>'],c:0,
+    e:tx('المذيب H<sub>2</sub>O لا يدخل في تعبير Q<sub>r</sub>.','Le solvant H<sub>2</sub>O n\'intervient pas dans l\'expression de Q<sub>r</sub>.')},
+   {q:tx('مِمّ تتعلق ثابتة التوازن K لتفاعل معين؟','De quoi dépend la constante d\'équilibre K d\'une réaction donnée ?'),
+    o:[tx('درجة الحرارة فقط','De la température uniquement'),tx('التركيز البدئي C<sub>i</sub>','De la concentration initiale C<sub>i</sub>'),tx('حجم المحلول V','Du volume V de la solution')],c:0,
+    e:tx('Q<sub>r,eq</sub> = K لا تتغير بتغير الحالة البدئية، كما رأيت في جدول الموصلية.','Q<sub>r,eq</sub> = K ne change pas avec l\'état initial, comme le montre le tableau de conductimétrie.')}
+  ];
+}
+function renderQuiz(){
+  var box=$('#quizBox');if(!box)return;var qs=QZ(),q=S.quiz,h='';
+  if(q.done){box.innerHTML='<div class="q"><h3>'+BI('النتيجة','Résultat')+'</h3><p class="math" style="font-size:1.4em">'+q.score+' / '+qs.length+'</p><button class="btn on" data-act="qrestart">'+tx('إعادة الاختبار','Recommencer')+'</button></div>';return}
+  var it=qs[q.i];
+  h='<div class="q"><h3>'+BI('اختبار سريع','Mini-quiz')+' · '+(q.i+1)+'/'+qs.length+'</h3><p>'+it.q+'</p>';
+  it.o.forEach(function(o,i){var cls='btn opt';if(q.ans!==null){if(i===it.c)cls+=' good';else if(i===q.ans)cls+=' bad'}h+='<button class="'+cls+'" data-act="qopt" data-i="'+i+'"'+(q.ans!==null?' disabled':'')+'>'+o+'</button>'});
+  if(q.ans!==null){h+='<div class="fb"><b>'+(q.ans===it.c?tx('صحيح. ','Correct. '):tx('غير صحيح. ','Incorrect. '))+'</b>'+it.e+'</div><button class="btn on" data-act="qnext">'+(q.i===qs.length-1?tx('النتيجة','Résultat'):tx('السؤال التالي','Question suivante'))+'</button>'}
+  box.innerHTML=h+'</div>';
+}
+
+/* ---- Live (10 Hz) ---- */
+var lastUI=0,lastKey='';
+function explainHTML(d){
+  var a=acid(),p='',title;
+  if(a.strong){
+    title=tx('تحول كلي','Transformation totale');
+    p=tx('HCl يتفاعل كلياً مع الماء: ينتهي x عند x<sub>max</sub> وτ = 1. السرعة v<sub>2</sub> تبقى مهملة لأن K كبيرة جداً.','HCl réagit totalement avec l\'eau : x atteint x<sub>max</sub> et τ = 1. La vitesse v<sub>2</sub> reste négligeable car K est très grande.');
+    if(d.eq)p+=' '+tx('الحالة النهائية مستقرة: [H<sub>3</sub>O<sup>+</sup>] = C.','L\'état final est stable : [H<sub>3</sub>O<sup>+</sup>] = C.');
+  }else if(d.dir==='eq'){
+    title=BI('حالة التوازن الديناميكي','État d\'équilibre dynamique');
+    p=tx('Q<sub>r</sub> = K وv<sub>1</sub> = v<sub>2</sub>. pH والتراكيز ثابتة على المستوى العياني، لكن في المشهد المجهري يستمر تحول AH إلى A<sup>−</sup> والعكس بنفس السرعة.','Q<sub>r</sub> = K et v<sub>1</sub> = v<sub>2</sub>. Le pH et les concentrations sont constants à l\'échelle macroscopique, mais dans la vue microscopique AH devient A<sup>−</sup> et inversement, au même rythme.');
+    p+='<p>'+tx('لهذا يثبت pH رغم حركة الجزيئات: ما يتكون يساوي ما يختفي.','C\'est pourquoi le pH est stable malgré le mouvement : ce qui se forme égale ce qui disparaît.')+'</p>';
+  }else if(d.dir==='fwd'){
+    title=tx('المنحى المباشر','Évolution dans le sens direct');
+    p=(S.stage.add?tx('بعد الإضافة صار Q<sub>r</sub> < K.','Après l\'ajout, Q<sub>r</sub> < K.'):tx('في البداية يوجد الحمض فقط، فـ Q<sub>r</sub> = 0 < K.','Au départ, seul l\'acide est présent : Q<sub>r</sub> = 0 < K.'))+' '+tx('تتطور المجموعة في المنحى المباشر: يتكون H<sub>3</sub>O<sup>+</sup> وينخفض pH. v<sub>1</sub> تتناقص وv<sub>2</sub> تتزايد حتى تتساويا.','Le système évolue dans le sens direct : H<sub>3</sub>O<sup>+</sup> se forme et le pH baisse. v<sub>1</sub> diminue, v<sub>2</sub> augmente, jusqu\'à l\'égalité.');
+  }else{
+    title=tx('المنحى العكسي','Évolution dans le sens inverse');
+    p=tx('Q<sub>r</sub> > K بعد إضافة القاعدة المرافقة. تتطور المجموعة في المنحى العكسي: يختفي H<sub>3</sub>O<sup>+</sup> ويرتفع pH. تظهر في المشهد المجهري أسهم البروتون من H<sub>3</sub>O<sup>+</sup> نحو A<sup>−</sup>.','Q<sub>r</sub> > K après l\'ajout de la base conjuguée. Le système évolue dans le sens inverse : H<sub>3</sub>O<sup>+</sup> disparaît et le pH monte. La vue microscopique montre le proton passant de H<sub>3</sub>O<sup>+</sup> à A<sup>−</sup>.');
+  }
+  var h='<h3>'+title+'</h3><p>'+p+'</p>';
+  h+='<details><summary>'+tx('لماذا يرتفع τ بالتخفيف؟','Pourquoi τ augmente-t-il par dilution ?')+'</summary><p>'+tx('K ثابتة. بالتخفيف ينقص Q<sub>r</sub> عن K، فيتطور النظام في المنحى المباشر إلى أن يعود Q<sub>r</sub> = K، فتكبر نسبة الحمض المتأين.','K est constante. En diluant, Q<sub>r</sub> passe sous K : le système évolue dans le sens direct jusqu\'à Q<sub>r</sub> = K, donc une plus grande fraction d\'acide est ionisée.')+'</p></details>';
+  h+='<details><summary>'+tx('لماذا لا يظهر الماء في Q<sub>r</sub> ؟','Pourquoi l\'eau n\'apparaît-elle pas dans Q<sub>r</sub> ?')+'</summary><p>'+tx('الماء مذيب بوفرة كبيرة، وتركيزه شبه ثابت فلا يغيّر قيمة Q<sub>r</sub>. الأجسام الصلبة كذلك لا تظهر.','L\'eau est le solvant en grand excès, sa concentration est quasi constante et ne modifie pas Q<sub>r</sub>. Les solides n\'apparaissent pas non plus.')+'</p></details>';
+  return h;
+}
+function updateLive(force){
+  var d=derived(),a=acid();
+  // HUD
+  $('#hud').innerHTML='<div><span>pH</span><b>'+fmt(d.pH,2)+'</b></div><div><span>[H<sub>3</sub>O<sup>+</sup>]</span><b>'+fmtSci(d.Hd,2)+'</b></div><div><span>σ (mS·m<sup>−1</sup>)</span><b>'+fmt(d.sig,d.sig>=100?0:2)+'</b></div><div><span>x / x<sub>max</sub></span><b>'+(S.stage.add?'—':fmt(clamp(d.xnow/Math.max(d.xmax,1e-30),0,1),3))+'</b></div><div><span>t (s)</span><b>'+fmt(S.t,1)+'</b></div>';
+  // rates + legend
+  var vm=Math.max(S.vmax,1e-12),r=d.r;
+  $('#rates').innerHTML='<div class="lbl"><span>v<sub>1</sub></span><span class="mono">'+fmtSci(r.v1*1000,1)+'</span></div><div class="bar"><span style="width:'+clamp(r.v1/vm*100,0,100).toFixed(0)+'%;background:var(--fwd)"></span></div><div class="lbl"><span>v<sub>2</sub></span><span class="mono">'+fmtSci(r.v2*1000,1)+'</span></div><div class="bar"><span style="width:'+clamp(r.v2/vm*100,0,100).toFixed(0)+'%;background:var(--rev)"></span></div><div style="opacity:.7">mmol·L<sup>−1</sup>·s<sup>−1</sup></div>'+(d.eq?'<div class="eq">v<sub>1</sub> = v<sub>2</sub></div>':'');
+  var lg=function(c,n,k){return '<div><i style="background:'+c+'"></i>'+n+'<b>'+(CNT[k]||0)+'</b></div>'};
+  $('#legend').innerHTML=lg('#8a5cf5','<span class="chem">'+a.AH+'</span>',1)+lg('#14a273','<span class="chem">'+a.A+'</span>',2)+lg('#ef6a2c','<span class="chem">H<sub>3</sub>O<sup>+</sup></span>',3)+(S.Na>0?lg('#9aa5ad','<span class="chem">Na<sup>+</sup></span>',4):'')+'<div><i style="background:#6fb8f2"></i><span class="chem">H<sub>2</sub>O</span></div>';
+  // eq bar
+  var bd=d.dir==='eq'?'<span class="badge eq">'+tx('توازن ديناميكي','Équilibre dynamique')+' · v<sub>1</sub> = v<sub>2</sub></span>':d.dir==='fwd'?'<span class="badge fwd">'+tx('المنحى المباشر','Sens direct')+' → Q<sub>r</sub> &lt; K</span>':'<span class="badge rev">'+tx('المنحى العكسي','Sens inverse')+' ← Q<sub>r</sub> &gt; K</span>';
+  if(a.strong&&d.eq)bd='<span class="badge eq">'+tx('تحول كلي','Transformation totale')+' · τ = 1</span>';
+  $('#eqbar').innerHTML='<div class="eqn">'+eqHTML(a)+'</div><div class="math chem">Q<sub>r</sub> = '+fmtSci(d.Qr,2)+' &nbsp; K = '+fmtSci(S.K,2)+'</div>'+bd;
+  $('#explain').innerHTML=explainHTML(d);
+  // tab-specific
+  if(S.tab==='tab'){var e=$('#tabTable');if(e)e.innerHTML=tabHTML(d)}
+  if(S.tab==='qr'){var q=$('#qrBox');if(q&&(force||!q.dataset.k||q.dataset.k!==(S.acidId+S.T+'|'+S.C0)))q.dataset.k=S.acidId+S.T+'|'+S.C0,q.innerHTML=qrHTML(d);
+    var gq=$('#gq');if(gq){var pos=d.Qr<=0?0:clamp(50+Math.log10(d.Qr/S.K)/4*50,0,100);gq.style.left=pos+'%'}
+    var gt=$('#gtxt');if(gt)gt.innerHTML='Q<sub>r</sub> = '+fmtSci(d.Qr,2)+' · K = '+fmtSci(S.K,2)+' → '+(d.dir==='eq'?'Q<sub>r</sub> = K : '+tx('توازن','équilibre'):d.dir==='fwd'?'Q<sub>r</sub> &lt; K : '+tx('المنحى المباشر','sens direct'):'Q<sub>r</sub> &gt; K : '+tx('المنحى العكسي','sens inverse'))}
+  if(S.tab==='tau'){var tb=$('#tauBox');if(tb&&(force||tb.dataset.k!==(S.acidId+S.T+'|'+S.C0)))tb.dataset.k=S.acidId+S.T+'|'+S.C0,tb.innerHTML=tauHTML(d);
+    tauChart();var tk=$('#tauK');if(tk){var xe=xEqPure(S.C0,S.K),t=xe/S.C0;tk.innerHTML='C<sub>i</sub>τ²/(1−τ) = '+fmtSci(S.C0*t*t/(1-t+1e-15),2)+(a.strong?' ('+tx('كبيرة جداً','très grand')+')':' = K')}}
+  if(S.tab==='exp'){var ex=$('#eqx');if(ex)ex.innerHTML=eqHTML(a)}
+  syncControls();
+  drawCharts();
+}
+
+/* ============ TEXT ============ */
+function renderStatic(){
+  app.lang=S.lang;app.setAttribute('lang',S.lang);app.setAttribute('dir',S.lang==='ar'?'rtl':'ltr');
+  $('#appTitle').innerHTML=tx('مختبر التوازن الكيميائي ثلاثي الأبعاد','Laboratoire 3D de l\'équilibre chimique');
+  $('#appSub').textContent=tx('2BAC SPF · الدرس 3: تحولات في المنحيين · الدرس 4: حالة توازن مجموعة كيميائية','2BAC SPF · Chapitre 3 : transformations dans les deux sens · Chapitre 4 : état d\'équilibre');
+  $('#bLang').textContent=S.lang==='ar'?'Français':'العربية';
+  $('#bProf').textContent=S.lang==='ar'?'وضع الأستاذ / السبورة':'Mode Professeur / Tableau';
+  $('#bProf').setAttribute('aria-pressed',S.prof);$('#bProf').classList.toggle('on',S.prof);
+  $('#bTheme').textContent=tx('المظهر','Thème');
+  $('#tagMacro').textContent=tx('المشهد العياني','Vue macroscopique');
+  $('#tagMicro').textContent=tx('المشهد المجهري','Vue microscopique');
+  $('#h4c1').innerHTML=tx('التراكيز بدلالة الزمن','Concentrations en fonction du temps');
+  $('#h4c2').innerHTML=tx('السرعتان v<sub>1</sub> وv<sub>2</sub> بدلالة الزمن','Vitesses v<sub>1</sub> et v<sub>2</sub> en fonction du temps');
+  $('#dock').innerHTML=ctrlHTML('d_',false);
+  app.classList.toggle('prof',S.prof);app.classList.toggle('showcharts',S.showCharts);
+  renderTabs();renderBody();
+}
+
+/* ============ EVENTS ============ */
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;var act=b.dataset.act;
+  if(act==='lang'){S.lang=S.lang==='ar'?'fr':'ar';renderStatic()}
+  else if(act==='prof'){S.prof=!S.prof;renderStatic();setTimeout(onResize,50)}
+  else if(act==='theme'){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');updateLive(true)}
+  else if(act==='tab'){S.tab=b.dataset.t;renderTabs();renderBody()}
+  else if(act==='zoom'){var v=b.dataset.v==='macro'?V1:V2;v.d=clamp(v.d*(1+0.18*parseFloat(b.dataset.d)),v.o.dmin,v.o.dmax)}
+  else if(act==='play'){S.playing=!S.playing;syncControls()}
+  else if(act==='slow'){S.slow=!S.slow;syncControls()}
+  else if(act==='reset'){resetSim();updateLive(true)}
+  else if(act==='charts'){S.showCharts=!S.showCharts;app.classList.toggle('showcharts',S.showCharts)}
+  else if(act==='preset'){S.C=parseFloat(b.dataset.v);resetSim();syncControls();updateLive(true)}
+  else if(act==='addacid'){if(THREE_OK)spawnAdd('acid')}
+  else if(act==='addsalt'){if(THREE_OK)spawnAdd('salt')}
+  else if(act==='qopt'){var q=S.quiz,it=QZ()[q.i],i=parseInt(b.dataset.i,10);if(q.ans===null){q.ans=i;if(i===it.c)q.score++;renderQuiz()}}
+  else if(act==='qnext'){var q2=S.quiz;if(q2.i>=QZ().length-1)q2.done=true;else{q2.i++;q2.ans=null}renderQuiz()}
+  else if(act==='qrestart'){S.quiz={i:0,score:0,ans:null,done:false};renderQuiz()}
+});
+app.addEventListener('input',function(e){
+  var t=e.target,k=t.dataset.sl;if(!k)return;
+  if(k==='C'){S.C=sliderToC(parseFloat(t.value));S.C=Math.round(S.C*1e5)/1e5||S.C;resetSim();syncControls();updateLive(false)}
+  else if(k==='V'){S.V=parseInt(t.value,10);syncControls();updateLive(false)}
+  else if(k==='T'){S.T=parseInt(t.value,10);S.K=Kof(acid(),S.T);S.k2=S.k1/S.K;syncControls();updateLive(true)}
+});
+app.addEventListener('change',function(e){
+  var t=e.target;if(t.dataset.sel==='acid'){S.acidId=t.value;resetSim();renderStatic()}
+});
+
+/* ============ LOOP ============ */
+function onResize(){if(!THREE_OK)return;sizeView(V1,$('.view.macro'));sizeView(V2,$('.view.micro'));placeCam(V1);placeCam(V2)}
+var last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  var real=Math.min(0.05,(now-last)/1000);last=now;if(document.hidden)return;
+  var dt=S.playing?real*(S.slow?0.25:1):0;
+  if(dt>0)stepSim(dt);
+  var d=derived();
+  if(THREE_OK){
+    onResize();
+    updateMacro(d,dt,real);updateMicro(dt,real,d);
+    V1.r.render(V1.scene,V1.cam);V2.r.render(V2.scene,V2.cam);
+  }
+  if(now-lastUI>100){lastUI=now;updateLive(false)}
+}
+function boot(){
+  resetSim0();
+  renderStatic();
+  if(THREE_OK){
+    V1=mkView($('#cMacro'),{fov:38,th:0.28,ph:0.3,d:15.5,tgt:[2.1,2.8,0],dmin:8,dmax:26},function(v,dx,dy){v.th-=dx*0.008;v.ph=clamp(v.ph+dy*0.006,0.02,1.35)});
+    V2=mkView($('#cMicro'),{fov:40,th:0,ph:0.12,d:19,tgt:[0,0.9,0],dmin:10,dmax:30},function(v,dx,dy){microGroup.rotation.y+=dx*0.01;microGroup.rotation.x=clamp(microGroup.rotation.x+dy*0.008,-1.2,1.2)});
+    buildMacro();buildMicro();microReset();
+  }else{
+    $('#explain').innerHTML='<h3>3D</h3><p>Three.js n\'a pas pu être chargé. Vérifiez la connexion.</p>';
+  }
+  window.addEventListener('resize',onResize);
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',function(){updateLive(true)});
+  requestAnimationFrame(frame);
+}
+function resetSim0(){var a=acid();S.C0=S.C;S.K=Kof(a,S.T);var xe=xEqPure(S.C,S.K);S.k1=0.6/(1+2*xe/S.K);S.k2=S.k1/S.K;S.AH=S.C;S.stage={AH0:S.C,A0:0,H0:0,t0:0,add:false};S.sc=150/S.C;S.hist=[];sample()}
+boot();
+})();
+</script>
+
+</body></html>
