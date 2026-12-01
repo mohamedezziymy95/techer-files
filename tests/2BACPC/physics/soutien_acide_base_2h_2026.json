@@ -1,0 +1,1030 @@
+{
+  "id": "2BACPC_SOUTIEN_ACIDE_BASE_2H_2026",
+  "title": "Soutien en chimie · Couples acide/base, demi-équations et équations-bilans",
+  "subject": "الفيزياء والكيمياء",
+  "level": "2BACPC",
+  "type": "practice",
+  "type_label": "حصة دعم • تشخيص وورشات وبطاقة خروج",
+  "duration": 120,
+  "version": "1.0",
+  "schema_version": 3,
+  "questions": [
+    {
+      "id": "I1",
+      "text": "Diagnostic individuel · 10 min pour quatre questions. Réponds seul avant la mise en commun. Selon Brønsted, comment définit-on un acide et une base ?",
+      "options": [
+        "Un acide capte un proton H⁺ et une base cède un proton H⁺.",
+        "Un acide cède au moins un proton H⁺ et une base est capable de capter un proton H⁺.",
+        "Un acide cède un électron e⁻ et une base capte un électron e⁻.",
+        "Un acide libère des ions HO⁻ et une base libère des ions H₃O⁺."
+      ],
+      "correct": 1,
+      "points": 2,
+      "domain": "Diagnostic initial",
+      "skill": "C1 · Identifier l'acide et la base conjuguée",
+      "image": "",
+      "gap": "خلط بين تعريف الحمض والقاعدة حسب برونشتد أو بين تبادل البروتونات والإلكترونات.",
+      "recommendation": "تذكر دائماً: الحمض (Acide) يعطي بروتون H⁺، والقاعدة (Base) تكتسب بروتون H⁺.",
+      "explanation": "D'après Brønsted, un acide est une espèce chimique capable de céder un ou plusieurs protons H⁺, tandis qu'une base est capable de capter un ou plusieurs protons H⁺.",
+      "learning": {
+        "group": "Diagnostic initial",
+        "stage": "Diagnostic 1 sur 4",
+        "hints": []
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "I2",
+      "text": "On considère le couple acide/base $\\mathrm{CH_3COOH / CH_3COO^-}$. Identifie l'acide et la base conjuguée de ce couple.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Diagnostic initial",
+      "skill": "C1 · Identifier l'acide et la base conjuguée",
+      "image": "",
+      "gap": "صعوبة في التمييز بين الحمض وقاعدته المرافقة انطلاقاً من كتابة المزدوجة.",
+      "recommendation": "في كتابة المزدوجة Acide/Base، الحمض يكتب دائماً على اليسار ويحتوي على بروتون H⁺ إضافي مقارنة بالقاعدة.",
+      "explanation": "Par convention d'écriture Acide/Base, l'acide se situe à gauche (CH₃COOH) et sa base conjuguée à droite (CH₃COO⁻).",
+      "learning": {
+        "group": "Diagnostic initial",
+        "stage": "Diagnostic 2 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "acide",
+            "label": "Formule de l'acide",
+            "options": [
+              "CH3COOH",
+              "CH3COO-"
+            ],
+            "accepted": [
+              "CH3COOH"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "base",
+            "label": "Formule de la base conjuguée",
+            "options": [
+              "CH3COOH",
+              "CH3COO-"
+            ],
+            "accepted": [
+              "CH3COO-"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "acide",
+          "description": "Formule de l'acide",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "base",
+          "description": "Formule de la base conjuguée",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "text": "Quelle est la demi-équation protonique associée au couple $\\mathrm{NH_4^+ / NH_3}$ ?",
+      "options": [
+        "$\\mathrm{NH_4^+ + H^+ = NH_3}$",
+        "$\\mathrm{NH_3 = NH_4^+ + H^+}$",
+        "$\\mathrm{NH_4^+ = NH_3 + H^+}$",
+        "$\\mathrm{NH_4^+ + e^- = NH_3}$"
+      ],
+      "correct": 2,
+      "points": 2,
+      "domain": "Diagnostic initial",
+      "skill": "C2 · Écrire une demi-équation acido-basique",
+      "image": "",
+      "gap": "خطأ في موضع البروتون H⁺ في نصف المعادلة الحمض-قاعدية.",
+      "recommendation": "البروتون H⁺ يكتب دائماً في نفس الجهة مع القاعدة: Acide = Base + H⁺.",
+      "explanation": "L'acide NH₄⁺ cède un proton H⁺ pour donner sa base conjuguée NH₃ selon la demi-équation : NH₄⁺ = NH₃ + H⁺.",
+      "learning": {
+        "group": "Diagnostic initial",
+        "stage": "Diagnostic 3 sur 4",
+        "hints": []
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "I4",
+      "text": "Lors d'une réaction acido-basique entre l'acide $\\mathrm{HA_1}$ et la base $\\mathrm{A_2^-}$, quel est le bilan global de protons $\\mathrm{H^+}$ libres dans l'équation-bilan ? Après ces quatre réponses, consacre 10 min à la mise en commun avec l'enseignant.",
+      "options": [
+        "Les protons H⁺ apparaissent du côté des produits.",
+        "Les protons H⁺ apparaissent du côté des réactifs.",
+        "Aucun proton H⁺ libre n'apparaît dans l'équation-bilan car ils sont intégralement transférés.",
+        "Il apparaît toujours 2 H⁺ dans l'équation-bilan."
+      ],
+      "correct": 2,
+      "points": 2,
+      "domain": "Diagnostic initial",
+      "skill": "C3 · Établir l'équation-bilan d'une réaction acido-basique",
+      "image": "",
+      "gap": "إظهار البروتونات H⁺ الحرة في المعادلة الحصيلة للتفاعل حمض-قاعدة.",
+      "recommendation": "في المعادلة الحصيلة، البروتون H⁺ لا يوجد حراً في المحلول؛ يجب اختزاله عند جمع نصفي المعادلتين.",
+      "explanation": "Une réaction acido-basique est un transfert de proton(s) H⁺ de l'acide d'un couple vers la base d'un autre couple. Les H⁺ s'éliminent lors de la somme des deux demi-équations.",
+      "learning": {
+        "group": "Diagnostic initial",
+        "stage": "Diagnostic 4 sur 4",
+        "hints": []
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "A1",
+      "text": "Atelier A · 20 min en binôme. Détermine la formule de l'espèce conjuguée manquante pour chacun des couples suivants : couple 1 ($\\mathrm{HNO_2}$ / ? ) et couple 2 ( ? / $\\mathrm{CO_3^{2-}}$).",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier A · Couples acide/base et espèces ampholytes",
+      "skill": "C1 · Identifier l'acide et la base conjuguée",
+      "image": "",
+      "gap": "صعوبة في استنتاج صيغة الحمض المرافق أو القاعدة المرافقة مع احترام انحفاظ الشحنة والذرات.",
+      "recommendation": "للمرور من الحمض إلى القاعدة نحذف H⁺ (تنقص الشحنة بـ 1). وللمرور من القاعدة إلى الحمض نضيف H⁺ (تزداد الشحنة بـ 1).",
+      "explanation": "En retirant un proton H⁺ à HNO₂, on obtient la base NO₂⁻. En ajoutant un proton H⁺ à CO₃²⁻, on obtient l'acide HCO₃⁻.",
+      "learning": {
+        "group": "Atelier A · Couples acide/base et espèces ampholytes",
+        "stage": "Trouver l'espèce conjuguée",
+        "hints": [
+          "Pour passer de l'acide à la base, retire un atome H et diminue la charge électrique de 1.",
+          "Pour passer de la base à l'acide, ajoute un atome H et augmente la charge électrique de 1 (−2 + 1 = −1)."
+        ],
+        "slots": [
+          {
+            "id": "base1",
+            "label": "Base conjuguée de HNO₂",
+            "options": [
+              "NO2-",
+              "NO2",
+              "H2NO2+"
+            ],
+            "accepted": [
+              "NO2-"
+            ],
+            "points": 0.5
+          },
+          {
+            "id": "acide2",
+            "label": "Acide conjugué de CO₃²⁻",
+            "options": [
+              "H2CO3",
+              "HCO3-",
+              "HCO3"
+            ],
+            "accepted": [
+              "HCO3-"
+            ],
+            "points": 0.5
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "base1",
+          "description": "Base conjuguée de HNO₂",
+          "points": 0.5,
+          "automatic": true
+        },
+        {
+          "id": "acide2",
+          "description": "Acide conjugué de CO₃²⁻",
+          "points": 0.5,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "A1-P",
+          "text": "Quelle est la base conjuguée de l'ion dihydrogénophosphate $\\mathrm{H_2PO_4^-}$ ?",
+          "options": [
+            "$\\mathrm{H_3PO_4}$",
+            "$\\mathrm{HPO_4^{2-}}$",
+            "$\\mathrm{PO_4^{3-}}$",
+            "$\\mathrm{HPO_4^-}$"
+          ],
+          "correct": 1,
+          "response_type": "choice",
+          "points": 1,
+          "domain": "Atelier A · Couples acide/base et espèces ampholytes",
+          "skill": "C1 · Identifier l'acide et la base conjuguée",
+          "gap": "صعوبة في استنتاج صيغة الحمض المرافق أو القاعدة المرافقة مع احترام انحفاظ الشحنة والذرات.",
+          "recommendation": "للمرور من الحمض إلى القاعدة نحذف H⁺ (تنقص الشحنة بـ 1).",
+          "explanation": "En cédant un seul proton H⁺, H₂PO₄⁻ devient HPO₄²⁻."
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "L'ion hydrogénocarbonate $\\mathrm{HCO_3^-}$ intervient dans deux couples : $\\mathrm{H_2CO_3 / HCO_3^-}$ et $\\mathrm{HCO_3^- / CO_3^{2-}}$. Comment qualifie-t-on une telle espèce chimique ?",
+      "options": [
+        "Un catalyseur",
+        "Un ampholyte (ou espèce amphotère)",
+        "Un oxydant",
+        "Un acide fort"
+      ],
+      "correct": 1,
+      "points": 1,
+      "domain": "Atelier A · Couples acide/base et espèces ampholytes",
+      "skill": "C1 · Identifier l'acide et la base conjuguée",
+      "image": "",
+      "gap": "عدم التعرف على مفهوم الأمفوليت (النوع المتذبذب) مثل الماء H₂O أو أيون HCO₃⁻.",
+      "recommendation": "النوع الكيميائي الذي يلعب دور حمض في مزدوجة ودور قاعدة في مزدوجة أخرى يسمى أمفوليت (Ampholyte).",
+      "explanation": "Une espèce qui est l'acide d'un couple et la base d'un autre couple est appelée un ampholyte (ou espèce amphotère), comme HCO₃⁻ ou H₂O.",
+      "learning": {
+        "group": "Atelier A · Couples acide/base et espèces ampholytes",
+        "stage": "Reconnaître un ampholyte",
+        "hints": [
+          "Dans le premier couple, HCO₃⁻ est à droite (base). Dans le second, il est à gauche (acide).",
+          "Le préfixe « amphi- » signifie « des deux côtés »."
+        ]
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "A3",
+      "text": "L'eau $\\mathrm{H_2O}$ est également un ampholyte. Choisis les deux couples acide/base dans lesquels l'eau intervient.",
+      "options": [
+        "$\\mathrm{H_3O^+ / H_2O}$ et $\\mathrm{H_2O / HO^-}$",
+        "$\\mathrm{H_2O / H_3O^+}$ et $\\mathrm{HO^- / H_2O}$",
+        "$\\mathrm{H_3O^+ / HO^-}$ et $\\mathrm{H_2O / O^{2-}}$",
+        "$\\mathrm{H^+ / H_2O}$ et $\\mathrm{H_2O / OH}$"
+      ],
+      "correct": 0,
+      "points": 1,
+      "domain": "Atelier A · Couples acide/base et espèces ampholytes",
+      "skill": "C1 · Identifier l'acide et la base conjuguée",
+      "image": "",
+      "gap": "عكس ترتيب الحمض والقاعدة في مزدوجتي الماء.",
+      "recommendation": "تذكر مزدوجتي الماء جيداً: الماء قاعدة في H₃O⁺ / H₂O وحمض في H₂O / HO⁻.",
+      "explanation": "L'eau est la base conjuguée de l'ion oxonium H₃O⁺ (couple H₃O⁺/H₂O) et l'acide conjugué de l'ion hydroxyde HO⁻ (couple H₂O/HO⁻).",
+      "learning": {
+        "group": "Atelier A · Couples acide/base et espèces ampholytes",
+        "stage": "Les couples de l'eau",
+        "hints": [
+          "Vérifie que l'espèce la plus riche en hydrogène est toujours placée à gauche du slash."
+        ]
+      },
+      "response_type": "choice",
+      "practice": [
+        {
+          "id": "A3-P",
+          "text": "Dans le couple $\\mathrm{H_2O / HO^-}$, quel rôle joue la molécule d'eau $\\mathrm{H_2O}$ ?",
+          "options": [
+            "Le rôle de base",
+            "Le rôle d'acide",
+            "Le rôle de produit spectateur"
+          ],
+          "correct": 1,
+          "response_type": "choice",
+          "points": 1,
+          "domain": "Atelier A · Couples acide/base et espèces ampholytes",
+          "skill": "C1 · Identifier l'acide et la base conjuguée",
+          "gap": "عكس ترتيب الحمض والقاعدة في مزدوجتي الماء.",
+          "recommendation": "تذكر مزدوجتي الماء جيداً: الماء قاعدة في H₃O⁺ / H₂O وحمض في H₂O / HO⁻.",
+          "explanation": "Dans H₂O / HO⁻, l'eau est placée à gauche : elle cède un proton H⁺ et joue donc le rôle d'acide."
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "text": "Atelier B · 25 min. Écris la demi-équation protonique associée au couple $\\mathrm{C_6H_5COOH / C_6H_5COO^-}$ dans le sens de la dissociation de l'acide benzoïque.",
+      "options": [
+        "$\\mathrm{C_6H_5COOH + H^+ = C_6H_5COO^-}$",
+        "$\\mathrm{C_6H_5COOH = C_6H_5COO^- + H^+}$",
+        "$\\mathrm{C_6H_5COO^- = C_6H_5COOH + H^+}$",
+        "$\\mathrm{C_6H_5COOH + H_2O = C_6H_5COO^- + H^+}$"
+      ],
+      "correct": 1,
+      "points": 1,
+      "domain": "Atelier B · Demi-équations acido-basiques",
+      "skill": "C2 · Écrire une demi-équation acido-basique",
+      "image": "",
+      "gap": "إضافة الماء H₂O داخل نصف المعادلة البروتونية أو وضع H⁺ في الجهة الخاطئة.",
+      "recommendation": "نصف المعادلة البروتونية تربط فقط بين الحمض والقاعدة المرافقة والبروتون H⁺ بدون ماء: Acide = Base + H⁺.",
+      "explanation": "La demi-équation protonique s'écrit sans faire intervenir l'eau : C₆H₅COOH = C₆H₅COO⁻ + H⁺. On vérifie la conservation des éléments et de la charge (0 = −1 + 1).",
+      "learning": {
+        "group": "Atelier B · Demi-équations acido-basiques",
+        "stage": "Demi-équation d'un acide carboxylique",
+        "hints": [
+          "Une demi-équation protonique ne contient que les deux espèces du couple et H⁺.",
+          "Vérifie la conservation de la charge électrique de chaque côté du signe « = »."
+        ]
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "B2",
+      "text": "On considère le couple $\\mathrm{CH_3NH_3^+ / CH_3NH_2}$. Complète la demi-équation lorsque la base $\\mathrm{CH_3NH_2}$ capte un proton : $\\mathrm{CH_3NH_2 + \\dots = \\dots}$",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier B · Demi-équations acido-basiques",
+      "skill": "C2 · Écrire une demi-équation acido-basique",
+      "image": "",
+      "gap": "صعوبة في كتابة نصف المعادلة انطلاقاً من القاعدة كمتفاعل.",
+      "recommendation": "عندما تتفاعل القاعدة، نكتب القاعدة + H⁺ في اليسار والحمض المرافق في اليمين.",
+      "explanation": "La base CH₃NH₂ capte un proton H⁺ pour former son acide conjugué CH₃NH₃⁺ : CH₃NH₂ + H⁺ = CH₃NH₃⁺.",
+      "learning": {
+        "group": "Atelier B · Demi-équations acido-basiques",
+        "stage": "Demi-équation à partir d'une base",
+        "hints": [
+          "Une base est un capteur de proton H⁺.",
+          "Le produit formé est l'acide du couple."
+        ],
+        "slots": [
+          {
+            "id": "reactif2",
+            "label": "Particule captée par la base",
+            "options": [
+              "H+",
+              "H3O+",
+              "HO-",
+              "e-"
+            ],
+            "accepted": [
+              "H+"
+            ],
+            "points": 0.5
+          },
+          {
+            "id": "produit",
+            "label": "Espèce formée à droite",
+            "options": [
+              "CH3NH3+",
+              "CH3NH-",
+              "CH3NH3"
+            ],
+            "accepted": [
+              "CH3NH3+"
+            ],
+            "points": 0.5
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "reactif2",
+          "description": "Particule captée par la base",
+          "points": 0.5,
+          "automatic": true
+        },
+        {
+          "id": "produit",
+          "description": "Espèce formée à droite",
+          "points": 0.5,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "text": "Écris la demi-équation protonique associée au couple $\\mathrm{H_3O^+ / H_2O}$ dans le sens où l'ion oxonium $\\mathrm{H_3O^+}$ joue le rôle d'acide.",
+      "options": [
+        "$\\mathrm{H_3O^+ = HO^- + 2 H^+}$",
+        "$\\mathrm{H_3O^+ = H_2O + H^+}$",
+        "$\\mathrm{H_2O = H_3O^+ + H^+}$",
+        "$\\mathrm{H_3O^+ + H^+ = 2 H_2O}$"
+      ],
+      "correct": 1,
+      "points": 1,
+      "domain": "Atelier B · Demi-équations acido-basiques",
+      "skill": "C2 · Écrire une demi-équation acido-basique",
+      "image": "",
+      "gap": "الخلط بين مزدوجتي الماء عند كتابة نصف المعادلة.",
+      "recommendation": "حدد أولاً المزدوجة المعنية (هنا H₃O⁺ / H₂O)، ثم طبق القاعدة: Acide = Base + H⁺.",
+      "explanation": "Dans le couple H₃O⁺ / H₂O, l'acide est H₃O⁺ et sa base conjuguée est H₂O. La demi-équation est donc : H₃O⁺ = H₂O + H⁺.",
+      "learning": {
+        "group": "Atelier B · Demi-équations acido-basiques",
+        "stage": "Demi-équation du couple H₃O⁺/H₂O",
+        "hints": [
+          "L'acide du couple est H₃O⁺ et sa base conjuguée est H₂O."
+        ]
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "B4",
+      "text": "On considère le diacide $\\mathrm{H_2SO_4}$ capable de céder deux protons selon le couple global $\\mathrm{H_2SO_4 / SO_4^{2-}}$. Équilibre sa demi-équation protonique : $\\mathrm{H_2SO_4 = SO_4^{2-} + n\\,H^+}$. Quelle est la valeur de $n$ ?",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier B · Demi-équations acido-basiques",
+      "skill": "C2 · Écrire une demi-équation acido-basique",
+      "image": "",
+      "gap": "نسيان موازنة عدد البروتونات H⁺ في حالة ثنائي الحمض أو ثنائي القاعدة.",
+      "recommendation": "تأكد من انحفاظ عنصر الهيدروجين وانحفاظ الشحنة الكهربائية في طرفي نصف المعادلة.",
+      "explanation": "H₂SO₄ cède 2 protons H⁺ pour former SO₄²⁻. La conservation de H donne n = 2, et la conservation de la charge donne 0 = −2 + 2×(+1).",
+      "learning": {
+        "group": "Atelier B · Demi-équations acido-basiques",
+        "stage": "Cas d'un diacide",
+        "hints": [
+          "Compte le nombre d'atomes d'hydrogène perdus entre H₂SO₄ et SO₄²⁻.",
+          "Vérifie que la charge totale à droite vaut 0 comme à gauche."
+        ]
+      },
+      "response_type": "numeric",
+      "numeric": {
+        "value": 2,
+        "unit": "",
+        "units": {
+          "": 1
+        },
+        "absoluteTolerance": 0,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "result",
+          "description": "Coefficient stœchiométrique n de H⁺",
+          "points": 1,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "B4-P",
+          "text": "Pour le couple $\\mathrm{H_2CO_3 / CO_3^{2-}}$, quelle demi-équation globale est correctement équilibrée ?",
+          "options": [
+            "$\\mathrm{H_2CO_3 = CO_3^{2-} + H^+}$",
+            "$\\mathrm{H_2CO_3 = CO_3^{2-} + 2 H^+}$",
+            "$\\mathrm{H_2CO_3 + 2 H^+ = CO_3^{2-}}$"
+          ],
+          "correct": 1,
+          "response_type": "choice",
+          "points": 1,
+          "domain": "Atelier B · Demi-équations acido-basiques",
+          "skill": "C2 · Écrire une demi-équation acido-basique",
+          "gap": "نسيان موازنة عدد البروتونات H⁺ في حالة ثنائي الحمض أو ثنائي القاعدة.",
+          "recommendation": "تأكد من انحفاظ عنصر الهيدروجين وانحفاظ الشحنة الكهربائية في طرفي نصف المعادلة.",
+          "explanation": "Deux protons H⁺ sont cédés : H₂CO₃ = CO₃²⁻ + 2 H⁺."
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "text": "Atelier C · 25 min. On dissout de l'acide méthanoïque $\\mathrm{HCOOH}$ dans l'eau $\\mathrm{H_2O}$. Les couples mis en jeu sont $\\mathrm{HCOOH / HCOO^-}$ et $\\mathrm{H_3O^+ / H_2O}$. Identifie les deux réactifs qui se trouvent à gauche dans les demi-équations.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier C · Équations-bilans simples",
+      "skill": "C3 · Établir l'équation-bilan d'une réaction acido-basique",
+      "image": "",
+      "gap": "اختيار مزدوجة الماء الخاطئة عند تفاعل حمض مع الماء.",
+      "recommendation": "الحمض يتفاعل دائماً مع قاعدة! بما أن HCOOH حمض، فإن الماء H₂O يلعب دور قاعدة (المزدوجة H₃O⁺ / H₂O).",
+      "explanation": "L'acide HCOOH réagit avec la base H₂O. Les deux demi-équations s'écrivent : HCOOH = HCOO⁻ + H⁺ et H₂O + H⁺ = H₃O⁺.",
+      "learning": {
+        "group": "Atelier C · Équations-bilans simples",
+        "stage": "Identifier les réactifs",
+        "hints": [
+          "Un acide réagit obligatoirement avec une base.",
+          "Dans le couple H₃O⁺ / H₂O, l'eau est la base."
+        ],
+        "slots": [
+          {
+            "id": "r1",
+            "label": "Réactif acide",
+            "options": [
+              "HCOOH",
+              "HCOO-"
+            ],
+            "accepted": [
+              "HCOOH"
+            ],
+            "points": 0.5
+          },
+          {
+            "id": "r2",
+            "label": "Réactif basique",
+            "options": [
+              "H2O",
+              "H3O+"
+            ],
+            "accepted": [
+              "H2O"
+            ],
+            "points": 0.5
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "r1",
+          "description": "Réactif acide",
+          "points": 0.5,
+          "automatic": true
+        },
+        {
+          "id": "r2",
+          "description": "Réactif basique",
+          "points": 0.5,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "En additionnant membre à membre les deux demi-équations : $\\mathrm{HCOOH = HCOO^- + H^+}$ et $\\mathrm{H_2O + H^+ = H_3O^+}$, quelle équation de réaction obtient-on ?",
+      "options": [
+        "$\\mathrm{HCOOH + H_2O \\rightleftharpoons HCOO^- + H_3O^+}$",
+        "$\\mathrm{HCOOH + H_3O^+ \\rightleftharpoons HCOO^- + H_2O}$",
+        "$\\mathrm{HCOOH + H_2O \\rightleftharpoons HCOO^- + HO^-}$",
+        "$\\mathrm{HCOOH + H_2O + H^+ \\rightleftharpoons HCOO^- + H_3O^+}$"
+      ],
+      "correct": 0,
+      "points": 1,
+      "domain": "Atelier C · Équations-bilans simples",
+      "skill": "C3 · Établir l'équation-bilan d'une réaction acido-basique",
+      "image": "",
+      "gap": "الخلط بين المتفاعلات والنواتج عند جمع نصفي المعادلتين.",
+      "recommendation": "اجمع طرفي اليسار معاً وطرفي اليمين معاً، ثم اختزل H⁺ من الجهتين.",
+      "explanation": "La somme donne : HCOOH + H₂O + H⁺ ⇌ HCOO⁻ + H⁺ + H₃O⁺. En simplifiant par H⁺, on obtient : HCOOH + H₂O ⇌ HCOO⁻ + H₃O⁺.",
+      "learning": {
+        "group": "Atelier C · Équations-bilans simples",
+        "stage": "Additionner les demi-équations",
+        "hints": [
+          "Les espèces situées à gauche de « = » restent dans les réactifs.",
+          "Simplifie par H⁺ qui apparaît des deux côtés."
+        ]
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "C3",
+      "text": "On dissout maintenant de l'ammoniac $\\mathrm{NH_3}$ (une base) dans l'eau $\\mathrm{H_2O}$. Couples : $\\mathrm{NH_4^+ / NH_3}$ et $\\mathrm{H_2O / HO^-}$. Quelle est l'équation de la réaction de $\\mathrm{NH_3}$ avec l'eau ?",
+      "options": [
+        "$\\mathrm{NH_3 + H_2O \\rightleftharpoons NH_4^+ + H_3O^+}$",
+        "$\\mathrm{NH_3 + HO^- \\rightleftharpoons NH_4^+ + H_2O}$",
+        "$\\mathrm{NH_3 + H_2O \\rightleftharpoons NH_4^+ + HO^-}$",
+        "$\\mathrm{NH_4^+ + H_2O \\rightleftharpoons NH_3 + HO^-}$"
+      ],
+      "correct": 2,
+      "points": 1,
+      "domain": "Atelier C · Équations-bilans simples",
+      "skill": "C3 · Établir l'équation-bilan d'une réaction acido-basique",
+      "image": "",
+      "gap": "عدم التمييز بين تفاعل حمض مع الماء (ينتج H₃O⁺) وتفاعل قاعدة مع الماء (ينتج HO⁻).",
+      "recommendation": "القاعدة تتفاعل مع الماء كحمض (المزدوجة H₂O / HO⁻)، فتنتج أيونات الهيدروكسيد HO⁻.",
+      "explanation": "NH₃ capte un proton (NH₃ + H⁺ = NH₄⁺) et H₂O cède un proton (H₂O = HO⁻ + H⁺). L'équation-bilan est : NH₃ + H₂O ⇌ NH₄⁺ + HO⁻.",
+      "learning": {
+        "group": "Atelier C · Équations-bilans simples",
+        "stage": "Réaction d'une base avec l'eau",
+        "hints": [
+          "La base NH₃ capte H⁺ auprès de l'eau H₂O.",
+          "Quand H₂O perd H⁺, il se forme HO⁻."
+        ]
+      },
+      "response_type": "choice",
+      "practice": [
+        {
+          "id": "C3-P",
+          "text": "Écris l'équation de la réaction de la base $\\mathrm{CH_3COO^-}$ avec l'eau $\\mathrm{H_2O}$.",
+          "options": [
+            "$\\mathrm{CH_3COO^- + H_2O \\rightleftharpoons CH_3COOH + H_3O^+}$",
+            "$\\mathrm{CH_3COO^- + H_2O \\rightleftharpoons CH_3COOH + HO^-}$",
+            "$\\mathrm{CH_3COOH + H_2O \\rightleftharpoons CH_3COO^- + HO^-}$"
+          ],
+          "correct": 1,
+          "response_type": "choice",
+          "points": 1,
+          "domain": "Atelier C · Équations-bilans simples",
+          "skill": "C3 · Établir l'équation-bilan d'une réaction acido-basique",
+          "gap": "عدم التمييز بين تفاعل حمض مع الماء (ينتج H₃O⁺) وتفاعل قاعدة مع الماء (ينتج HO⁻).",
+          "recommendation": "القاعدة تتفاعل مع الماء كحمض (المزدوجة H₂O / HO⁻)، فتنتج أيونات الهيدروكسيد HO⁻.",
+          "explanation": "CH₃COO⁻ capte un proton de H₂O pour donner CH₃COOH et HO⁻."
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "Lors d'un titrage acido-basique, on fait réagir l'acide éthanoïque $\\mathrm{CH_3COOH}$ avec une solution d'hydroxyde de sodium $(\\mathrm{Na^+ + HO^-})$. Couples : $\\mathrm{CH_3COOH / CH_3COO^-}$ et $\\mathrm{H_2O / HO^-}$. Quelle est l'équation de la réaction support du titrage ?",
+      "options": [
+        "$\\mathrm{CH_3COOH + HO^- \\rightarrow CH_3COO^- + H_2O}$",
+        "$\\mathrm{CH_3COOH + NaOH \\rightarrow CH_3COONa + H_3O^+}$",
+        "$\\mathrm{CH_3COO^- + H_2O \\rightarrow CH_3COOH + HO^-}$",
+        "$\\mathrm{CH_3COOH + H_2O \\rightarrow CH_3COO^- + H_3O^+}$"
+      ],
+      "correct": 0,
+      "points": 1,
+      "domain": "Atelier C · Équations-bilans simples",
+      "skill": "C3 · Établir l'équation-bilan d'une réaction acido-basique",
+      "image": "",
+      "gap": "إقحام الأيونات المتفرجة مثل Na⁺ في معادلة التفاعل حمض-قاعدة.",
+      "recommendation": "الأيونات المتفرجة (مثل Na⁺ و Cl⁻) لا تشارك في تبادل البروتونات ولا تكتب في المعادلة الحصيلة.",
+      "explanation": "L'ion Na⁺ est spectateur. L'acide CH₃COOH réagit avec la base HO⁻ selon : CH₃COOH + HO⁻ → CH₃COO⁻ + H₂O.",
+      "learning": {
+        "group": "Atelier C · Équations-bilans simples",
+        "stage": "Réaction de titrage",
+        "hints": [
+          "L'ion sodium Na⁺ n'appartient à aucun couple acide/base : c'est un ion spectateur.",
+          "Écris les demi-équations pour CH₃COOH et HO⁻ puis additionne-les."
+        ]
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "D1",
+      "text": "Atelier D · 15 min. On fait réagir de l'acide sulfurique $\\mathrm{H_2SO_4}$ (diacide, couple $\\mathrm{H_2SO_4 / SO_4^{2-}}$) avec les ions hydroxyde $\\mathrm{HO^-}$ (couple $\\mathrm{H_2O / HO^-}$). Par quel coefficient faut-il multiplier la demi-équation de $\\mathrm{HO^-}$ avant d'additionner les deux demi-équations ?",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier D · Équations-bilans avec coefficients stœchiométriques",
+      "skill": "C4 · Équilibrer une équation-bilan polyprotique",
+      "image": "",
+      "gap": "نسيان توحيد عدد البروتونات المتبادلة بين نصفي المعادلتين قبل الجمع.",
+      "recommendation": "يجب أن يكون عدد البروتونات الممنوحة من الحمض مساوياً لعدد البروتونات المكتسبة من طرف القاعدة.",
+      "explanation": "H₂SO₄ libère 2 H⁺ (H₂SO₄ = SO₄²⁻ + 2 H⁺), alors qu'un seul ion HO⁻ capte 1 H⁺ (HO⁻ + H⁺ = H₂O). Il faut donc multiplier la seconde demi-équation par 2.",
+      "learning": {
+        "group": "Atelier D · Équations-bilans avec coefficients stœchiométriques",
+        "stage": "Égaliser le nombre de protons transférés",
+        "hints": [
+          "Combien de protons H⁺ cède une molécule H₂SO₄ ?",
+          "Combien de protons H⁺ capte un ion HO⁻ ?"
+        ]
+      },
+      "response_type": "numeric",
+      "numeric": {
+        "value": 2,
+        "unit": "",
+        "units": {
+          "": 1
+        },
+        "absoluteTolerance": 0,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "result",
+          "description": "Coefficient multiplicateur de la demi-équation de HO⁻",
+          "points": 1,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "text": "Déduis-en l'équation-bilan équilibrée de la réaction totale entre $\\mathrm{H_2SO_4}$ et $\\mathrm{HO^-}$.",
+      "options": [
+        "$\\mathrm{H_2SO_4 + HO^- \\rightarrow SO_4^{2-} + H_2O}$",
+        "$\\mathrm{H_2SO_4 + 2 HO^- \\rightarrow SO_4^{2-} + 2 H_2O}$",
+        "$\\mathrm{H_2SO_4 + 2 HO^- \\rightarrow SO_4^{2-} + H_2O}$",
+        "$\\mathrm{2 H_2SO_4 + HO^- \\rightarrow 2 SO_4^{2-} + H_2O}$"
+      ],
+      "correct": 1,
+      "points": 1,
+      "domain": "Atelier D · Équations-bilans avec coefficients stœchiométriques",
+      "skill": "C4 · Équilibrer une équation-bilan polyprotique",
+      "image": "",
+      "gap": "عدم ضرب جميع أطراف نصف المعادلة في المعامل التناسبي.",
+      "recommendation": "عند ضرب نصف المعادلة في 2، تأكد من ضرب المتفاعل والناتج معاً: 2 HO⁻ + 2 H⁺ = 2 H₂O.",
+      "explanation": "En additionnant H₂SO₄ = SO₄²⁻ + 2 H⁺ et 2 HO⁻ + 2 H⁺ = 2 H₂O, les 2 H⁺ s'éliminent et on obtient : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+      "learning": {
+        "group": "Atelier D · Équations-bilans avec coefficients stœchiométriques",
+        "stage": "Équation-bilan avec un diacide",
+        "hints": [
+          "Vérifie la conservation de la charge électrique : 0 + 2×(−1) = −2."
+        ]
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "D3",
+      "text": "On fait réagir des ions carbonate $\\mathrm{CO_3^{2-}}$ (dibase, couple $\\mathrm{H_2CO_3 / CO_3^{2-}}$) avec des ions oxonium $\\mathrm{H_3O^+}$ (couple $\\mathrm{H_3O^+ / H_2O}$). Complète les coefficients stœchiométriques de l'équation : $\\mathrm{CO_3^{2-} + a\\,H_3O^+ \\rightarrow H_2CO_3 + b\\,H_2O}$.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier D · Équations-bilans avec coefficients stœchiométriques",
+      "skill": "C4 · Équilibrer une équation-bilan polyprotique",
+      "image": "",
+      "gap": "خطأ في موازنة جزيئات الماء الناتجة عند تفاعل قاعدة مع H₃O⁺.",
+      "recommendation": "اكتب نصفي المعادلتين، وحد عدد H⁺، ثم تحقق من انحفاظ الذرات (H و O) والشحنة.",
+      "explanation": "Demi-équations : CO₃²⁻ + 2 H⁺ = H₂CO₃ et 2 × (H₃O⁺ = H₂O + H⁺). La somme donne : CO₃²⁻ + 2 H₃O⁺ → H₂CO₃ + 2 H₂O. Ainsi a = 2 et b = 2.",
+      "learning": {
+        "group": "Atelier D · Équations-bilans avec coefficients stœchiométriques",
+        "stage": "Réaction d'une dibase avec H₃O⁺",
+        "hints": [
+          "L'ion CO₃²⁻ capte 2 protons H⁺ pour devenir H₂CO₃.",
+          "Chaque ion H₃O⁺ cède 1 proton H⁺ et devient 1 molécule H₂O."
+        ],
+        "slots": [
+          {
+            "id": "a",
+            "label": "Coefficient a (devant H₃O⁺)",
+            "options": [],
+            "accepted": [
+              "2"
+            ],
+            "points": 0.5
+          },
+          {
+            "id": "b",
+            "label": "Coefficient b (devant H₂O)",
+            "options": [],
+            "accepted": [
+              "2"
+            ],
+            "points": 0.5
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "a",
+          "description": "Coefficient a (devant H₃O⁺)",
+          "points": 0.5,
+          "automatic": true
+        },
+        {
+          "id": "b",
+          "description": "Coefficient b (devant H₂O)",
+          "points": 0.5,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "D3-P",
+          "text": "Équilibre l'équation entre l'ion phosphate $\\mathrm{PO_4^{3-}}$ (couple $\\mathrm{H_3PO_4 / PO_4^{3-}}$) et $\\mathrm{H_3O^+}$. Quel coefficient se place devant $\\mathrm{H_3O^+}$ ?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "correct": 2,
+          "response_type": "choice",
+          "points": 1,
+          "domain": "Atelier D · Équations-bilans avec coefficients stœchiométriques",
+          "skill": "C4 · Équilibrer une équation-bilan polyprotique",
+          "gap": "خطأ في موازنة جزيئات الماء الناتجة عند تفاعل قاعدة مع H₃O⁺.",
+          "recommendation": "اكتب نصفي المعادلتين، وحد عدد H⁺، ثم تحقق من انحفاظ الذرات (H و O) والشحنة.",
+          "explanation": "PO₄³⁻ capte 3 H⁺ pour donner H₃PO₄. Il faut donc 3 H₃O⁺ : PO₄³⁻ + 3 H₃O⁺ → H₃PO₄ + 3 H₂O."
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "text": "On mélange une solution d'acide phosphorique $\\mathrm{H_3PO_4}$ (couple $\\mathrm{H_3PO_4 / PO_4^{3-}}$) et une solution de carbonate de sodium contenant $\\mathrm{CO_3^{2-}}$ (couple $\\mathrm{H_2CO_3 / CO_3^{2-}}$). Quels sont les plus petits coefficients entiers $x$ et $y$ dans l'équation : $x\\,\\mathrm{H_3PO_4} + y\\,\\mathrm{CO_3^{2-}} \\rightarrow x\\,\\mathrm{PO_4^{3-}} + y\\,\\mathrm{H_2CO_3}$ ?",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier D · Équations-bilans avec coefficients stœchiométriques",
+      "skill": "C4 · Équilibrer une équation-bilan polyprotique",
+      "image": "",
+      "gap": "صعوبة في إيجاد المضاعف المشترك الأصغر لعدد البروتونات المتبادلة (3 و 2).",
+      "recommendation": "ابحث عن المضاعف المشترك الأصغر لعدد البروتونات (هنا 6 بروتونات): اضرب المعادلة الأولى في 2 والثانية في 3.",
+      "explanation": "H₃PO₄ cède 3 H⁺ et CO₃²⁻ capte 2 H⁺. Le plus petit commun multiple est 6 H⁺. On multiplie la demi-équation de H₃PO₄ par x = 2 et celle de CO₃²⁻ par y = 3.",
+      "learning": {
+        "group": "Atelier D · Équations-bilans avec coefficients stœchiométriques",
+        "stage": "Échange de 6 protons (PPCM)",
+        "hints": [
+          "H₃PO₄ libère 3 protons H⁺ ; CO₃²⁻ capte 2 protons H⁺.",
+          "Cherche le plus petit multiple commun à 3 et 2."
+        ],
+        "slots": [
+          {
+            "id": "x",
+            "label": "Coefficient x (devant H₃PO₄)",
+            "options": [],
+            "accepted": [
+              "2"
+            ],
+            "points": 0.5
+          },
+          {
+            "id": "y",
+            "label": "Coefficient y (devant CO₃²⁻)",
+            "options": [],
+            "accepted": [
+              "3"
+            ],
+            "points": 0.5
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "x",
+          "description": "Coefficient x (devant H₃PO₄)",
+          "points": 0.5,
+          "automatic": true
+        },
+        {
+          "id": "y",
+          "description": "Coefficient y (devant CO₃²⁻)",
+          "points": 0.5,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "text": "Ticket de sortie · 15 min en individuel. Pour le couple $\\mathrm{C_2H_5NH_3^+ / C_2H_5NH_2}$, identifie la base conjuguée et indique si elle se place à gauche ou à droite du signe « = » lorsque l'acide se dissocie.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Ticket de sortie",
+      "skill": "C1 · Identifier l'acide et la base conjuguée",
+      "image": "",
+      "gap": "خلط بين الحمض والقاعدة المرافقة أو موضعهما في نصف المعادلة.",
+      "recommendation": "الحمض هو النوع الذي يملك بروتون H⁺ إضافياً، وعند تفككه يعطي القاعدة + H⁺ على اليمين.",
+      "explanation": "La base conjuguée est C₂H₅NH₂. Dans la demi-équation C₂H₅NH₃⁺ = C₂H₅NH₂ + H⁺, elle se place à droite.",
+      "learning": {
+        "group": "Ticket de sortie",
+        "stage": "Ticket de sortie 1 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "base",
+            "label": "Formule de la base conjuguée",
+            "options": [
+              "C2H5NH3+",
+              "C2H5NH2"
+            ],
+            "accepted": [
+              "C2H5NH2"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "cote",
+            "label": "Position dans la demi-équation de dissociation",
+            "options": [
+              "à gauche",
+              "à droite"
+            ],
+            "accepted": [
+              "à droite"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "base",
+          "description": "Formule de la base conjuguée",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "cote",
+          "description": "Position dans la demi-équation de dissociation",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "text": "Écris la demi-équation protonique du couple $\\mathrm{HClO / ClO^-}$ dans le sens où l'acide hypochloreux $\\mathrm{HClO}$ cède un proton.",
+      "options": [
+        "$\\mathrm{HClO + H^+ = ClO^-}$",
+        "$\\mathrm{HClO = ClO^- + H^+}$",
+        "$\\mathrm{ClO^- = HClO + H^+}$",
+        "$\\mathrm{HClO + H_2O = ClO^- + H_3O^+}$"
+      ],
+      "correct": 1,
+      "points": 2,
+      "domain": "Ticket de sortie",
+      "skill": "C2 · Écrire une demi-équation acido-basique",
+      "image": "",
+      "gap": "الخلط بين نصف المعادلة البروتونية ومعادلة التفاعل الكاملة مع الماء.",
+      "recommendation": "نصف المعادلة البروتونية تحتوي فقط على طرفي المزدوجة والبروتون H⁺.",
+      "explanation": "La demi-équation protonique associée au couple HClO / ClO⁻ est : HClO = ClO⁻ + H⁺.",
+      "learning": {
+        "group": "Ticket de sortie",
+        "stage": "Ticket de sortie 2 sur 4",
+        "hints": []
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "S3",
+      "text": "On fait réagir l'acide fluorhydrique $\\mathrm{HF}$ (couple $\\mathrm{HF / F^-}$) avec l'ammoniac $\\mathrm{NH_3}$ (couple $\\mathrm{NH_4^+ / NH_3}$). Quels sont les deux produits formés dans l'équation-bilan ?",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Ticket de sortie",
+      "skill": "C3 · Établir l'équation-bilan d'une réaction acido-basique",
+      "image": "",
+      "gap": "صعوبة في تحديد نواتج تفاعل حمض-قاعدة انطلاقاً من مزدوجتين.",
+      "recommendation": "الحمض الأول يتحول إلى قاعدته المرافقة، والقاعدة الثانية تتحول إلى حمضها المرافق.",
+      "explanation": "HF cède un proton pour former F⁻, et NH₃ capte ce proton pour former NH₄⁺. Équation : HF + NH₃ ⇌ F⁻ + NH₄⁺.",
+      "learning": {
+        "group": "Ticket de sortie",
+        "stage": "Ticket de sortie 3 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "prod1",
+            "label": "Base conjuguée formée (issue de HF)",
+            "options": [
+              "F-",
+              "H2F+"
+            ],
+            "accepted": [
+              "F-"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "prod2",
+            "label": "Acide conjugué formé (issu de NH₃)",
+            "options": [
+              "NH2-",
+              "NH4+"
+            ],
+            "accepted": [
+              "NH4+"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "prod1",
+          "description": "Base conjuguée formée (issue de HF)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "prod2",
+          "description": "Acide conjugué formé (issu de NH₃)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "text": "On fait réagir de l'acide oxalique $\\mathrm{H_2C_2O_4}$ (diacide, couple $\\mathrm{H_2C_2O_4 / C_2O_4^{2-}}$) avec une solution d'hydroxyde de sodium $(\\mathrm{Na^+ + HO^-})$ (couple $\\mathrm{H_2O / HO^-}$). Détermine les coefficients stœchiométriques $p$ et $q$ dans l'équation : $\\mathrm{H_2C_2O_4} + p\\,\\mathrm{HO^-} \\rightarrow \\mathrm{C_2O_4^{2-}} + q\\,\\mathrm{H_2O}$.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Ticket de sortie",
+      "skill": "C4 · Équilibrer une équation-bilan polyprotique",
+      "image": "",
+      "gap": "عدم موازنة عدد أيونات HO⁻ وجزيئات الماء H₂O عند تفاعل ثنائي الحمض.",
+      "recommendation": "بما أن H₂C₂O₄ يحرر 2 H⁺، نحتاج إلى 2 HO⁻ لالتقاطهما وتكوين 2 H₂O.",
+      "explanation": "H₂C₂O₄ = C₂O₄²⁻ + 2 H⁺ et 2 × (HO⁻ + H⁺ = H₂O). En additionnant, on obtient : H₂C₂O₄ + 2 HO⁻ → C₂O₄²⁻ + 2 H₂O, donc p = 2 et q = 2.",
+      "learning": {
+        "group": "Ticket de sortie",
+        "stage": "Ticket de sortie 4 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "p",
+            "label": "Coefficient p (devant HO⁻)",
+            "options": [],
+            "accepted": [
+              "2"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "q",
+            "label": "Coefficient q (devant H₂O)",
+            "options": [],
+            "accepted": [
+              "2"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "p",
+          "description": "Coefficient p (devant HO⁻)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "q",
+          "description": "Coefficient q (devant H₂O)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    }
+  ]
+}
