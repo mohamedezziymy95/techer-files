@@ -156,6 +156,17 @@
       "questions_count": 5
     },
     {
+  "id": "1BAC_PC_TRAVAIL_PUISSANCE_PROGRESSIF_2026",
+  "title": "Travail et puissance d’une force · Du premier calcul aux défis de sciences mathématiques",
+  "subject": "الفيزياء والكيمياء",
+  "level": "1BAC",
+  "type": "practice",
+  "type_label": "تدريب متدرج • الشغل والقدرة (الاستطاعة)",
+  "duration": 120,
+  "path": "1BAC/physics/travail_puissance_1bac_2026.json",
+  "questions_count": 42
+},
+    {
       "id": "pc_rotation_quantite_matiere_v2",
       "title": "Devoir 2 — Rotation et quantité de matière",
       "subject": "الفيزياء والكيمياء",
