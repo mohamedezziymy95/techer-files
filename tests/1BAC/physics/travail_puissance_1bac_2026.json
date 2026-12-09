@@ -1,0 +1,2766 @@
+{
+  "id": "1BAC_PC_TRAVAIL_PUISSANCE_PROGRESSIF_2026",
+  "title": "Travail et puissance d’une force · Du premier calcul aux défis de sciences mathématiques",
+  "subject": "الفيزياء والكيمياء",
+  "level": "1BAC",
+  "type": "practice",
+  "type_label": "تدريب متدرج • الشغل والاستطاعة",
+  "duration": 120,
+  "version": "2026.12.1",
+  "schema_version": 3,
+  "questions_count": 42,
+  "questions": [
+    {
+      "id": "T01",
+      "text": "Palier 1 · Comprendre le travail d’une force\nLe sac à l’arrêt\nDans le référentiel de la salle, Inès maintient un sac immobile pendant 20 s. Quel travail la force de sa main fournit-elle au sac pendant cette attente ?",
+      "options": [
+        "Un travail proportionnel aux 20 s d’attente.",
+        "Un travail positif, car la main exerce une force vers le haut.",
+        "Un travail négatif, car le poids est dirigé vers le bas.",
+        "0 J, car le point d’application reste à la même position."
+      ],
+      "correct": 3,
+      "points": 1,
+      "domain": "Comprendre le travail d’une force",
+      "skill": "Repérer le déplacement du point d’application",
+      "image": "",
+      "gap": "ربط الشغل الميكانيكي بالمجهود العضلي أو بالمدة فقط.",
+      "recommendation": "حدّد شكون كيدير القوة وفين كتطبّق، وتبّع حركة نقطة التأثير.",
+      "explanation": "Le système est le sac. Le point de contact avec la main reste fixe dans la salle. Son déplacement vaut zéro, donc $W_{\\rm main}=\\vec F\\cdot\\vec 0=0\\ \\mathrm{J}$. La durée de l’effort musculaire ne change pas ce résultat.",
+      "response_type": "choice",
+      "learning": {
+        "group": "Palier 1 · Comprendre le travail d’une force",
+        "stage": "Le sac à l’arrêt",
+        "hints": [
+          "Repère le système étudié et le point où la main agit.",
+          "Compare les positions initiale et finale de ce point pendant l’attente."
+        ]
+      },
+      "practice": [
+        {
+          "id": "T01-R",
+          "text": "Une main comprime lentement un ressort fixé à un mur. L’extrémité que pousse la main avance de 3 cm dans le sens de sa force. Quel est le travail de la main sur le ressort ?",
+          "response_type": "choice",
+          "options": [
+            "Nul, le mur reste immobile.",
+            "Moteur, le point de contact avance dans le sens de la force.",
+            "Résistant, le ressort s’oppose au geste."
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Comprendre le travail d’une force",
+          "skill": "Repérer le déplacement du point d’application",
+          "gap": "ربط الشغل الميكانيكي بالمجهود العضلي أو بالمدة فقط.",
+          "recommendation": "حدّد شكون كيدير القوة وفين كتطبّق، وتبّع حركة نقطة التأثير.",
+          "explanation": "Le point d’application sur l’extrémité libre se déplace dans le sens de la poussée. La main fournit un travail positif au ressort, qui se déforme."
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "text": "Trois directions sur le quai\nUn chariot avance horizontalement vers la droite. Classe le travail de chacune des forces indiquées pendant ce déplacement.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Comprendre le travail d’une force",
+      "skill": "Classer un travail d’après son signe",
+      "image": "",
+      "gap": "الخلط بين اتجاه القوة وإشارة شغلها.",
+      "recommendation": "رسم سهم الحركة وسهم القوة من نفس النقطة وشوف واش الزاوية حادة ولا قائمة ولا منفرجة.",
+      "explanation": "La traction accompagne le déplacement, donc $\\cos 0^\\circ=1$ et son travail est moteur. Le freinage s’y oppose, donc $\\cos 180^\\circ=-1$ et son travail est résistant. Le poids est perpendiculaire au déplacement horizontal, donc son travail est nul.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 1 · Comprendre le travail d’une force",
+        "stage": "Trois directions sur le quai",
+        "hints": [
+          "Imagine les trois forces appliquées au même chariot.",
+          "L’angle avec le déplacement vaut 0°, 180° ou 90°."
+        ],
+        "slots": [
+          {
+            "id": "traction",
+            "label": "Traction horizontale vers la droite",
+            "options": [
+              "résistant",
+              "moteur",
+              "nul"
+            ],
+            "accepted": [
+              "moteur"
+            ],
+            "points": 0.3333333333333333
+          },
+          {
+            "id": "frein",
+            "label": "Freinage horizontal vers la gauche",
+            "options": [
+              "résistant",
+              "nul",
+              "moteur"
+            ],
+            "accepted": [
+              "résistant"
+            ],
+            "points": 0.3333333333333333
+          },
+          {
+            "id": "poids",
+            "label": "Poids vertical vers le bas",
+            "options": [
+              "résistant",
+              "nul",
+              "moteur"
+            ],
+            "accepted": [
+              "nul"
+            ],
+            "points": 0.3333333333333333
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "traction",
+          "description": "Traction horizontale vers la droite",
+          "points": 0.3333333333333333,
+          "automatic": true
+        },
+        {
+          "id": "frein",
+          "description": "Freinage horizontal vers la gauche",
+          "points": 0.3333333333333333,
+          "automatic": true
+        },
+        {
+          "id": "poids",
+          "description": "Poids vertical vers le bas",
+          "points": 0.3333333333333333,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T02-R",
+          "text": "Un sac avance horizontalement à hauteur constante. Son anse exerce une force verticale vers le haut. Quel est le travail de cette force ?",
+          "response_type": "choice",
+          "options": [
+            "Nul",
+            "Moteur",
+            "Résistant"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Comprendre le travail d’une force",
+          "skill": "Classer un travail d’après son signe",
+          "gap": "الخلط بين اتجاه القوة وإشارة شغلها.",
+          "recommendation": "رسم سهم الحركة وسهم القوة من نفس النقطة وشوف واش الزاوية حادة ولا قائمة ولا منفرجة.",
+          "explanation": "La verticale est perpendiculaire au déplacement horizontal. La composante de la force dans le sens du trajet vaut zéro."
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "text": "Un effort sur 50 cm\nUn câble tire un chariot avec une force constante de 0,12 kN, dans le sens du déplacement. Le chariot avance de 50 cm. Calcule le travail de traction.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Comprendre le travail d’une force",
+      "skill": "Convertir les unités et utiliser la composante parallèle",
+      "image": "",
+      "gap": "ضرب القيم قبل تحويل الكيلونيوتن والسنتيمتر لوحدات منسجمة.",
+      "recommendation": "حوّل القوة للنيوتن والمسافة للمتر، وعاد عوّض فالعلاقة.",
+      "explanation": "On convertit $0{,}12\\ \\mathrm{kN}=120\\ \\mathrm N$ et $50\\ \\mathrm{cm}=0{,}50\\ \\mathrm m$. La force est parallèle au déplacement et l’accompagne. On obtient $W=120\\times0{,}50=+60\\ \\mathrm J$, soit $0{,}060\\ \\mathrm{kJ}$.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 1 · Comprendre le travail d’une force",
+        "stage": "Un effort sur 50 cm",
+        "hints": [
+          "Exprime d’abord la force en newtons et la longueur en mètres.",
+          "La force et le déplacement ont le même sens. Leur angle est nul."
+        ]
+      },
+      "numeric": {
+        "value": 60,
+        "unit": "J",
+        "units": {
+          "J": 1,
+          "kJ": 1000
+        },
+        "absoluteTolerance": 0.001,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 1,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T03-R",
+          "text": "Une traction de 40 N accompagne un déplacement de 25 cm. Quel travail fournit-elle ?",
+          "response_type": "choice",
+          "options": [
+            "10 J",
+            "1 000 J",
+            "0,10 J"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Comprendre le travail d’une force",
+          "skill": "Convertir les unités et utiliser la composante parallèle",
+          "gap": "ضرب القيم قبل تحويل الكيلونيوتن والسنتيمتر لوحدات منسجمة.",
+          "recommendation": "حوّل القوة للنيوتن والمسافة للمتر، وعاد عوّض فالعلاقة.",
+          "explanation": "25 cm valent 0,25 m. La traction fournit 40 × 0,25 = 10 J."
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "text": "L’angle mesuré à la verticale\nUn chariot avance vers la droite. La corde tire vers le haut et la droite et fait 30° avec la verticale. Quelle expression donne le travail de sa tension T sur une distance horizontale d ?",
+      "options": [
+        "$-Td\\cos 60^\\circ$",
+        "$Td\\cos 60^\\circ$",
+        "$Td$",
+        "$Td\\cos 30^\\circ$"
+      ],
+      "correct": 1,
+      "points": 1,
+      "domain": "Comprendre le travail d’une force",
+      "skill": "Retrouver l’angle du produit scalaire",
+      "image": "1BAC/physics/figures_travail_2026/corde.png",
+      "gap": "استعمال الزاوية المعطاة مع الشاقول وكأنها مع الإزاحة.",
+      "recommendation": "حدّد المرجع ديال الزاوية فالرسم، ثم استخرج الزاوية بين القوة وسهم الإزاحة.",
+      "explanation": "L’angle entre la corde et l’horizontale vaut $90^\\circ-30^\\circ=60^\\circ$. La composante parallèle est $T\\cos60^\\circ$. Elle est orientée vers la droite, donc $W=+Td\\cos60^\\circ=Td/2$.",
+      "response_type": "choice",
+      "learning": {
+        "group": "Palier 1 · Comprendre le travail d’une force",
+        "stage": "L’angle mesuré à la verticale",
+        "hints": [
+          "Trace la verticale et la direction du déplacement au même point.",
+          "Vérifie quel angle complète les 30° pour former un angle droit."
+        ]
+      },
+      "practice": [
+        {
+          "id": "T04-R",
+          "text": "Une corde fait 20° avec la verticale et tire un chariot vers le haut et l’avant. Quel angle utiliser avec le déplacement horizontal vers l’avant ?",
+          "response_type": "choice",
+          "options": [
+            "20°",
+            "110°",
+            "70°"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Comprendre le travail d’une force",
+          "skill": "Retrouver l’angle du produit scalaire",
+          "gap": "استعمال الزاوية المعطاة مع الشاقول وكأنها مع الإزاحة.",
+          "recommendation": "حدّد المرجع ديال الزاوية فالرسم، ثم استخرج الزاوية بين القوة وسهم الإزاحة.",
+          "explanation": "La verticale et l’horizontale sont perpendiculaires. L’angle cherché vaut 90° − 20° = 70°."
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "text": "Quelle force reste constante ?\nUne bille attachée à un fil décrit un cercle horizontal à vitesse de valeur constante. Dans ce modèle, la tension a une intensité constante et pointe toujours vers le centre. Peut-on traiter la tension comme un vecteur constant sur un demi-tour ?",
+      "options": [
+        "Non, sa direction change à mesure que la bille tourne.",
+        "Oui, car son intensité est constante.",
+        "Non, car toute tension a nécessairement une intensité variable.",
+        "Oui, car la valeur de la vitesse est constante."
+      ],
+      "correct": 0,
+      "points": 1,
+      "domain": "Comprendre le travail d’une force",
+      "skill": "Distinguer intensité constante et vecteur constant",
+      "image": "",
+      "gap": "اعتبار أن ثبات شدة القوة كافي باش يكون المتجه ثابت.",
+      "recommendation": "قارن الاتجاه والمنحى والشدة ديال القوة فجوج مواضع مختلفين.",
+      "explanation": "À un quart de tour d’intervalle, les directions radiales sont perpendiculaires. La tension tourne donc avec la bille. Sur chaque petit déplacement, la tension est perpendiculaire à la tangente et $\\delta W=0$. La somme de ces travaux élémentaires est nulle. La tension peut ainsi changer la direction de la vitesse de la bille tout en fournissant un travail nul.",
+      "response_type": "choice",
+      "learning": {
+        "group": "Palier 1 · Comprendre le travail d’une force",
+        "stage": "Quelle force reste constante ?",
+        "hints": [
+          "Compare la tension en deux points séparés d’un quart de tour.",
+          "Un vecteur constant conserve sa direction, son sens et sa norme."
+        ]
+      },
+      "practice": [
+        {
+          "id": "T05-R",
+          "text": "Un chariot suit un virage. Un câble le tire avec 10 N, toujours dans la direction du mouvement. Que devient le vecteur tension ?",
+          "response_type": "choice",
+          "options": [
+            "Sa norme reste fixe et sa direction change.",
+            "Il est nul dans le virage.",
+            "Il est constant car il vaut 10 N."
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Comprendre le travail d’une force",
+          "skill": "Distinguer intensité constante et vecteur constant",
+          "gap": "اعتبار أن ثبات شدة القوة كافي باش يكون المتجه ثابت.",
+          "recommendation": "قارن الاتجاه والمنحى والشدة ديال القوة فجوج مواضع مختلفين.",
+          "explanation": "La tangente au chemin tourne dans le virage. Le câble conserve sa traction de 10 N en changeant de direction."
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "text": "Construire le calcul\nUne caisse avance de 3 m vers la droite. Une force constante de 12 N tire à 60° au-dessus du déplacement. Remets dans l’ordre les quatre étapes qui construisent et interprètent son travail.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Comprendre le travail d’une force",
+      "skill": "Organiser une résolution par produit scalaire",
+      "image": "",
+      "gap": "الانتقال مباشرة للتعويض بلا تحديد الزاوية أو تفسير الإشارة.",
+      "recommendation": "بدا بالسهمين، استخرج الزاوية، حسب، وفالأخير فسّر إشارة الشغل.",
+      "explanation": "Après avoir tracé les vecteurs, on lit $\\alpha=60^\\circ$. On obtient $W=12\\times3\\times0{,}5=+18\\ \\mathrm J$. Le signe positif exprime un travail moteur.",
+      "response_type": "order",
+      "learning": {
+        "group": "Palier 1 · Comprendre le travail d’une force",
+        "stage": "Construire le calcul",
+        "hints": [
+          "La lecture de l’angle s’appuie sur les deux flèches.",
+          "L’interprétation finale se fait à partir du résultat signé."
+        ],
+        "items": [
+          {
+            "id": "s4",
+            "text": "Interpréter le signe du résultat obtenu et conclure en joules."
+          },
+          {
+            "id": "s2",
+            "text": "Lire sur ce tracé l’angle entre les deux vecteurs."
+          },
+          {
+            "id": "s3",
+            "text": "Utiliser cet angle dans W = Fd cos α et calculer en unités SI."
+          },
+          {
+            "id": "s1",
+            "text": "Tracer les vecteurs force et déplacement à partir d’une même origine."
+          }
+        ],
+        "correctOrder": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      "rubric": [
+        {
+          "id": "ordre",
+          "description": "Ordre des étapes",
+          "points": 1,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T06-R",
+          "text": "Pour une force de 5 N et un déplacement de 2 m faisant entre eux 120°, quelle conclusion termine le calcul ?",
+          "response_type": "choice",
+          "options": [
+            "−10 J, travail résistant.",
+            "−5 J, travail résistant.",
+            "+5 J, travail moteur."
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Comprendre le travail d’une force",
+          "skill": "Organiser une résolution par produit scalaire",
+          "gap": "الانتقال مباشرة للتعويض بلا تحديد الزاوية أو تفسير الإشارة.",
+          "recommendation": "بدا بالسهمين، استخرج الزاوية، حسب، وفالأخير فسّر إشارة الشغل.",
+          "explanation": "Le cosinus de 120° vaut −0,5. Le calcul 5 × 2 × (−0,5) donne −5 J."
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "text": "Palier 2 · Calculer en translation\nLa traction sur la piste\nSur la piste horizontale de l’activité du cours, la force appliquée vaut 5,0 N et fait 30° avec le déplacement de 15 m vers l’avant. Calcule son travail au dixième de joule.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Calculer en translation",
+      "skill": "Calculer le travail d’une force oblique",
+      "image": "",
+      "gap": "إهمال الإسقاط أو حساب جيب التمام بوضعية الراديان.",
+      "recommendation": "ضبط الآلة على الدرجات، ومن بعد قارن القيمة المطلقة للشغل مع F × d.",
+      "explanation": "Le déplacement étant horizontal, la projection utile vaut $5\\cos30^\\circ$. On trouve $W=5\\times15\\times\\cos30^\\circ=64{,}9519\\ldots\\ \\mathrm J$, soit $+65{,}0\\ \\mathrm J$. Le résultat est inférieur à $5\\times15=75\\ \\mathrm J$, valeur maximale possible.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 2 · Calculer en translation",
+        "stage": "La traction sur la piste",
+        "hints": [
+          "Garde la composante de la force dans la direction du déplacement.",
+          "Mets la calculatrice en degrés avant d’utiliser le cosinus."
+        ]
+      },
+      "numeric": {
+        "value": 64.9519052838329,
+        "unit": "J",
+        "units": {
+          "J": 1,
+          "kJ": 1000
+        },
+        "absoluteTolerance": 0.051,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 1,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T07-R",
+          "text": "Une traction de 8 N agit à 60° du sens de marche sur 5 m. Quel est son travail ?",
+          "response_type": "choice",
+          "options": [
+            "20 J",
+            "40 J",
+            "34,6 J"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Calculer en translation",
+          "skill": "Calculer le travail d’une force oblique",
+          "gap": "إهمال الإسقاط أو حساب جيب التمام بوضعية الراديان.",
+          "recommendation": "ضبط الآلة على الدرجات، ومن بعد قارن القيمة المطلقة للشغل مع F × d.",
+          "explanation": "Seule la composante 8 cos 60° = 4 N agit dans le sens de la marche. Sur 5 m, elle fournit 20 J."
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "text": "Retrouver un angle inconnu\nUne force constante de 6 N agit sur un déplacement de 8 m. Son travail vaut −24 J. Détermine l’angle entre la force et le déplacement, entre 0° et 180°.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Calculer en translation",
+      "skill": "Inverser la relation du travail",
+      "image": "",
+      "gap": "ضياع إشارة الشغل وقت استخراج الزاوية.",
+      "recommendation": "كتب أولاً cos α = W/(Fd) بالإشارة ديال W، وراجع واش الزاوية منسجمة مع طبيعة الشغل.",
+      "explanation": "On isole $\\cos\\alpha=W/(Fd)=-24/(6\\times8)=-0{,}5$. Dans l’intervalle demandé, $\\alpha=\\arccos(-0{,}5)=120^\\circ$. Le signe du travail confirme qu’il faut retenir l’angle obtus.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 2 · Calculer en translation",
+        "stage": "Retrouver un angle inconnu",
+        "hints": [
+          "Isole le cosinus de l’angle avant d’utiliser la calculatrice.",
+          "Un travail négatif exige un angle obtus."
+        ]
+      },
+      "numeric": {
+        "value": 120,
+        "unit": "°",
+        "units": {
+          "°": 1
+        },
+        "absoluteTolerance": 0.05,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 1,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T08-R",
+          "text": "Une force tire à 60° du déplacement et fournit 18 J sur 3 m. Quelle est son intensité ?",
+          "response_type": "choice",
+          "options": [
+            "12 N",
+            "3 N",
+            "6 N"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Calculer en translation",
+          "skill": "Inverser la relation du travail",
+          "gap": "ضياع إشارة الشغل وقت استخراج الزاوية.",
+          "recommendation": "كتب أولاً cos α = W/(Fd) بالإشارة ديال W، وراجع واش الزاوية منسجمة مع طبيعة الشغل.",
+          "explanation": "F = W/(d cos 60°) = 18/(3 × 0,5) = 12 N."
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "text": "Une piste courbe dans un repère\nDans un repère orthonormé, une force constante a pour composantes (4, −3) N. Son point d’application va de A(−1, 2) à B(3, 5), coordonnées en mètres, en suivant une piste courbe longue de 7 m. Calcule le travail de cette force.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Calculer en translation",
+      "skill": "Calculer un produit scalaire en composantes",
+      "image": "",
+      "gap": "استعمال طول المسار عوض متجه الإزاحة أو جمع المركبات بدون إشارتها.",
+      "recommendation": "حسب Δx وΔy من الإحداثيات، وضرب كل مركبة ديال القوة فالإزاحة على نفس المحور.",
+      "explanation": "Le déplacement a pour composantes $(3-(-1),5-2)=(4,3)\\ \\mathrm m$. Pour une force vectoriellement constante, $W=F_x\\Delta x+F_y\\Delta y$. On obtient $4\\times4+(-3)\\times3=+7\\ \\mathrm J$. La longueur de la piste ne figure pas dans ce calcul.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 2 · Calculer en translation",
+        "stage": "Une piste courbe dans un repère",
+        "hints": [
+          "Forme les deux différences entre coordonnées finales et initiales.",
+          "Multiplie les composantes de même axe, puis additionne les deux contributions signées."
+        ]
+      },
+      "numeric": {
+        "value": 7,
+        "unit": "J",
+        "units": {
+          "J": 1,
+          "kJ": 1000
+        },
+        "absoluteTolerance": 0.001,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 1,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T09-R",
+          "text": "Une force constante (2, 5) N accompagne un déplacement de composantes (3, −1) m. Quel est le travail ?",
+          "response_type": "choice",
+          "options": [
+            "−1 J",
+            "1 J",
+            "11 J"
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Calculer en translation",
+          "skill": "Calculer un produit scalaire en composantes",
+          "gap": "استعمال طول المسار عوض متجه الإزاحة أو جمع المركبات بدون إشارتها.",
+          "recommendation": "حسب Δx وΔy من الإحداثيات، وضرب كل مركبة ديال القوة فالإزاحة على نفس المحور.",
+          "explanation": "Les contributions sont 2 × 3 = 6 J et 5 × (−1) = −5 J. Leur somme vaut +1 J."
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "text": "La bille passe par trois altitudes\nUne bille de 60 g suit un rail de A à B, puis de B à C. Les altitudes, comptées vers le haut, valent 25 m en A, 10 m en B et 15 m en C. Prends g = 10 N/kg. Entre les trois travaux du poids en joules, avec leur signe.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Calculer en translation",
+      "skill": "Calculer et additionner les travaux du poids",
+      "image": "",
+      "gap": "جمع الارتفاعات أو نسيان تحويل الغرام والإشارة بين الذهاب والرجوع.",
+      "recommendation": "كتب الارتفاع ديال البداية والنهاية لكل مرحلة قبل جمع الأشغال.",
+      "explanation": "Le poids vaut $mg=0{,}060\\times10=0{,}60\\ \\mathrm N$. La descente donne $W_{AB}=0{,}60(25-10)=+9\\ \\mathrm J$. La remontée donne $W_{BC}=0{,}60(10-15)=-3\\ \\mathrm J$. Le total $+6\\ \\mathrm J$ se retrouve directement avec $0{,}60(25-15)$.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 2 · Calculer en translation",
+        "stage": "La bille passe par trois altitudes",
+        "hints": [
+          "La masse vaut 0,060 kg. Repère la descente puis la montée.",
+          "Avec des altitudes vers le haut, multiplie mg par l’altitude initiale moins l’altitude finale."
+        ],
+        "slots": [
+          {
+            "id": "ab",
+            "label": "De A à B (J)",
+            "options": [],
+            "accepted": [
+              "9"
+            ],
+            "points": 0.3333333333333333
+          },
+          {
+            "id": "bc",
+            "label": "De B à C (J)",
+            "options": [],
+            "accepted": [
+              "-3"
+            ],
+            "points": 0.3333333333333333
+          },
+          {
+            "id": "ac",
+            "label": "Sur tout le trajet A → B → C (J)",
+            "options": [],
+            "accepted": [
+              "6"
+            ],
+            "points": 0.3333333333333333
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "ab",
+          "description": "De A à B (J)",
+          "points": 0.3333333333333333,
+          "automatic": true
+        },
+        {
+          "id": "bc",
+          "description": "De B à C (J)",
+          "points": 0.3333333333333333,
+          "automatic": true
+        },
+        {
+          "id": "ac",
+          "description": "Sur tout le trajet A → B → C (J)",
+          "points": 0.3333333333333333,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T10-R",
+          "text": "Une caisse de 2 kg monte de 3 m, puis redescend de 1 m. Avec g = 10 N/kg, quel est le travail total du poids ?",
+          "response_type": "choice",
+          "options": [
+            "−80 J",
+            "−40 J",
+            "+40 J"
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Calculer en translation",
+          "skill": "Calculer et additionner les travaux du poids",
+          "gap": "جمع الارتفاعات أو نسيان تحويل الغرام والإشارة بين الذهاب والرجوع.",
+          "recommendation": "كتب الارتفاع ديال البداية والنهاية لكل مرحلة قبل جمع الأشغال.",
+          "explanation": "La caisse termine 2 m plus haut. Le poids fournit −2 × 10 × 2 = −40 J."
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "text": "Le repère d’un puits\nL’axe Oz est orienté vers le bas. Un seau de 0,50 kg passe de la cote zA = −1 m à zB = +3 m. Prends g = 10 N/kg. Quel est le travail du poids sur ce trajet ?",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Calculer en translation",
+      "skill": "Adapter le travail du poids à un axe dirigé vers le bas",
+      "image": "",
+      "gap": "حفظ علاقة الارتفاع بلا مراعاة المنحى الموجب للمحور.",
+      "recommendation": "رسم سهم Oz وسهم الوزن، واستعمل مركبة الوزن بالإشارة المناسبة.",
+      "explanation": "Le déplacement selon l’axe choisi est $\\Delta z=3-(-1)=+4\\ \\mathrm m$. La composante du poids vaut $P_z=+mg=+5\\ \\mathrm N$. Leur produit donne $W=+20\\ \\mathrm J$. Le seau est descendu, en accord avec le signe positif.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 2 · Calculer en translation",
+        "stage": "Le repère d’un puits",
+        "hints": [
+          "Place les deux cotes sur un axe dont la flèche pointe vers le bas.",
+          "Dans ce repère, la composante verticale du poids est +mg."
+        ]
+      },
+      "numeric": {
+        "value": 20,
+        "unit": "J",
+        "units": {
+          "J": 1,
+          "kJ": 1000
+        },
+        "absoluteTolerance": 0.001,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 1,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T11-R",
+          "text": "Un axe est orienté vers le bas. Une masse de 2 kg passe de la cote 5 m à la cote 2 m. Avec g = 10 N/kg, quel est le travail du poids ?",
+          "response_type": "choice",
+          "options": [
+            "+60 J",
+            "+140 J",
+            "−60 J"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Calculer en translation",
+          "skill": "Adapter le travail du poids à un axe dirigé vers le bas",
+          "gap": "حفظ علاقة الارتفاع بلا مراعاة المنحى الموجب للمحور.",
+          "recommendation": "رسم سهم Oz وسهم الوزن، واستعمل مركبة الوزن بالإشارة المناسبة.",
+          "explanation": "La masse monte de 3 m. Dans cet axe, W = mg(zB − zA) = 20 × (2 − 5) = −60 J."
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "text": "Le patin sur un demi-cercle\nUn patin de 0,40 kg est guidé du sommet A au point le plus bas B d’un demi-cercle vertical fixe de rayon 2,0 m. Un frottement tangent de 3,0 N s’oppose au glissement. Prends g = 10 N/kg. Quel triplet donne, en joules et dans cet ordre, les travaux du poids, de la réaction normale et du frottement ?",
+      "options": [
+        "$(+8\\pi,\\ 0,\\ -12)$",
+        "$(-16,\\ 0,\\ +6\\pi)$",
+        "$(+16,\\ +16,\\ -6\\pi)$",
+        "$(+16,\\ 0,\\ -6\\pi)$"
+      ],
+      "correct": 3,
+      "points": 1,
+      "domain": "Calculer en translation",
+      "skill": "Distinguer dénivelé, longueur d’arc et déplacement normal",
+      "image": "1BAC/physics/figures_travail_2026/demi_cercle.png",
+      "gap": "الخلط بين قطر الدائرة وطول القوس، أو إعطاء شغل غير منعدم لرد الفعل العمودي.",
+      "recommendation": "للوزن خذ فرق الارتفاع، وللاحتكاك خذ طول القوس، وللقوة العمودية شوف المماس فكل نقطة.",
+      "explanation": "La chute verticale vaut $2R=4\\ \\mathrm m$, donc $W_P=0{,}40\\times10\\times4=+16\\ \\mathrm J$. La normale est perpendiculaire à chaque déplacement élémentaire, d’où $W_N=0$. Le frottement s’oppose au mouvement sur une longueur $\\pi R=2\\pi\\ \\mathrm m$, donc $W_f=-3\\times2\\pi=-6\\pi\\ \\mathrm J$.",
+      "response_type": "choice",
+      "learning": {
+        "group": "Palier 2 · Calculer en translation",
+        "stage": "Le patin sur un demi-cercle",
+        "hints": [
+          "Pour le poids, détermine la différence d’altitude entre le haut et le bas du cercle.",
+          "Pour le frottement, suis l’arc parcouru. La normale est perpendiculaire à la tangente en chaque point."
+        ]
+      },
+      "practice": [
+        {
+          "id": "T12-R",
+          "text": "Sur un quart de cercle de rayon 2 m, un frottement de 2 N s’oppose partout au glissement. Quel est son travail ?",
+          "response_type": "choice",
+          "options": [
+            "$+2\\pi\\ \\mathrm J$",
+            "$-2\\pi\\ \\mathrm J$",
+            "$-4\\ \\mathrm J$"
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Calculer en translation",
+          "skill": "Distinguer dénivelé, longueur d’arc et déplacement normal",
+          "gap": "الخلط بين قطر الدائرة وطول القوس، أو إعطاء شغل غير منعدم لرد الفعل العمودي.",
+          "recommendation": "للوزن خذ فرق الارتفاع، وللاحتكاك خذ طول القوس، وللقوة العمودية شوف المماس فكل نقطة.",
+          "explanation": "L’arc mesure (π/2) × 2 = π m. Le frottement fournit −2π J."
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "text": "Palier 3 · Faire le bilan des forces\nIsoler la luge\nUne luge glisse sur une piste horizontale rugueuse. Une corde tendue la tire vers l’avant et vers le haut. On néglige l’air. Quel bilan des forces faut-il utiliser pour calculer le travail total sur le système « luge » ?",
+      "options": [
+        "Poids, tension, réaction totale de la piste, composante normale et frottement.",
+        "Poids, tension, frottement et force que la luge exerce sur la piste.",
+        "Poids, tension de la corde, composante normale du contact et frottement de la piste.",
+        "Poids, tension et composante normale du contact."
+      ],
+      "correct": 2,
+      "points": 2,
+      "domain": "Faire le bilan des forces",
+      "skill": "Identifier toutes les actions extérieures sur un système",
+      "image": "",
+      "gap": "احتساب تأثير التماس جوج مرات أو إدخال قوة كيطبقها الجسم على المحيط.",
+      "recommendation": "كتب لائحة الأجسام المؤثرة على الزلاجة، وفكّك تأثير السطح لمركبة عمودية واحتكاك.",
+      "explanation": "La Terre exerce le poids, la corde exerce la tension et la piste exerce une action de contact. On décompose ce contact en réaction normale et frottement. Ajouter encore la réaction totale compterait deux fois la même action. La force exercée par la luge sur la piste agit sur un autre système. En translation, les points de la luge ont le même déplacement. Si les forces sont constantes, $\\sum W=(\\sum\\vec F)\\cdot\\overrightarrow{AB}$.",
+      "response_type": "choice",
+      "learning": {
+        "group": "Palier 3 · Faire le bilan des forces",
+        "stage": "Isoler la luge",
+        "hints": [
+          "Cherche les objets extérieurs en interaction avec la luge.",
+          "L’action de la piste peut se décomposer selon la normale et la tangente."
+        ]
+      },
+      "practice": [
+        {
+          "id": "T13-R",
+          "text": "Une caisse en translation se déplace de (3, 0) m. Deux forces constantes ont pour composantes (5, 4) N et (−2, −4) N. Quelle est la somme de leurs travaux ?",
+          "response_type": "choice",
+          "options": [
+            "9 J",
+            "3 J",
+            "21 J"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Faire le bilan des forces",
+          "skill": "Identifier toutes les actions extérieures sur un système",
+          "gap": "احتساب تأثير التماس جوج مرات أو إدخال قوة كيطبقها الجسم على المحيط.",
+          "recommendation": "كتب لائحة الأجسام المؤثرة على الزلاجة، وفكّك تأثير السطح لمركبة عمودية واحتكاك.",
+          "explanation": "Les deux points d’application ont le même déplacement. La résultante des deux forces est (3, 0) N. Son travail 3 × 3 = 9 J est égal à la somme des deux travaux, 15 J et −6 J."
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "text": "La rampe · Deux projections\nUne caisse de 6,0 kg monte de 5,0 m le long d’une rampe inclinée de 30° sur l’horizontale. La corde exerce 50 N à 60° au-dessus de la rampe, vers l’amont. Prends g = 10 N/kg. Détermine les travaux de la traction et du poids.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Faire le bilan des forces",
+      "skill": "Choisir les bons angles pour la traction et le poids",
+      "image": "1BAC/physics/figures_travail_2026/rampe.png",
+      "gap": "استعمال نفس الزاوية للوزن وللشد فوق المستوى المائل.",
+      "recommendation": "للشد استعمل زاوية الحبل مع المسار، وللوزن استخرج الارتفاع من ميل المنحدر.",
+      "explanation": "La traction fait $60^\\circ$ avec le déplacement. Son travail est $W_T=50\\times5\\cos60^\\circ=+125\\ \\mathrm J$. La caisse s’élève de $h=5\\sin30^\\circ=2{,}5\\ \\mathrm m$. Le poids fournit donc $W_P=-6\\times10\\times2{,}5=-150\\ \\mathrm J$.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 3 · Faire le bilan des forces",
+        "stage": "La rampe · Deux projections",
+        "hints": [
+          "Pour la traction, l’angle utile se lit entre la corde et la rampe.",
+          "La variation d’altitude se calcule à partir de la longueur de la rampe et de son inclinaison."
+        ],
+        "slots": [
+          {
+            "id": "t",
+            "label": "Travail de la traction (J)",
+            "options": [],
+            "accepted": [
+              "125"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "p",
+            "label": "Travail du poids (J)",
+            "options": [],
+            "accepted": [
+              "-150"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "t",
+          "description": "Travail de la traction (J)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "p",
+          "description": "Travail du poids (J)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T14-R",
+          "text": "Une charge de 4 kg monte de 6 m sur une pente de 30°. Prends g = 10 N/kg. Quel travail fournit son poids ?",
+          "response_type": "choice",
+          "options": [
+            "−120 J",
+            "−240 J",
+            "+120 J"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Faire le bilan des forces",
+          "skill": "Choisir les bons angles pour la traction et le poids",
+          "gap": "استعمال نفس الزاوية للوزن وللشد فوق المستوى المائل.",
+          "recommendation": "للشد استعمل زاوية الحبل مع المسار، وللوزن استخرج الارتفاع من ميل المنحدر.",
+          "explanation": "La hausse d’altitude est 6 sin 30° = 3 m. Le travail du poids vaut −4 × 10 × 3 = −120 J."
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "text": "La rampe · Mesurer le frottement\nUne caisse de 6,0 kg monte de 5,0 m sur une rampe à 30°. La corde tire à 60° de la montée avec 50 N. Le travail total de la corde, du poids et du contact vaut −45 J. La piste est fixe et le frottement a une intensité constante. Avec g = 10 N/kg, retrouve cette intensité.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Faire le bilan des forces",
+      "skill": "Isoler une force inconnue dans un bilan de travaux",
+      "image": "1BAC/physics/figures_travail_2026/rampe.png",
+      "gap": "الخلط بين شدة الاحتكاك الموجبة والشغل السالب ديالو.",
+      "recommendation": "كتب Wf = −fL، وانقل باقي الأشغال للطرف الآخر عاد قسم على طول المسار.",
+      "explanation": "La normale fournit zéro. La corde fournit $50\\times5\\cos60^\\circ=125\\ \\mathrm J$. Le poids fournit $-6\\times10\\times5\\sin30^\\circ=-150\\ \\mathrm J$. Ainsi $-45=125-150-5f$, soit $-5f=-20$. L’intensité de frottement vaut $4\\ \\mathrm N$ et son travail vaut $-20\\ \\mathrm J$.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 3 · Faire le bilan des forces",
+        "stage": "La rampe · Mesurer le frottement",
+        "hints": [
+          "Écris le travail total comme somme des quatre travaux, avec le poids et le frottement signés.",
+          "Le travail du frottement est −f × 5. Isole f après avoir calculé la traction et le poids."
+        ]
+      },
+      "numeric": {
+        "value": 4,
+        "unit": "N",
+        "units": {
+          "N": 1
+        },
+        "absoluteTolerance": 0.001,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 2,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T15-R",
+          "text": "Sur un déplacement de 4 m, les autres forces fournissent au total +30 J et le travail de toutes les forces vaut +18 J. Quelle est l’intensité du frottement ?",
+          "response_type": "choice",
+          "options": [
+            "12 N",
+            "3 N",
+            "4,5 N"
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Faire le bilan des forces",
+          "skill": "Isoler une force inconnue dans un bilan de travaux",
+          "gap": "الخلط بين شدة الاحتكاك الموجبة والشغل السالب ديالو.",
+          "recommendation": "كتب Wf = −fL، وانقل باقي الأشغال للطرف الآخر عاد قسم على طول المسار.",
+          "explanation": "Le frottement fournit 18 − 30 = −12 J. Comme Wf = −4f, son intensité vaut 3 N."
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "text": "Jusqu’à quel angle peut-on tirer ?\nSur une piste horizontale, un chariot se déplace vers la droite. La corde exerce 6 N à l’angle α au-dessus de l’horizontale et le frottement mesuré vaut 3 N, quelle que soit l’orientation testée. Pour quels angles entre 0° et 90° le travail total sur un trajet de longueur d > 0 est-il positif ou nul ?",
+      "options": [
+        "$0^\\circ\\leq\\alpha\\leq60^\\circ$",
+        "$\\alpha=60^\\circ$ uniquement",
+        "$60^\\circ\\leq\\alpha\\leq90^\\circ$",
+        "$0^\\circ\\leq\\alpha\\leq30^\\circ$"
+      ],
+      "correct": 0,
+      "points": 2,
+      "domain": "Faire le bilan des forces",
+      "skill": "Déterminer une condition sur le signe du bilan",
+      "image": "",
+      "gap": "حل المساواة فقط أو عكس مجال الزوايا اللي فيها الحصيلة موجبة.",
+      "recommendation": "اختبر الشرط بزاوية 0° وبزاوية 90°، وراجع شحال كيولي cos α فكل حالة.",
+      "explanation": "Le poids et la normale fournissent zéro. La condition demandée est $d(6\\cos\\alpha-3)\\geq0$. Comme $d>0$, elle devient $\\cos\\alpha\\geq1/2$. Le cosinus décroît sur l’intervalle indiqué, d’où $0^\\circ\\leq\\alpha\\leq60^\\circ$. À la limite, les deux travaux se compensent.",
+      "response_type": "choice",
+      "learning": {
+        "group": "Palier 3 · Faire le bilan des forces",
+        "stage": "Jusqu’à quel angle peut-on tirer ?",
+        "hints": [
+          "Écris séparément les travaux de la corde et du frottement.",
+          "Sur l’intervalle de 0° à 90°, le cosinus décroît de 1 à 0."
+        ]
+      },
+      "practice": [
+        {
+          "id": "T16-R",
+          "text": "Une traction de 10 N et un frottement de 5 N agissent sur une piste horizontale. À 75° au-dessus de la marche, la traction donne-t-elle un bilan positif, nul ou négatif ?",
+          "response_type": "choice",
+          "options": [
+            "Positif",
+            "Négatif",
+            "Nul"
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Faire le bilan des forces",
+          "skill": "Déterminer une condition sur le signe du bilan",
+          "gap": "حل المساواة فقط أو عكس مجال الزوايا اللي فيها الحصيلة موجبة.",
+          "recommendation": "اختبر الشرط بزاوية 0° وبزاوية 90°، وراجع شحال كيولي cos α فكل حالة.",
+          "explanation": "La composante motrice vaut 10 cos 75° ≈ 2,59 N, inférieure au frottement de 5 N. Le bilan est négatif."
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "text": "Descendre à vitesse constante\nUne caisse de 10 kg descend de 5,0 m le long d’un plan fixe incliné de 30°, en translation rectiligne uniforme. Un câble la retient vers le haut, parallèlement au plan. Le frottement vaut 8 N. Prends g = 10 N/kg. Détermine le travail du câble puis l’intensité de sa tension.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Faire le bilan des forces",
+      "skill": "Déduire le travail d’une tension de retenue",
+      "image": "",
+      "gap": "افتراض أن الشد كيكون دائماً محرك أو أن كل قوة شغلها منعدم فالسرعة الثابتة.",
+      "recommendation": "رسم سهم النزول وسهم الشد، ومن بعد طبّق انعدام مجموع الأشغال فالحركة المستقيمية المنتظمة.",
+      "explanation": "La caisse descend de $5\\sin30^\\circ=2{,}5\\ \\mathrm m$. Le poids fournit $+250\\ \\mathrm J$, le frottement $-8\\times5=-40\\ \\mathrm J$ et la normale zéro. Ainsi $0=250-40+W_T$, d’où $W_T=-210\\ \\mathrm J$. Comme $W_T=-5T$, la tension vaut $42\\ \\mathrm N$.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 3 · Faire le bilan des forces",
+        "stage": "Descendre à vitesse constante",
+        "hints": [
+          "Une translation rectiligne uniforme a une résultante des forces nulle. Le travail total est donc nul.",
+          "En descente, le poids accompagne le mouvement, tandis que le câble et le frottement s’y opposent."
+        ],
+        "slots": [
+          {
+            "id": "wt",
+            "label": "Travail du câble sur la caisse (J)",
+            "options": [],
+            "accepted": [
+              "-210"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "t",
+            "label": "Intensité de la tension (N)",
+            "options": [],
+            "accepted": [
+              "42"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "wt",
+          "description": "Travail du câble sur la caisse (J)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "t",
+          "description": "Intensité de la tension (N)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T17-R",
+          "text": "Une charge descend verticalement à vitesse constante. Seuls agissent son poids de 30 N et le câble. Sur 2 m de descente, quel travail fournit le câble ?",
+          "response_type": "choice",
+          "options": [
+            "−60 J",
+            "+60 J",
+            "0 J"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Faire le bilan des forces",
+          "skill": "Déduire le travail d’une tension de retenue",
+          "gap": "افتراض أن الشد كيكون دائماً محرك أو أن كل قوة شغلها منعدم فالسرعة الثابتة.",
+          "recommendation": "رسم سهم النزول وسهم الشد، ومن بعد طبّق انعدام مجموع الأشغال فالحركة المستقيمية المنتظمة.",
+          "explanation": "Le câble compense le poids et tire vers le haut. L’angle avec la descente vaut 180°, donc W = −30 × 2 = −60 J."
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "text": "Une piste en deux tronçons\nUne caisse de 2,0 kg avance de A à B sur 4 m horizontaux, puis de B à C sur une rampe de 5 m qui monte de 3 m et avance de 4 m vers la droite. Sur toute la piste, une force constante de 15 N tire horizontalement vers la droite et le frottement vaut 2 N. Avec g = 10 N/kg, calcule le travail total de ces forces, du poids et de la normale.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Faire le bilan des forces",
+      "skill": "Choisir la distance adaptée à chaque force dans un bilan",
+      "image": "1BAC/physics/figures_travail_2026/piste.png",
+      "gap": "استعمال نفس المسافة للوزن والاحتكاك والجر الأفقي فمسار مركب.",
+      "recommendation": "كتب ثلاثة سطور مستقلة للإزاحة الأفقية، وتغير الارتفاع، والطول المقطوع.",
+      "explanation": "La traction agit sur une avancée horizontale de $4+4=8\\ \\mathrm m$, d’où $W_T=+120\\ \\mathrm J$. La montée de 3 m donne $W_P=-60\\ \\mathrm J$. Le frottement agit sur $4+5=9\\ \\mathrm m$ et fournit $-18\\ \\mathrm J$. La normale fournit zéro sur chaque tronçon. Le bilan vaut $120-60-18=+42\\ \\mathrm J$.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 3 · Faire le bilan des forces",
+        "stage": "Une piste en deux tronçons",
+        "hints": [
+          "La traction horizontale dépend de l’avancée horizontale totale.",
+          "Distingue les trois longueurs utiles au calcul de la traction, du poids et du frottement."
+        ]
+      },
+      "numeric": {
+        "value": 42,
+        "unit": "J",
+        "units": {
+          "J": 1,
+          "kJ": 1000
+        },
+        "absoluteTolerance": 0.001,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 2,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T18-R",
+          "text": "Une piste longue de 10 m se termine 2 m plus haut. L’avancée horizontale du chariot entre les extrémités vaut 6 m. Une force constante de 8 N est horizontale et dirigée dans le sens de l’avancée. Quel est son travail ?",
+          "response_type": "choice",
+          "options": [
+            "16 J",
+            "48 J",
+            "80 J"
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Faire le bilan des forces",
+          "skill": "Choisir la distance adaptée à chaque force dans un bilan",
+          "gap": "استعمال نفس المسافة للوزن والاحتكاك والجر الأفقي فمسار مركب.",
+          "recommendation": "كتب ثلاثة سطور مستقلة للإزاحة الأفقية، وتغير الارتفاع، والطول المقطوع.",
+          "explanation": "La force horizontale constante travaille sur la projection horizontale de 6 m. Elle fournit 8 × 6 = 48 J."
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "text": "Palier 4 · Passer à la rotation\nLa clé et le bras de levier\nUne clé pivote autour de O. Son extrémité A est à 0,40 m de O. Une force de 20 N appliquée en A fait 30° avec le rayon OA et tend à tourner la clé dans le sens positif. Détermine le bras de levier et le moment algébrique.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Passer à la rotation",
+      "skill": "Calculer un moment à partir de la distance perpendiculaire",
+      "image": "1BAC/physics/figures_travail_2026/cle.png",
+      "gap": "اعتبار طول المفتاح دائماً هو ذراع القوة.",
+      "recommendation": "مدّد خط التأثير، وأسقط عليه عموداً من المحور، وخذ طول هاد العمود.",
+      "explanation": "On projette le rayon perpendiculairement à la droite d’action. On trouve $d=0{,}40\\sin30^\\circ=0{,}20\\ \\mathrm m$. Le sens de rotation est positif, donc $M_\\Delta=+Fd=+20\\times0{,}20=+4{,}0\\ \\mathrm{N\\,m}$.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 4 · Passer à la rotation",
+        "stage": "La clé et le bras de levier",
+        "hints": [
+          "Le bras de levier est la distance perpendiculaire entre O et la droite d’action.",
+          "Dans le triangle rectangle, cette distance vaut OA × sin 30°."
+        ],
+        "slots": [
+          {
+            "id": "d",
+            "label": "Bras de levier (m)",
+            "options": [],
+            "accepted": [
+              "0,20"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "m",
+            "label": "Moment de la force (N·m)",
+            "options": [],
+            "accepted": [
+              "4"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "d",
+          "description": "Bras de levier (m)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "m",
+          "description": "Moment de la force (N·m)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T19-R",
+          "text": "Une force de 15 N est appliquée à 0,20 m de l’axe et perpendiculairement au rayon, dans le sens positif. Quel est son moment ?",
+          "response_type": "choice",
+          "options": [
+            "+3 N·m",
+            "+0,30 N·m",
+            "+75 N·m"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Passer à la rotation",
+          "skill": "Calculer un moment à partir de la distance perpendiculaire",
+          "gap": "اعتبار طول المفتاح دائماً هو ذراع القوة.",
+          "recommendation": "مدّد خط التأثير، وأسقط عليه عموداً من المحور، وخذ طول هاد العمود.",
+          "explanation": "À 90° du rayon, le bras de levier vaut tout le rayon. Le moment vaut +15 × 0,20 = +3 N·m."
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "text": "La force qui passe par l’axe\nEn chaque position d’un disque tournant autour de son axe fixe, une force appliquée au bord est dirigée vers le centre. Quelle justification explique son travail sur un quart de tour ?",
+      "options": [
+        "Sa droite d’action coupe l’axe à chaque instant. Son moment et son travail sont nuls.",
+        "Son travail vaut la force multipliée par la longueur positive de l’arc.",
+        "Le point d’application reste immobile, donc son travail est nul.",
+        "Son intensité est positive, donc le travail est moteur."
+      ],
+      "correct": 0,
+      "points": 2,
+      "domain": "Passer à la rotation",
+      "skill": "Justifier un travail nul en rotation",
+      "image": "",
+      "gap": "الاعتقاد أن أي قوة مطبقة فالحافة كتخدم أثناء الدوران.",
+      "recommendation": "تحقق واش خط تأثير القوة كيدوز من المحور، وقارنها مع المماس للمسار.",
+      "explanation": "La droite d’action passe par O à chaque instant, donc $d=0$ et $M_\\Delta=0$. Le point du bord se déplace bien, mais à chaque instant sa vitesse est tangentielle et la force radiale. On obtient $W=0$ par les deux raisonnements.",
+      "response_type": "choice",
+      "learning": {
+        "group": "Palier 4 · Passer à la rotation",
+        "stage": "La force qui passe par l’axe",
+        "hints": [
+          "Observe la distance de l’axe à la droite d’action.",
+          "Compare aussi la direction de la force avec la tangente au cercle."
+        ]
+      },
+      "practice": [
+        {
+          "id": "T20-R",
+          "text": "Une roue tourne. On exerce au bord une force constamment dirigée vers son centre. Quelle est sa puissance instantanée ?",
+          "response_type": "choice",
+          "options": [
+            "F × v, positive",
+            "−F × v",
+            "0 W"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Passer à la rotation",
+          "skill": "Justifier un travail nul en rotation",
+          "gap": "الاعتقاد أن أي قوة مطبقة فالحافة كتخدم أثناء الدوران.",
+          "recommendation": "تحقق واش خط تأثير القوة كيدوز من المحور، وقارنها مع المماس للمسار.",
+          "explanation": "La vitesse tangentielle est perpendiculaire à la force radiale, donc leur produit scalaire vaut zéro."
+        }
+      ]
+    },
+    {
+      "id": "T21",
+      "text": "Le disque fait trois tours\nUn disque de rayon 20 cm effectue trois tours complets dans le sens positif. Une force de 10 N reste tangente au bord, dans le sens du mouvement. Calcule son travail au dixième de joule.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Passer à la rotation",
+      "skill": "Passer des tours aux radians et calculer le travail d’un moment constant",
+      "image": "",
+      "gap": "استعمال عدد الدورات أو الدرجات مباشرة مكان الراديان أو إهمال تغيّر اتجاه القوة.",
+      "recommendation": "حوّل عدد الدورات إلى 2πn، ثم اضرب فالعزم بالإشارة ديالو.",
+      "explanation": "Le bras de levier vaut $0{,}20\\ \\mathrm m$, donc $M_\\Delta=+2{,}0\\ \\mathrm{N\\,m}$. L’angle parcouru est $\\Delta\\theta=3\\times2\\pi=6\\pi\\ \\mathrm{rad}$. Le travail vaut $M_\\Delta\\Delta\\theta=12\\pi\\ \\mathrm J\\simeq+37{,}7\\ \\mathrm J$. Le point revient au départ, tandis que la direction de cette force tangente change tout au long du tour.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 4 · Passer à la rotation",
+        "stage": "Le disque fait trois tours",
+        "hints": [
+          "Exprime le rayon en mètres, puis calcule le moment constant.",
+          "Un tour complet correspond à 2π radians. Garde le nombre de tours effectués."
+        ]
+      },
+      "numeric": {
+        "value": 37.69911184307752,
+        "unit": "J",
+        "units": {
+          "J": 1,
+          "kJ": 1000
+        },
+        "absoluteTolerance": 0.051,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 2,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T21-R",
+          "text": "Un couple moteur de 3 N·m agit dans le sens de rotation pendant un quart de tour. Quel travail fournit-il ?",
+          "response_type": "choice",
+          "options": [
+            "$270\\ \\mathrm J$",
+            "$3\\pi/2\\ \\mathrm J$",
+            "$3\\pi\\ \\mathrm J$"
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Passer à la rotation",
+          "skill": "Passer des tours aux radians et calculer le travail d’un moment constant",
+          "gap": "استعمال عدد الدورات أو الدرجات مباشرة مكان الراديان أو إهمال تغيّر اتجاه القوة.",
+          "recommendation": "حوّل عدد الدورات إلى 2πn، ثم اضرب فالعزم بالإشارة ديالو.",
+          "explanation": "Un quart de tour vaut π/2 rad. Le travail moteur est 3 × π/2 J."
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "text": "L’axe orienté en sens inverse\nLe sens antihoraire a été choisi positif. Une roue tourne dans le sens horaire d’un quart de tour sous l’action d’un couple de moment constant −3,0 N·m. Quel est le travail de ce couple et quelle est sa nature ?",
+      "options": [
+        "$+270\\ \\mathrm J$, moteur",
+        "$+3\\pi/2\\ \\mathrm J$, moteur",
+        "$-3\\pi/2\\ \\mathrm J$, résistant",
+        "$-3\\pi\\ \\mathrm J$, résistant"
+      ],
+      "correct": 1,
+      "points": 2,
+      "domain": "Passer à la rotation",
+      "skill": "Interpréter ensemble les signes du moment et de l’angle",
+      "image": "",
+      "gap": "الحكم على طبيعة الشغل من إشارة العزم وحدها.",
+      "recommendation": "سجّل إشارة العزم وإشارة الزاوية بجوج بنفس المنحى الموجب.",
+      "explanation": "Le quart de tour horaire donne $\\Delta\\theta=-\\pi/2$. Le produit des deux quantités négatives vaut $W=(-3)(-\\pi/2)=+3\\pi/2\\ \\mathrm J$. Le couple accompagne la rotation réelle, son travail est moteur.",
+      "response_type": "choice",
+      "learning": {
+        "group": "Palier 4 · Passer à la rotation",
+        "stage": "L’axe orienté en sens inverse",
+        "hints": [
+          "Écris l’angle parcouru avec le signe de la rotation réelle.",
+          "Multiplie le moment algébrique par l’angle algébrique en radians."
+        ]
+      },
+      "practice": [
+        {
+          "id": "T22-R",
+          "text": "Un couple de moment +4 N·m agit pendant une rotation de −0,50 rad. Quel est son travail ?",
+          "response_type": "choice",
+          "options": [
+            "−8 J",
+            "+2 J",
+            "−2 J"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Passer à la rotation",
+          "skill": "Interpréter ensemble les signes du moment et de l’angle",
+          "gap": "الحكم على طبيعة الشغل من إشارة العزم وحدها.",
+          "recommendation": "سجّل إشارة العزم وإشارة الزاوية بجوج بنفس المنحى الموجب.",
+          "explanation": "W = MΔθ = (+4) × (−0,50) = −2 J. Le couple s’oppose au sens réel de rotation."
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "text": "Deux forces sur un volant\nDeux forces parallèles, opposées et de même intensité 12 N forment un couple sur un volant. La distance perpendiculaire entre leurs droites d’action est de 0,30 m. Le couple entraîne le volant dans le sens positif pendant 90°, en gardant son moment constant. Quel bilan est correct ?",
+      "options": [
+        "Résultante nulle, moment $+3{,}6\\ \\mathrm{N\\,m}$ et travail $+1{,}8\\pi\\ \\mathrm J$.",
+        "Résultante $24\\ \\mathrm N$, moment $+3{,}6\\ \\mathrm{N\\,m}$ et travail $+324\\ \\mathrm J$.",
+        "Résultante nulle, moment nul et travail nul.",
+        "Résultante nulle, moment $+7{,}2\\ \\mathrm{N\\,m}$ et travail $+3{,}6\\pi\\ \\mathrm J$."
+      ],
+      "correct": 0,
+      "points": 2,
+      "domain": "Passer à la rotation",
+      "skill": "Relier résultante nulle, moment du couple et travail",
+      "image": "1BAC/physics/figures_travail_2026/couple.png",
+      "gap": "استنتاج أن شغل المزدوجة منعدم حيت محصلة القوى منعدمة، أو مضاعفة المسافة بين الخطين.",
+      "recommendation": "حسب عزم المزدوجة بشدة قوة واحدة مضروبة فالمسافة الكاملة بين خطي التأثير.",
+      "explanation": "Les deux forces se compensent vectoriellement. Leurs moments s’ajoutent et valent au total $M_c=Fd=12\\times0{,}30=+3{,}6\\ \\mathrm{N\\,m}$. Avec $\\Delta\\theta=\\pi/2$, on obtient $W=3{,}6\\times\\pi/2=+1{,}8\\pi\\ \\mathrm J$.",
+      "response_type": "choice",
+      "learning": {
+        "group": "Palier 4 · Passer à la rotation",
+        "stage": "Deux forces sur un volant",
+        "hints": [
+          "La somme vectorielle des forces et la somme de leurs moments décrivent deux effets différents.",
+          "La distance donnée sépare déjà les deux lignes d’action."
+        ]
+      },
+      "practice": [
+        {
+          "id": "T23-R",
+          "text": "Deux forces opposées de 10 N agissent de part et d’autre de l’axe d’une roue. Chaque droite d’action est à 0,10 m de l’axe. Quelle est la valeur absolue du moment du couple ?",
+          "response_type": "choice",
+          "options": [
+            "1 N·m",
+            "2 N·m",
+            "0 N·m"
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Passer à la rotation",
+          "skill": "Relier résultante nulle, moment du couple et travail",
+          "gap": "استنتاج أن شغل المزدوجة منعدم حيت محصلة القوى منعدمة، أو مضاعفة المسافة بين الخطين.",
+          "recommendation": "حسب عزم المزدوجة بشدة قوة واحدة مضروبة فالمسافة الكاملة بين خطي التأثير.",
+          "explanation": "La distance entre les lignes d’action est 0,10 + 0,10 = 0,20 m. Le moment du couple a pour valeur 10 × 0,20 = 2 N·m."
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "text": "Le moteur est coupé en route\nUne roue effectue cinq tours dans le sens positif. Un moteur exerce +2,0 N·m pendant les trois premiers tours puis se débraye. Un couple de frottement de −0,40 N·m agit pendant les cinq tours. Calcule le travail total de ces deux couples, au dixième de joule.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Passer à la rotation",
+      "skill": "Découper une rotation en intervalles de moment constant",
+      "image": "",
+      "gap": "تطبيق عزم المحرك على الدورات كاملة من بعد ما تفصل.",
+      "recommendation": "قسّم الدوران لمراحل وكتب شحال من راديان خدم عليها كل عزم.",
+      "explanation": "Le moteur fournit $W_m=2{,}0\\times6\\pi=12\\pi\\ \\mathrm J$. Le frottement fournit $W_f=(-0{,}40)\\times10\\pi=-4\\pi\\ \\mathrm J$. Le total est $+8\\pi\\ \\mathrm J\\simeq+25{,}1\\ \\mathrm J$.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 4 · Passer à la rotation",
+        "stage": "Le moteur est coupé en route",
+        "hints": [
+          "Chaque couple doit être associé à l’angle pendant lequel il agit.",
+          "Le moteur agit pendant 6π rad et le frottement pendant 10π rad."
+        ]
+      },
+      "numeric": {
+        "value": 25.132741228718345,
+        "unit": "J",
+        "units": {
+          "J": 1,
+          "kJ": 1000
+        },
+        "absoluteTolerance": 0.051,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 2,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T24-R",
+          "text": "Un moteur exerce +3 N·m sur 2 rad, puis n’agit plus. Le frottement de −1 N·m agit sur 5 rad en tout dans le sens de rotation positif. Quel est le bilan ?",
+          "response_type": "choice",
+          "options": [
+            "+10 J",
+            "−1 J",
+            "+1 J"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Passer à la rotation",
+          "skill": "Découper une rotation en intervalles de moment constant",
+          "gap": "تطبيق عزم المحرك على الدورات كاملة من بعد ما تفصل.",
+          "recommendation": "قسّم الدوران لمراحل وكتب شحال من راديان خدم عليها كل عزم.",
+          "explanation": "Le moteur fournit 3 × 2 = 6 J et le frottement −1 × 5 = −5 J. Le total vaut +1 J."
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "text": "Palier 5 · Relier travail et puissance\nDeux minutes sur la piste\nUne force constante de 24 N accompagne le déplacement d’un chariot sur 10 m, en faisant 60° avec le sens de marche. Le trajet dure 2 min. Calcule la puissance moyenne de cette force.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Relier travail et puissance",
+      "skill": "Calculer une puissance moyenne avec des unités cohérentes",
+      "image": "",
+      "gap": "القسمة على الدقائق للحصول على الواط أو نسيان زاوية القوة.",
+      "recommendation": "حسب الشغل بالجول، وحوّل المدة للثانية قبل القسمة.",
+      "explanation": "Le travail vaut $W_F=24\\times10\\cos60^\\circ=120\\ \\mathrm J$. La durée est $2\\times60=120\\ \\mathrm s$. On en déduit $\\mathcal P_{\\rm moy}=W_F/\\Delta t=120/120=1{,}0\\ \\mathrm W$.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 5 · Relier travail et puissance",
+        "stage": "Deux minutes sur la piste",
+        "hints": [
+          "Commence par calculer le travail de la seule force demandée.",
+          "Exprime la durée en secondes avant de diviser les joules par la durée."
+        ]
+      },
+      "numeric": {
+        "value": 1,
+        "unit": "W",
+        "units": {
+          "W": 1,
+          "kW": 1000
+        },
+        "absoluteTolerance": 0.0001,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 2,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T25-R",
+          "text": "Une machine fournit 3,6 kJ de travail en 30 s. Quelle est sa puissance moyenne ?",
+          "response_type": "choice",
+          "options": [
+            "108 kW",
+            "0,12 W",
+            "120 W"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Relier travail et puissance",
+          "skill": "Calculer une puissance moyenne avec des unités cohérentes",
+          "gap": "القسمة على الدقائق للحصول على الواط أو نسيان زاوية القوة.",
+          "recommendation": "حسب الشغل بالجول، وحوّل المدة للثانية قبل القسمة.",
+          "explanation": "3,6 kJ valent 3 600 J. La puissance moyenne est 3 600/30 = 120 W."
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "text": "La vitesse au même instant\nAu moment où la vitesse d’un chariot vaut 36 km/h vers la droite, un câble le tire avec 100 N à 60° au-dessus de cette direction. Quelle est la puissance instantanée de la tension ?",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Relier travail et puissance",
+      "skill": "Calculer une puissance instantanée en translation",
+      "image": "",
+      "gap": "استعمال km/h مباشرة أو نسيان زاوية القوة مع السرعة اللحظية.",
+      "recommendation": "حوّل السرعة لـ m/s وأسقط القوة على اتجاه سهم السرعة فنفس اللحظة.",
+      "explanation": "On convertit $v=36/3{,}6=10\\ \\mathrm{m/s}$. La relation instantanée donne $\\mathcal P=\\vec T\\cdot\\vec v=100\\times10\\cos60^\\circ=+500\\ \\mathrm W=0{,}50\\ \\mathrm{kW}$.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 5 · Relier travail et puissance",
+        "stage": "La vitesse au même instant",
+        "hints": [
+          "Convertis la vitesse en m/s. En une heure, on parcourt ici 36 000 m.",
+          "Utilise la projection de la tension sur la direction de la vitesse à cet instant."
+        ]
+      },
+      "numeric": {
+        "value": 500,
+        "unit": "W",
+        "units": {
+          "W": 1,
+          "kW": 1000
+        },
+        "absoluteTolerance": 0.01,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 2,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T26-R",
+          "text": "Un frein exerce 40 N en sens opposé à une vitesse de 3 m/s. Quelle est sa puissance instantanée ?",
+          "response_type": "choice",
+          "options": [
+            "+120 W",
+            "−13,3 W",
+            "−120 W"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Relier travail et puissance",
+          "skill": "Calculer une puissance instantanée en translation",
+          "gap": "استعمال km/h مباشرة أو نسيان زاوية القوة مع السرعة اللحظية.",
+          "recommendation": "حوّل السرعة لـ m/s وأسقط القوة على اتجاه سهم السرعة فنفس اللحظة.",
+          "explanation": "L’angle est 180°. La puissance du frein vaut −40 × 3 = −120 W."
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "text": "Deux phases de durées différentes\nUn dispositif fournit une puissance mécanique constante de +200 W pendant 3 s, puis de −100 W pendant 2 s. Détermine le travail total fourni par ce dispositif et sa puissance moyenne sur les cinq secondes.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Relier travail et puissance",
+      "skill": "Passer d’une puissance par intervalle au travail puis à la moyenne",
+      "image": "",
+      "gap": "حساب المتوسط الحسابي البسيط للاستطاعتين رغم اختلاف المدتين.",
+      "recommendation": "احسب الشغل فكل فترة وجمع الأشغال، ثم قسم على المدة الكلية.",
+      "explanation": "La première phase fournit $200\\times3=+600\\ \\mathrm J$. La seconde fournit $(-100)\\times2=-200\\ \\mathrm J$. Le total est $+400\\ \\mathrm J$. La puissance moyenne vaut $400/(3+2)=+80\\ \\mathrm W$. Chaque phase pèse dans la moyenne selon sa durée.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 5 · Relier travail et puissance",
+        "stage": "Deux phases de durées différentes",
+        "hints": [
+          "Multiplie chaque puissance par sa propre durée.",
+          "Additionne les travaux avec leur signe, puis divise par la durée totale."
+        ],
+        "slots": [
+          {
+            "id": "trav",
+            "label": "Travail total (J)",
+            "options": [],
+            "accepted": [
+              "400"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "pmoy",
+            "label": "Puissance moyenne (W)",
+            "options": [],
+            "accepted": [
+              "80"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "trav",
+          "description": "Travail total (J)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "pmoy",
+          "description": "Puissance moyenne (W)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T27-R",
+          "text": "Un moteur fournit 60 W pendant 1 s, puis 0 W pendant 3 s. Quelle est sa puissance moyenne sur les quatre secondes ?",
+          "response_type": "choice",
+          "options": [
+            "60 W",
+            "30 W",
+            "15 W"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Relier travail et puissance",
+          "skill": "Passer d’une puissance par intervalle au travail puis à la moyenne",
+          "gap": "حساب المتوسط الحسابي البسيط للاستطاعتين رغم اختلاف المدتين.",
+          "recommendation": "احسب الشغل فكل فترة وجمع الأشغال، ثم قسم على المدة الكلية.",
+          "explanation": "Le travail total est 60 × 1 + 0 × 3 = 60 J. Sa moyenne temporelle est 60/4 = 15 W."
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "text": "Le régime d’un moteur\nUn moteur entraîne un arbre à 120 tr/min dans le sens positif avec un couple de +2,0 N·m. Calcule la puissance mécanique transmise à l’arbre, au dixième de watt.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Relier travail et puissance",
+      "skill": "Passer des tours par minute à la puissance de rotation",
+      "image": "",
+      "gap": "استعمال tr/min مكان rad/s فالعلاقة بين العزم والاستطاعة.",
+      "recommendation": "قسم عدد الدورات فالدقيقة على 60 واضرب فـ 2π باش تلقى ω.",
+      "explanation": "Le régime est $120/60=2\\ \\mathrm{tr/s}$, donc $\\omega=2\\times2\\pi=4\\pi\\ \\mathrm{rad/s}$. La puissance vaut $\\mathcal P=M_\\Delta\\omega=2\\times4\\pi=8\\pi\\ \\mathrm W\\simeq+25{,}1\\ \\mathrm W$.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 5 · Relier travail et puissance",
+        "stage": "Le régime d’un moteur",
+        "hints": [
+          "Transforme d’abord les tours par minute en tours par seconde.",
+          "Un tour vaut 2π radians. Utilise ensuite le moment et la vitesse angulaire."
+        ]
+      },
+      "numeric": {
+        "value": 25.132741228718345,
+        "unit": "W",
+        "units": {
+          "W": 1,
+          "kW": 1000
+        },
+        "absoluteTolerance": 0.051,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 2,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T28-R",
+          "text": "Une roue tourne à 60 tr/min dans le sens positif. Un couple de freinage vaut −5 N·m. Quelle est sa puissance ?",
+          "response_type": "choice",
+          "options": [
+            "$+10\\pi\\ \\mathrm W$",
+            "$-300\\ \\mathrm W$",
+            "$-10\\pi\\ \\mathrm W$"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Relier travail et puissance",
+          "skill": "Passer des tours par minute à la puissance de rotation",
+          "gap": "استعمال tr/min مكان rad/s فالعلاقة بين العزم والاستطاعة.",
+          "recommendation": "قسم عدد الدورات فالدقيقة على 60 واضرب فـ 2π باش تلقى ω.",
+          "explanation": "Le régime correspond à 2π rad/s. La puissance de freinage vaut (−5) × 2π = −10π W."
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "text": "Tracer la puissance d’une traction\nUn chariot démarre l’observation à 1 m/s et sa vitesse augmente de 1 m/s chaque seconde, de t = 0 à t = 4 s. Une force horizontale de 10 N garde le sens de sa vitesse. Place deux points du graphe de sa puissance instantanée.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Relier travail et puissance",
+      "skill": "Construire deux points d’un graphe de puissance",
+      "image": "",
+      "gap": "وضع قيم السرعة على محور الاستطاعة، أو تبديل ترتيب إحداثيي النقطة.",
+      "recommendation": "حسب v فاللحظة المطلوبة، من بعد P = Fv، وحط النقطة بالترتيب (t, P).",
+      "explanation": "À 1 s, $v=2\\ \\mathrm{m/s}$, d’où $\\mathcal P=10\\times2=20\\ \\mathrm W$. À 3 s, $v=4\\ \\mathrm{m/s}$ et $\\mathcal P=40\\ \\mathrm W$. On place dans cet ordre $(1,20)$ puis $(3,40)$. La droite des puissances a pour ordonnée initiale 10 W.",
+      "response_type": "plot",
+      "learning": {
+        "group": "Palier 5 · Relier travail et puissance",
+        "stage": "Tracer la puissance d’une traction",
+        "hints": [
+          "Détermine la valeur de la vitesse aux deux instants demandés.",
+          "La force et la vitesse sont parallèles et de même sens. Multiplie la force par chaque vitesse."
+        ],
+        "graph": {
+          "xMin": 0,
+          "xMax": 5,
+          "yMin": 0,
+          "yMax": 50,
+          "xLabel": "t (s)",
+          "yLabel": "P (W)",
+          "curve": [],
+          "targets": [
+            {
+              "x": 1,
+              "y": 20
+            },
+            {
+              "x": 3,
+              "y": 40
+            }
+          ],
+          "instruction": "Axe horizontal t en secondes. Axe vertical P en watts. Place d’abord P₁ à t = 1 s, puis P₂ à t = 3 s.",
+          "xTolerance": 0.11,
+          "yTolerance": 1.1
+        }
+      },
+      "rubric": [
+        {
+          "id": "p1",
+          "description": "Position du point P1",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "p2",
+          "description": "Position du point P2",
+          "points": 1.0,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T29-R",
+          "text": "Une traction constante de 5 N est parallèle à la vitesse. À t = 2 s, la vitesse vaut 6 m/s. Quel point appartient au graphe de puissance (t en s, P en W) ?",
+          "response_type": "choice",
+          "options": [
+            "(6, 30)",
+            "(2, 30)",
+            "(2, 6)"
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Relier travail et puissance",
+          "skill": "Construire deux points d’un graphe de puissance",
+          "gap": "وضع قيم السرعة على محور الاستطاعة، أو تبديل ترتيب إحداثيي النقطة.",
+          "recommendation": "حسب v فاللحظة المطلوبة، من بعد P = Fv، وحط النقطة بالترتيب (t, P).",
+          "explanation": "À l’instant 2 s, la puissance vaut 5 × 6 = 30 W. Le temps se place en abscisse."
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "text": "Du graphe au travail fourni\nSur un trajet de 4 s, la puissance instantanée d’une traction augmente linéairement de 10 W à 50 W. Détermine sa puissance moyenne et le travail fourni pendant cette durée.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Relier travail et puissance",
+      "skill": "Distinguer puissance finale, puissance moyenne et travail",
+      "image": "",
+      "gap": "تعويض الاستطاعة المتوسطة بالقيمة النهائية ملي كتتغير الاستطاعة.",
+      "recommendation": "رسم P(t) وحدّد مساحة الشكل بين المنحنى ومحور الزمن.",
+      "explanation": "Le graphe est un segment de droite. Sa valeur moyenne vaut $(10+50)/2=30\\ \\mathrm W$. L’aire du trapèze donne le travail $W=30\\times4=+120\\ \\mathrm J$. Multiplier seulement la valeur finale 50 W par 4 s supposerait cette puissance constante durant tout le trajet.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 5 · Relier travail et puissance",
+        "stage": "Du graphe au travail fourni",
+        "hints": [
+          "Trace une droite reliant les deux valeurs de puissance. L’aire sous la droite est celle d’un trapèze.",
+          "La moyenne des deux valeurs aux extrémités est valable pour une évolution linéaire dans le temps."
+        ],
+        "slots": [
+          {
+            "id": "pavg",
+            "label": "Puissance moyenne sur les 4 s (W)",
+            "options": [],
+            "accepted": [
+              "30"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "w",
+            "label": "Travail de la traction (J)",
+            "options": [],
+            "accepted": [
+              "120"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "pavg",
+          "description": "Puissance moyenne sur les 4 s (W)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "w",
+          "description": "Travail de la traction (J)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T30-R",
+          "text": "Une puissance passe linéairement de 0 à 60 W en 3 s. Quel travail représente l’aire sous le segment ?",
+          "response_type": "choice",
+          "options": [
+            "90 J",
+            "20 J",
+            "180 J"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Relier travail et puissance",
+          "skill": "Distinguer puissance finale, puissance moyenne et travail",
+          "gap": "تعويض الاستطاعة المتوسطة بالقيمة النهائية ملي كتتغير الاستطاعة.",
+          "recommendation": "رسم P(t) وحدّد مساحة الشكل بين المنحنى ومحور الزمن.",
+          "explanation": "L’aire est celle d’un triangle de base 3 s et de hauteur 60 W. Elle vaut 3 × 60/2 = 90 J."
+        }
+      ]
+    },
+    {
+      "id": "T31",
+      "text": "Palier 6 · Choisir un modèle · Sciences mathématiques\nQuand le travail cumulé atteint-il son maximum ?\nUn mobile progresse dans le sens des x croissants de 0 à 8 m. Le graphe donne la composante tangentielle de la force en fonction de x. Repère d’abord le maximum de la force, puis l’endroit où le travail cumulé depuis x = 0 cesse d’augmenter et commence à diminuer.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Choisir un modèle · Sciences mathématiques",
+      "skill": "Interpréter le signe de la pente du travail cumulé",
+      "image": "",
+      "gap": "الخلط بين قمة القوة وقمة الشغل المتراكم.",
+      "recommendation": "تتبّع إشارة Fx على محور x وحدّد فين كتتحول المساحات من موجبة لسالبة.",
+      "explanation": "La valeur maximale de $F_x$ est 4 N à $x=2\\ \\mathrm m$, d’où $P_1=(2,4)$. Le travail continue de croître tant que $F_x>0$, même lorsque la force commence à diminuer. À $x=4\\ \\mathrm m$, elle s’annule puis devient négative. Le maximum du travail cumulé correspond à $P_2=(4,0)$ sur le graphe de force.",
+      "response_type": "plot",
+      "learning": {
+        "group": "Palier 6 · Choisir un modèle · Sciences mathématiques",
+        "stage": "Quand le travail cumulé atteint-il son maximum ?",
+        "hints": [
+          "Tant que Fₓ est positive, chaque petit déplacement vers la droite ajoute un travail positif.",
+          "Le travail cumulé est maximal au passage de Fₓ du positif au négatif."
+        ],
+        "graph": {
+          "xMin": 0,
+          "xMax": 10,
+          "yMin": -4,
+          "yMax": 6,
+          "xLabel": "x (m)",
+          "yLabel": "Fₓ (N)",
+          "curve": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": -4
+            },
+            {
+              "x": 8,
+              "y": 0
+            }
+          ],
+          "targets": [
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 0
+            }
+          ],
+          "instruction": "Axe horizontal x en mètres. Axe vertical Fₓ en newtons. Place P₁ au sommet positif de la courbe et P₂ sur la courbe au changement de signe qui maximise le travail cumulé.",
+          "xTolerance": 0.2,
+          "yTolerance": 0.2
+        }
+      },
+      "rubric": [
+        {
+          "id": "p1",
+          "description": "Position du point P1",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "p2",
+          "description": "Position du point P2",
+          "points": 1.0,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T31-R",
+          "text": "Un mobile avance vers les x croissants. La force tangentielle passe de −3 N à +2 N en traversant zéro. Comment varie le travail cumulé autour de ce passage ?",
+          "response_type": "choice",
+          "options": [
+            "Il reste constant tout au long du passage.",
+            "Il présente un minimum.",
+            "Il présente un maximum."
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Choisir un modèle · Sciences mathématiques",
+          "skill": "Interpréter le signe de la pente du travail cumulé",
+          "gap": "الخلط بين قمة القوة وقمة الشغل المتراكم.",
+          "recommendation": "تتبّع إشارة Fx على محور x وحدّد فين كتتحول المساحات من موجبة لسالبة.",
+          "explanation": "Avant le zéro, les petits travaux sont négatifs. Après le zéro, ils deviennent positifs. Le travail cumulé passe de la décroissance à la croissance."
+        }
+      ]
+    },
+    {
+      "id": "T32",
+      "text": "Les aires de part et d’autre de l’axe\nLe graphe de Fₓ en fonction de x relie par des segments les points (0, 0), (2, 4), (4, 0), (6, −4) et (8, 0). Les abscisses sont en mètres et les ordonnées en newtons. Calcule les trois travaux demandés pour un mouvement vers les x croissants.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Choisir un modèle · Sciences mathématiques",
+      "skill": "Calculer le travail d’une force variable à partir d’un graphe",
+      "image": "1BAC/physics/figures_travail_2026/force_x.png",
+      "gap": "جمع المساحات المطلقة أو إدخال مجال أكبر من المجال المطلوب.",
+      "recommendation": "قسّم المبيان عند الصفر وعند نهاية المجال، وعطِ لكل مساحة الإشارة الموافقة.",
+      "explanation": "De 0 à 4 m, le triangle positif donne $4\\times4/2=+8\\ \\mathrm J$. De 4 à 8 m, le triangle sous l’axe donne $-4\\times4/2=-8\\ \\mathrm J$. De 4 à 6 m, seule la première moitié du triangle négatif intervient et vaut $-4\\ \\mathrm J$. On trouve donc $W_{0\\to6}=8-4=+4\\ \\mathrm J$.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 6 · Choisir un modèle · Sciences mathématiques",
+        "stage": "Les aires de part et d’autre de l’axe",
+        "hints": [
+          "L’aire d’un triangle vaut base × hauteur / 2.",
+          "Les surfaces sous l’axe des abscisses contribuent négativement. Pour 0 à 6 m, utilise seulement la moitié du triangle négatif."
+        ],
+        "slots": [
+          {
+            "id": "w04",
+            "label": "Travail de 0 à 4 m (J)",
+            "options": [],
+            "accepted": [
+              "8"
+            ],
+            "points": 0.6666666666666666
+          },
+          {
+            "id": "w48",
+            "label": "Travail de 4 à 8 m (J)",
+            "options": [],
+            "accepted": [
+              "-8"
+            ],
+            "points": 0.6666666666666666
+          },
+          {
+            "id": "w06",
+            "label": "Travail de 0 à 6 m (J)",
+            "options": [],
+            "accepted": [
+              "4"
+            ],
+            "points": 0.6666666666666666
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "w04",
+          "description": "Travail de 0 à 4 m (J)",
+          "points": 0.6666666666666666,
+          "automatic": true
+        },
+        {
+          "id": "w48",
+          "description": "Travail de 4 à 8 m (J)",
+          "points": 0.6666666666666666,
+          "automatic": true
+        },
+        {
+          "id": "w06",
+          "description": "Travail de 0 à 6 m (J)",
+          "points": 0.6666666666666666,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T32-R",
+          "text": "Sur 3 m vers la droite, Fₓ varie linéairement de +4 N à −2 N. Quel travail fournit cette force ?",
+          "response_type": "choice",
+          "options": [
+            "−6 J",
+            "+3 J",
+            "+9 J"
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Choisir un modèle · Sciences mathématiques",
+          "skill": "Calculer le travail d’une force variable à partir d’un graphe",
+          "gap": "جمع المساحات المطلقة أو إدخال مجال أكبر من المجال المطلوب.",
+          "recommendation": "قسّم المبيان عند الصفر وعند نهاية المجال، وعطِ لكل مساحة الإشارة الموافقة.",
+          "explanation": "La composante moyenne sur cet intervalle vaut (4 − 2)/2 = 1 N puisque la variation est linéaire. Le travail vaut 1 × 3 = +3 J."
+        }
+      ]
+    },
+    {
+      "id": "T33",
+      "text": "Le pendule entre deux positions\nUne bille de pendule de 0,50 kg passe, du même côté de la verticale, de 60° à 30° de la verticale descendante. Le fil inextensible de 0,80 m reste tendu et le pivot est fixe. Prends g = 10 N/kg. Donne le travail du poids au centième de joule et celui de la tension du fil.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Choisir un modèle · Sciences mathématiques",
+      "skill": "Exprimer le dénivelé à partir d’angles avec la verticale",
+      "image": "1BAC/physics/figures_travail_2026/pendule.png",
+      "gap": "تعويض طول القوس بالارتفاع، أو طرح جيبي التمام فالترتيب المعكوس.",
+      "recommendation": "أسقط كل نصف قطر على الشاقول وحدّد شكون الموضع اللي أسفل قبل ما تحكم على الإشارة.",
+      "explanation": "En choisissant le pivot comme origine des altitudes, $z=-L\\cos\\theta$. La descente vaut $z_A-z_B=L(\\cos30^\\circ-\\cos60^\\circ)$. On trouve $W_P=0{,}50\\times10\\times0{,}80(\\cos30^\\circ-\\cos60^\\circ)\\simeq+1{,}46\\ \\mathrm J$. La tension fournit zéro, car elle reste perpendiculaire au déplacement élémentaire.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 6 · Choisir un modèle · Sciences mathématiques",
+        "stage": "Le pendule entre deux positions",
+        "hints": [
+          "La distance verticale sous le pivot est L cos θ. Compare-la aux deux positions.",
+          "La tension est radiale et la vitesse est tangentielle."
+        ],
+        "slots": [
+          {
+            "id": "wp",
+            "label": "Travail du poids (J), au centième",
+            "options": [],
+            "accepted": [
+              "1,46",
+              "1,464",
+              "1,4641",
+              "1,46410"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "wt",
+            "label": "Travail de la tension (J)",
+            "options": [],
+            "accepted": [
+              "0"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "wp",
+          "description": "Travail du poids (J), au centième",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "wt",
+          "description": "Travail de la tension (J)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T33-R",
+          "text": "Un pendule de longueur 1 m descend de 60° de la verticale jusqu’à sa position la plus basse. De quelle hauteur la bille descend-elle ?",
+          "response_type": "choice",
+          "options": [
+            "1,05 m",
+            "0,87 m",
+            "0,50 m"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Choisir un modèle · Sciences mathématiques",
+          "skill": "Exprimer le dénivelé à partir d’angles avec la verticale",
+          "gap": "تعويض طول القوس بالارتفاع، أو طرح جيبي التمام فالترتيب المعكوس.",
+          "recommendation": "أسقط كل نصف قطر على الشاقول وحدّد شكون الموضع اللي أسفل قبل ما تحكم على الإشارة.",
+          "explanation": "Le dénivelé est L(cos 0° − cos 60°) = 1 × (1 − 0,5) = 0,50 m."
+        }
+      ]
+    },
+    {
+      "id": "T34",
+      "text": "Identifier une force inconnue\nUne même force constante agit lors de deux essais dans un repère orthonormé. Pour un déplacement (3, 4) m, son travail vaut +10 J. Pour (2, −1) m, il vaut +14 J. Détermine ses composantes, puis prévois son travail pour un déplacement (−1, 3) m.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Choisir un modèle · Sciences mathématiques",
+      "skill": "Reconstruire les composantes d’une force à partir de deux travaux",
+      "image": "",
+      "gap": "بناء المعادلتين من نفس الإزاحة أو فقدان إشارة مركبة أثناء الحل.",
+      "recommendation": "كتب سطر لكل تجربة، وحل النظام، ثم جرّب المركبتين فالمعادلتين قبل توقع شغل جديد.",
+      "explanation": "Les mesures donnent $3F_x+4F_y=10$ et $2F_x-F_y=14$. En remplaçant $F_y$ par $2F_x-14$, on trouve $11F_x=66$. Ainsi $F_x=6\\ \\mathrm N$ et $F_y=-2\\ \\mathrm N$. Pour le troisième déplacement, $W=6(-1)+(-2)\\times3=-12\\ \\mathrm J$.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 6 · Choisir un modèle · Sciences mathématiques",
+        "stage": "Identifier une force inconnue",
+        "hints": [
+          "Écris une équation par essai sous la forme W = Fₓ Δx + Fᵧ Δy.",
+          "La seconde équation donne Fᵧ = 2Fₓ − 14. Reporte-la dans la première."
+        ],
+        "slots": [
+          {
+            "id": "fx",
+            "label": "Composante Fₓ (N)",
+            "options": [],
+            "accepted": [
+              "6"
+            ],
+            "points": 0.6666666666666666
+          },
+          {
+            "id": "fy",
+            "label": "Composante Fᵧ (N)",
+            "options": [],
+            "accepted": [
+              "-2"
+            ],
+            "points": 0.6666666666666666
+          },
+          {
+            "id": "w3",
+            "label": "Travail sur le troisième déplacement (J)",
+            "options": [],
+            "accepted": [
+              "-12"
+            ],
+            "points": 0.6666666666666666
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "fx",
+          "description": "Composante Fₓ (N)",
+          "points": 0.6666666666666666,
+          "automatic": true
+        },
+        {
+          "id": "fy",
+          "description": "Composante Fᵧ (N)",
+          "points": 0.6666666666666666,
+          "automatic": true
+        },
+        {
+          "id": "w3",
+          "description": "Travail sur le troisième déplacement (J)",
+          "points": 0.6666666666666666,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T34-R",
+          "text": "Une force constante fournit +12 J sur (4, 0) m et −10 J sur (0, 2) m. Quelles sont ses composantes en newtons ?",
+          "response_type": "choice",
+          "options": [
+            "(−5, 3)",
+            "(3, 5)",
+            "(3, −5)"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Choisir un modèle · Sciences mathématiques",
+          "skill": "Reconstruire les composantes d’une force à partir de deux travaux",
+          "gap": "بناء المعادلتين من نفس الإزاحة أو فقدان إشارة مركبة أثناء الحل.",
+          "recommendation": "كتب سطر لكل تجربة، وحل النظام، ثم جرّب المركبتين فالمعادلتين قبل توقع شغل جديد.",
+          "explanation": "Le premier déplacement isole Fₓ = 12/4 = 3 N. Le second isole Fᵧ = −10/2 = −5 N."
+        }
+      ]
+    },
+    {
+      "id": "T35",
+      "text": "Prolongement · Le ressort traverse sa position de repos\nSur un axe horizontal, la force de rappel d’un ressort idéal vérifie Fₓ = −kx, avec k = 200 N/m et x mesuré depuis la position de repos. Son extrémité passe de xA = −2,0 cm à xB = +6,0 cm. Calcule le travail du ressort. Une aire de trapèze, ou deux triangles signés, suffisent.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Choisir un modèle · Sciences mathématiques",
+      "skill": "Exploiter une loi de force linéaire et ses aires signées",
+      "image": "",
+      "gap": "تطبيق عمل قوة ثابتة باستعمال قوة النابض النهائية، أو نسيان تبدل إشارتها عند موضع الراحة.",
+      "recommendation": "حسب قوة النابض عند الطرفين ورسم المستقيم بينهما، ثم استعمل المساحة الجبرية.",
+      "explanation": "Les forces aux extrémités valent $+4\\ \\mathrm N$ et $-12\\ \\mathrm N$. Sur $\\Delta x=0{,}080\\ \\mathrm m$, le trapèze signé donne $W=[(4-12)/2]\\times0{,}080=-0{,}32\\ \\mathrm J$. On peut vérifier avec $W=\\tfrac12 k(x_A^2-x_B^2)$. La zone de travail résistant est ici la plus grande.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 6 · Choisir un modèle · Sciences mathématiques",
+        "stage": "Prolongement · Le ressort traverse sa position de repos",
+        "hints": [
+          "Convertis les deux positions en mètres et calcule les forces aux extrémités.",
+          "Sur une loi affine en x, le travail est la moyenne des forces aux extrémités multipliée par Δx."
+        ]
+      },
+      "numeric": {
+        "value": -0.32,
+        "unit": "J",
+        "units": {
+          "J": 1,
+          "mJ": 0.001
+        },
+        "absoluteTolerance": 0.0005,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 2,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T35-R",
+          "text": "Un ressort idéal passe de x = −a à x = +a avec Fₓ = −kx et a > 0. Quel est son travail sur cet intervalle ?",
+          "response_type": "choice",
+          "options": [
+            "Un travail strictement négatif.",
+            "Un travail strictement positif.",
+            "0 J"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Choisir un modèle · Sciences mathématiques",
+          "skill": "Exploiter une loi de force linéaire et ses aires signées",
+          "gap": "تطبيق عمل قوة ثابتة باستعمال قوة النابض النهائية، أو نسيان تبدل إشارتها عند موضع الراحة.",
+          "recommendation": "حسب قوة النابض عند الطرفين ورسم المستقيم بينهما، ثم استعمل المساحة الجبرية.",
+          "explanation": "Les deux triangles, de part et d’autre de x = 0, ont la même aire en valeur absolue et des signes opposés."
+        }
+      ]
+    },
+    {
+      "id": "T36",
+      "text": "Un tour fermé, trois forces\nUn patin guidé décrit un tour complet sur un cercle horizontal de rayon 1,20 m. Une force de 3 N garde toujours la même direction et le même sens dans la salle. Un entraînement de 4 N reste tangent dans le sens du parcours. Un frottement de 1,5 N s’oppose partout au glissement. Quel est le travail total de ces trois forces, au dixième de joule ?",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Choisir un modèle · Sciences mathématiques",
+      "skill": "Choisir entre déplacement global et somme de travaux élémentaires",
+      "image": "",
+      "gap": "تعميم انعدام الشغل فالمسار المغلق على أي قوة عندها نفس الشدة.",
+      "recommendation": "فرّق بين قوة متجهتها ثابتة فمرجع القاعة وقوة كتدور مع المماس.",
+      "explanation": "La force fixe fournit zéro car le déplacement global sur le tour est nul. La longueur parcourue est $2\\pi R=2{,}4\\pi\\ \\mathrm m$. L’entraînement fournit $4\\times2{,}4\\pi$ et le frottement $-1{,}5\\times2{,}4\\pi$, en joules. Le total vaut $(4-1{,}5)\\times2{,}4\\pi=6\\pi\\ \\mathrm J\\simeq+18{,}8\\ \\mathrm J$.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 6 · Choisir un modèle · Sciences mathématiques",
+        "stage": "Un tour fermé, trois forces",
+        "hints": [
+          "Pour la force vectoriellement constante, compare les positions de départ et d’arrivée.",
+          "Les deux autres forces tournent avec la tangente. Associe-les à la circonférence parcourue."
+        ]
+      },
+      "numeric": {
+        "value": 18.84955592153876,
+        "unit": "J",
+        "units": {
+          "J": 1,
+          "kJ": 1000
+        },
+        "absoluteTolerance": 0.051,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 2,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T36-R",
+          "text": "Sur un circuit fermé long de 10 m, un frottement tangent de 2 N s’oppose au mouvement. Quel travail fournit-il ?",
+          "response_type": "choice",
+          "options": [
+            "0 J",
+            "+20 J",
+            "−20 J"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Choisir un modèle · Sciences mathématiques",
+          "skill": "Choisir entre déplacement global et somme de travaux élémentaires",
+          "gap": "تعميم انعدام الشغل فالمسار المغلق على أي قوة عندها نفس الشدة.",
+          "recommendation": "فرّق بين قوة متجهتها ثابتة فمرجع القاعة وقوة كتدور مع المماس.",
+          "explanation": "Le frottement travaille le long des 10 m et sa direction suit la piste. Son travail est −2 × 10 = −20 J."
+        }
+      ]
+    },
+    {
+      "id": "T37",
+      "text": "Palier 7 · Problèmes de synthèse · Sciences mathématiques\nTraîneau · Établir le bilan littéral\nUn traîneau de masse m monte de L sur une rampe fixe inclinée de β. Une corde de tension F fait un angle α au-dessus de la rampe. Le contact est maintenu. On donne $N=mg\\cos\\beta-F\\sin\\alpha$ et $f=\\mu N$. On veut écrire $W_{\\rm total}/L=FA-mgB$. Quelles expressions faut-il donner à A et B ?",
+      "options": [
+        "$A=\\cos\\alpha-\\mu\\sin\\alpha$ et $B=\\sin\\beta+\\mu\\cos\\beta$",
+        "$A=\\cos\\alpha$ et $B=\\sin\\beta+\\mu\\cos\\beta$",
+        "$A=\\sin\\alpha+\\mu\\cos\\alpha$ et $B=\\cos\\beta+\\mu\\sin\\beta$",
+        "$A=\\cos\\alpha+\\mu\\sin\\alpha$ et $B=\\sin\\beta+\\mu\\cos\\beta$"
+      ],
+      "correct": 3,
+      "points": 3,
+      "domain": "Problèmes de synthèse · Sciences mathématiques",
+      "skill": "Modéliser un frottement qui dépend de l’angle de traction",
+      "image": "1BAC/physics/figures_travail_2026/traineau.png",
+      "gap": "اعتبار الاحتكاك ثابت رغم تغيّر رد الفعل العمودي عند تغيير زاوية الحبل.",
+      "recommendation": "عوّض N كاملة داخل −μN، وفكّ القوس بالإشارات قبل تجميع الحدود.",
+      "explanation": "Par mètre de montée, la traction fournit $F\\cos\\alpha$, le poids $-mg\\sin\\beta$, la normale zéro et le frottement $-\\mu N$. En remplaçant N, on obtient deux termes en F, $F\\cos\\alpha+\\mu F\\sin\\alpha$, et deux termes en mg, $-mg\\sin\\beta-\\mu mg\\cos\\beta$. Le signe positif du terme $\\mu F\\sin\\alpha$ traduit la diminution du frottement quand la corde soulève en partie le traîneau.",
+      "response_type": "choice",
+      "learning": {
+        "group": "Palier 7 · Problèmes de synthèse · Sciences mathématiques",
+        "stage": "Traîneau · Établir le bilan littéral",
+        "hints": [
+          "Divise d’abord chaque travail par L. La traction apporte F cos α et le frottement apporte −μN.",
+          "Développe −μ(mg cos β − F sin α), puis regroupe les termes en F et en mg."
+        ]
+      },
+      "practice": [
+        {
+          "id": "T37-R",
+          "text": "Sur une surface horizontale, le poids vaut 100 N. Une corde soulève partiellement le traîneau avec une composante verticale de 20 N. Avec μ = 0,25, combien vaut le frottement de glissement ?",
+          "response_type": "choice",
+          "options": [
+            "20 N",
+            "25 N",
+            "30 N"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Problèmes de synthèse · Sciences mathématiques",
+          "skill": "Modéliser un frottement qui dépend de l’angle de traction",
+          "gap": "اعتبار الاحتكاك ثابت رغم تغيّر رد الفعل العمودي عند تغيير زاوية الحبل.",
+          "recommendation": "عوّض N كاملة داخل −μN، وفكّ القوس بالإشارات قبل تجميع الحدود.",
+          "explanation": "La normale vaut 100 − 20 = 80 N. Le frottement a donc pour intensité 0,25 × 80 = 20 N."
+        }
+      ]
+    },
+    {
+      "id": "T38",
+      "text": "Traîneau · Chercher la meilleure inclinaison\nUn traîneau monte une rampe en gardant le contact. Pour une longueur L et une traction F fixées, le terme du travail total qui varie avec l’angle α de la corde au-dessus de la rampe est $FL(\\cos\\alpha+0{,}50\\sin\\alpha)$. Les angles voisins de l’optimum sont réalisables. Pour quel angle entre 0° et 90° ce terme est-il maximal ? Réponds au dixième de degré.",
+      "options": [],
+      "correct": -1,
+      "points": 3,
+      "domain": "Problèmes de synthèse · Sciences mathématiques",
+      "skill": "Optimiser l’angle de traction",
+      "image": "1BAC/physics/figures_travail_2026/traineau.png",
+      "gap": "اختيار 0° دائماً كأحسن زاوية وإهمال تأثير ميل الحبل على الاحتكاك.",
+      "recommendation": "مثّل cos α + μ sin α بجداء سلمي مع متجهة وحدوية وابحث عن حالة التوازي بنفس المنحى.",
+      "explanation": "Le vecteur $(\\cos\\alpha,\\sin\\alpha)$ est unitaire. Son produit scalaire avec $(1,0{,}50)$ est au plus $\\sqrt{1+0{,}50^2}$. Cette borne est atteinte quand les vecteurs sont orientés dans le même sens, soit $\\tan\\alpha=0{,}50$. On obtient $\\alpha\\simeq26{,}6^\\circ$. Au-delà de cet angle, la perte de traction parallèle l’emporte sur le gain dû à la réduction du frottement.",
+      "response_type": "numeric",
+      "learning": {
+        "group": "Palier 7 · Problèmes de synthèse · Sciences mathématiques",
+        "stage": "Traîneau · Chercher la meilleure inclinaison",
+        "hints": [
+          "La quantité à maximiser est le produit scalaire de (cos α, sin α) par (1, 0,50).",
+          "Le premier vecteur est unitaire. Le produit scalaire est maximal quand les deux vecteurs ont la même direction et le même sens."
+        ]
+      },
+      "numeric": {
+        "value": 26.56505117707799,
+        "unit": "°",
+        "units": {
+          "°": 1
+        },
+        "absoluteTolerance": 0.051,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "val",
+          "description": "Résultat signé et unité compatible",
+          "points": 3,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T38-R",
+          "text": "Pour μ = 1, le terme angulaire est cos α + sin α. À quel angle atteint-il son maximum sur [0°, 90°] ?",
+          "response_type": "choice",
+          "options": [
+            "45°",
+            "0°",
+            "90°"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Problèmes de synthèse · Sciences mathématiques",
+          "skill": "Optimiser l’angle de traction",
+          "gap": "اختيار 0° دائماً كأحسن زاوية وإهمال تأثير ميل الحبل على الاحتكاك.",
+          "recommendation": "مثّل cos α + μ sin α بجداء سلمي مع متجهة وحدوية وابحث عن حالة التوازي بنفس المنحى.",
+          "explanation": "Le vecteur (1, 1) fait 45° avec le premier axe. À cet angle, le produit scalaire avec un vecteur unitaire atteint √2."
+        }
+      ]
+    },
+    {
+      "id": "T39",
+      "text": "Traîneau · Vérifier que la solution est réalisable\nUn traîneau de 10 kg monte à vitesse constante sur une pente de 30°. On peut choisir l’angle α de la corde au-dessus de la rampe. On donne $g=10\\ \\mathrm{N/kg}$ et $\\mu=0{,}50$. L’intensité de la réaction normale vérifie $N=mg\\cos30^\\circ-F\\sin\\alpha$ et le frottement vaut $f=\\mu N$. Calcule la traction minimale et la réaction normale correspondante, au dixième de newton.",
+      "options": [],
+      "correct": -1,
+      "points": 3,
+      "domain": "Problèmes de synthèse · Sciences mathématiques",
+      "skill": "Calculer la traction minimale puis contrôler le contact",
+      "image": "1BAC/physics/figures_travail_2026/traineau.png",
+      "gap": "إيجاد قوة دنيا دون التحقق من أن الجسم ما زال ملامساً للسطح.",
+      "recommendation": "من بعد إيجاد أصغر شد، رجّع الزاوية والشد فالعلاقة ديال N وتحقق من إشارتها.",
+      "explanation": "L’équilibre tangent donne $F(\\cos\\alpha+0{,}50\\sin\\alpha)=mg(\\sin30^\\circ+0{,}50\\cos30^\\circ)$. Le membre de droite vaut environ 93,30 N. Le facteur de F atteint $\\sqrt{1{,}25}$ pour $\\tan\\alpha=0{,}50$. On obtient $F_{\\min}\\simeq83{,}451\\ \\mathrm N$. Avec les valeurs non arrondies, $N=100\\cos30^\\circ-F_{\\min}\\sin\\alpha\\simeq49{,}282\\ \\mathrm N$. Les réponses au dixième sont 83,5 N et 49,3 N. Le contact est compatible avec $N>0$.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 7 · Problèmes de synthèse · Sciences mathématiques",
+        "stage": "Traîneau · Vérifier que la solution est réalisable",
+        "hints": [
+          "En montée rectiligne uniforme, le bilan tangent est nul. Isole F en gardant ensemble cos α et 0,50 sin α.",
+          "Le maximum de cos α + 0,50 sin α vaut √1,25. À cet optimum, tan α = 0,50. Utilise ensuite cet angle pour calculer N."
+        ],
+        "slots": [
+          {
+            "id": "fmin",
+            "label": "Traction minimale (N), au dixième",
+            "options": [],
+            "accepted": [
+              "83,5",
+              "83,45",
+              "83,451",
+              "83,4512"
+            ],
+            "points": 1.5
+          },
+          {
+            "id": "normal",
+            "label": "Réaction normale (N), au dixième",
+            "options": [],
+            "accepted": [
+              "49,3",
+              "49,28",
+              "49,282",
+              "49,2820",
+              "49,28203"
+            ],
+            "points": 1.5
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "fmin",
+          "description": "Traction minimale (N), au dixième",
+          "points": 1.5,
+          "automatic": true
+        },
+        {
+          "id": "normal",
+          "description": "Réaction normale (N), au dixième",
+          "points": 1.5,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T39-R",
+          "text": "Un calcul fondé sur le contact d’un traîneau avec une rampe donne une réaction normale de −5 N. Que faut-il conclure si la rampe peut seulement pousser le traîneau ?",
+          "response_type": "choice",
+          "options": [
+            "Il suffit de remplacer −5 par +5 N.",
+            "L’hypothèse de contact doit être revue.",
+            "La rampe attire le traîneau avec 5 N."
+          ],
+          "correct": 1,
+          "points": 1,
+          "domain": "Problèmes de synthèse · Sciences mathématiques",
+          "skill": "Calculer la traction minimale puis contrôler le contact",
+          "gap": "إيجاد قوة دنيا دون التحقق من أن الجسم ما زال ملامساً للسطح.",
+          "recommendation": "من بعد إيجاد أصغر شد، رجّع الزاوية والشد فالعلاقة ديال N وتحقق من إشارتها.",
+          "explanation": "Un contact unilatéral peut pousser avec N ≥ 0. Une valeur calculée négative signale que le mouvement supposé en contact ne convient pas."
+        }
+      ]
+    },
+    {
+      "id": "T40",
+      "text": "Treuil · Du câble à l’arbre moteur\nUn treuil soulève verticalement à vitesse constante une masse de 15 kg avec un câble léger, sans glissement, enroulé sur un tambour de rayon 0,20 m. Le sens de la montée est positif. Un couple de frottement de valeur absolue 2,0 N·m freine le tambour. Avec g = 10 N/kg, détermine la tension, le moment du câble sur le tambour et le moment moteur nécessaire.",
+      "options": [],
+      "correct": -1,
+      "points": 3,
+      "domain": "Problèmes de synthèse · Sciences mathématiques",
+      "skill": "Relier le bilan de la charge au bilan des moments du tambour",
+      "image": "1BAC/physics/figures_travail_2026/treuil.png",
+      "gap": "الخلط بين القوة ديال الحبل على الحمولة والقوة ديالو على الطبل أو إهمال عزم الاحتكاك.",
+      "recommendation": "عزل الحمولة بوحدها من بعد الطبل بوحدو، وكتب لكل جسم الحصيلة المناسبة.",
+      "explanation": "Pour la charge en montée uniforme, $T=mg=150\\ \\mathrm N$. Sur le tambour, le câble exerce un moment opposé à la rotation, $M_T=-TR=-30\\ \\mathrm{N\\,m}$. Le frottement vaut $-2\\ \\mathrm{N\\,m}$. L’équilibre des moments donne $M_m-30-2=0$, donc $M_m=+32\\ \\mathrm{N\\,m}$.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 7 · Problèmes de synthèse · Sciences mathématiques",
+        "stage": "Treuil · Du câble à l’arbre moteur",
+        "hints": [
+          "Isole d’abord la charge, puis le tambour. La tension tire la charge vers le haut et le câble tire le tambour vers le bas au point de contact.",
+          "À vitesse angulaire constante, la somme des moments sur le tambour est nulle."
+        ],
+        "slots": [
+          {
+            "id": "t",
+            "label": "Tension du câble (N)",
+            "options": [],
+            "accepted": [
+              "150"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "mc",
+            "label": "Moment du câble sur le tambour (N·m)",
+            "options": [],
+            "accepted": [
+              "-30"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "mm",
+            "label": "Moment moteur (N·m)",
+            "options": [],
+            "accepted": [
+              "32"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "t",
+          "description": "Tension du câble (N)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "mc",
+          "description": "Moment du câble sur le tambour (N·m)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "mm",
+          "description": "Moment moteur (N·m)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T40-R",
+          "text": "Un câble tendu à 100 N s’enroule tangentiellement sur un tambour de rayon 0,10 m. Quel est le module du moment exercé par le câble ?",
+          "response_type": "choice",
+          "options": [
+            "100 N·m",
+            "1 000 N·m",
+            "10 N·m"
+          ],
+          "correct": 2,
+          "points": 1,
+          "domain": "Problèmes de synthèse · Sciences mathématiques",
+          "skill": "Relier le bilan de la charge au bilan des moments du tambour",
+          "gap": "الخلط بين القوة ديال الحبل على الحمولة والقوة ديالو على الطبل أو إهمال عزم الاحتكاك.",
+          "recommendation": "عزل الحمولة بوحدها من بعد الطبل بوحدو، وكتب لكل جسم الحصيلة المناسبة.",
+          "explanation": "La distance de l’axe à la droite d’action du câble est le rayon. Le moment a pour module TR = 100 × 0,10 = 10 N·m."
+        }
+      ]
+    },
+    {
+      "id": "T41",
+      "text": "Treuil · Une puissance disponible limitée\nUn tambour de rayon 0,20 m lève une charge de 15 kg en régime uniforme. La puissance mécanique disponible sur son arbre est de 80 W. Un frottement de 2,0 N·m s’oppose à la rotation. Le câble léger s’enroule sans glisser et g = 10 N/kg. À pleine puissance, calcule la vitesse verticale et le rendement entre l’arbre et la charge, en pourcentage.",
+      "options": [],
+      "correct": -1,
+      "points": 3,
+      "domain": "Problèmes de synthèse · Sciences mathématiques",
+      "skill": "Relier puissance sur l’arbre, vitesse du câble et rendement",
+      "image": "1BAC/physics/figures_travail_2026/treuil.png",
+      "gap": "المساواة بين الاستطاعة المفيدة والاستطاعة المتاحة رغم وجود ضياع بالاحتكاك.",
+      "recommendation": "حسب P المفيدة على الحمولة، وقارنها مع P على العمود. الفرق بينهما خاصو يوافق استطاعة الضياع.",
+      "explanation": "En régime uniforme, $M_m=mgR+2=32\\ \\mathrm{N\\,m}$. À 80 W, $\\omega=80/32=2{,}5\\ \\mathrm{rad/s}$ puis $v=0{,}20\\times2{,}5=0{,}50\\ \\mathrm{m/s}$. La charge reçoit $mgv=75\\ \\mathrm W$ tandis que le frottement dissipe $2\\times2{,}5=5\\ \\mathrm W$. Le rendement est $100\\times75/80=93{,}75\\,\\%$.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 7 · Problèmes de synthèse · Sciences mathématiques",
+        "stage": "Treuil · Une puissance disponible limitée",
+        "hints": [
+          "Sans glissement, v = Rω. La puissance de l’arbre doit à la fois élever la charge et vaincre le couple de frottement.",
+          "Le rendement demandé est la puissance utile mgv divisée par la puissance mécanique sur l’arbre."
+        ],
+        "slots": [
+          {
+            "id": "v",
+            "label": "Vitesse verticale de la charge (m/s)",
+            "options": [],
+            "accepted": [
+              "0,50"
+            ],
+            "points": 1.5
+          },
+          {
+            "id": "eta",
+            "label": "Rendement en pourcentage (ex. 85 pour 85 %)",
+            "options": [],
+            "accepted": [
+              "93,75"
+            ],
+            "points": 1.5
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "v",
+          "description": "Vitesse verticale de la charge (m/s)",
+          "points": 1.5,
+          "automatic": true
+        },
+        {
+          "id": "eta",
+          "description": "Rendement en pourcentage (ex. 85 pour 85 %)",
+          "points": 1.5,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T41-R",
+          "text": "Pour un treuil, le moteur transmet 120 W au tambour et la charge reçoit 90 W en régime uniforme. Quel est le rendement entre l’arbre et la charge ?",
+          "response_type": "choice",
+          "options": [
+            "75 %",
+            "133 %",
+            "30 %"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Problèmes de synthèse · Sciences mathématiques",
+          "skill": "Relier puissance sur l’arbre, vitesse du câble et rendement",
+          "gap": "المساواة بين الاستطاعة المفيدة والاستطاعة المتاحة رغم وجود ضياع بالاحتكاك.",
+          "recommendation": "حسب P المفيدة على الحمولة، وقارنها مع P على العمود. الفرق بينهما خاصو يوافق استطاعة الضياع.",
+          "explanation": "Le rapport utile/entrée vaut 90/120 = 0,75, soit 75 %. Les 30 W restants sont dissipés."
+        }
+      ]
+    },
+    {
+      "id": "T42",
+      "text": "Treuil · Une montée suivie d’une descente\nUn treuil élève une charge de 15 kg de 3,0 m puis la redescend à son altitude de départ. Le tambour a un rayon de 0,20 m. Le câble léger ne glisse pas. Sur chaque trajet uniforme, un couple de frottement de 2,0 N·m s’oppose au mouvement. Le moteur peut aussi freiner la descente. Prends g = 10 N/kg et néglige les phases de démarrage et d’inversion. Sur ton brouillon, écris un bilan pour chaque sens de marche. Déduis les travaux signés du moteur sur le tambour.",
+      "options": [],
+      "correct": -1,
+      "points": 3,
+      "domain": "Problèmes de synthèse · Sciences mathématiques",
+      "skill": "Établir un bilan signé sur un cycle et vérifier les pertes",
+      "image": "1BAC/physics/figures_travail_2026/treuil.png",
+      "gap": "اعتبار شغل الاحتكاك كيبدّل الإشارة فالرجوع، أو اعتبار أن الحصيلة ديال المحرك منعدمة فالمسار المغلق.",
+      "recommendation": "دير سطر للصعود وسطر للنزول. الوزن كيبدّل الإشارة والاحتكاك كيقاوم الحركة فالجوج.",
+      "explanation": "Chaque trajet correspond à $|\\Delta\\theta|=3/0{,}20=15\\ \\mathrm{rad}$. Le frottement fournit $-2\\times15=-30\\ \\mathrm J$ sur chaque branche. À la montée, le poids fournit $-450\\ \\mathrm J$, donc le moteur fournit $+480\\ \\mathrm J$. À la descente, le poids fournit $+450\\ \\mathrm J$ et le moteur $-420\\ \\mathrm J$. Sur le cycle, $480-420=+60\\ \\mathrm J$ compensent exactement les deux pertes par frottement.",
+      "response_type": "slots",
+      "learning": {
+        "group": "Palier 7 · Problèmes de synthèse · Sciences mathématiques",
+        "stage": "Treuil · Une montée suivie d’une descente",
+        "hints": [
+          "Pour chaque branche, |Δθ| = h/R. Le travail du frottement est négatif à la montée comme à la descente.",
+          "Isole l’ensemble tambour–câble–charge. En régime uniforme, moteur, poids et frottement ont des travaux dont la somme est nulle."
+        ],
+        "slots": [
+          {
+            "id": "montee",
+            "label": "Travail du moteur à la montée (J)",
+            "options": [],
+            "accepted": [
+              "480"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "descente",
+            "label": "Travail du moteur à la descente (J)",
+            "options": [],
+            "accepted": [
+              "-420"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "cycle",
+            "label": "Travail du moteur sur le cycle (J)",
+            "options": [],
+            "accepted": [
+              "60"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "montee",
+          "description": "Travail du moteur à la montée (J)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "descente",
+          "description": "Travail du moteur à la descente (J)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "cycle",
+          "description": "Travail du moteur sur le cycle (J)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ],
+      "practice": [
+        {
+          "id": "T42-R",
+          "text": "Un treuil ramène une charge à son altitude initiale. Sur l’aller-retour uniforme, les frottements fournissent −24 J et il n’y a pas d’autre perte. Quel est le travail total du moteur ?",
+          "response_type": "choice",
+          "options": [
+            "+24 J",
+            "−24 J",
+            "0 J"
+          ],
+          "correct": 0,
+          "points": 1,
+          "domain": "Problèmes de synthèse · Sciences mathématiques",
+          "skill": "Établir un bilan signé sur un cycle et vérifier les pertes",
+          "gap": "اعتبار شغل الاحتكاك كيبدّل الإشارة فالرجوع، أو اعتبار أن الحصيلة ديال المحرك منعدمة فالمسار المغلق.",
+          "recommendation": "دير سطر للصعود وسطر للنزول. الوزن كيبدّل الإشارة والاحتكاك كيقاوم الحركة فالجوج.",
+          "explanation": "Le poids fournit zéro sur le cycle. À énergie cinétique finale identique, le moteur doit compenser les 24 J dissipés."
+        }
+      ]
+    }
+  ]
+}
