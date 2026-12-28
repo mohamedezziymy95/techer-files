@@ -1,6 +1,17 @@
 {
-  "generated": "2026-11-21",
+  "generated": "2026-12-28",
   "tests": [
+        {
+  "id": "2BACPC_SOUTIEN_ELECTRICITE_2H_2026",
+  "title": "Soutien en électricité · Dipôles RC, RL et oscillateur RLC",
+  "subject": "الفيزياء والكيمياء",
+  "level": "2BACPC",
+  "type": "practice",
+  "type_label": "حصة دعم • تشخيص وورشات وبطاقة خروج",
+  "duration": 120,
+  "path": "2BACPC/physics/2BACPC_SOUTIEN_ELECTRICITE_2H_2026.json",
+  "questions_count": 24
+},
     {
   "id": "2BACPC_SOUTIEN_ACIDE_BASE_2H_2026",
   "title": "Soutien en chimie · Couples acide/base, demi-équations et équations-bilans",
