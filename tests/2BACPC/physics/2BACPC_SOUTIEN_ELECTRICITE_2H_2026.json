@@ -1,0 +1,834 @@
+{
+  "id": "2BACPC_SOUTIEN_ELECTRICITE_2H_2026",
+  "title": "Soutien en électricité · Dipôles RC, RL et oscillateur RLC",
+  "subject": "الفيزياء والكيمياء",
+  "level": "2BACPC",
+  "type": "practice",
+  "type_label": "حصة دعم • تشخيص وورشات وبطاقة خروج",
+  "duration": 120,
+  "version": "1.0",
+  "schema_version": 3,
+  "questions": [
+    {
+      "id": "I1",
+      "text": "Diagnostic individuel · 10 min pour quatre questions. Un condensateur de capacité C = 10 μF est soumis à une tension U = 6 V. Détermine sa charge q (en μC) et l’énergie électrostatique E_e stockée (en μJ).",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Diagnostic initial",
+      "skill": "C1 · Relier q, C, u et E_e",
+      "image": "",
+      "gap": "صعوبة في تطبيق علاقتي الشحنة q = C·u والطاقة المخزنة في المكثف.",
+      "recommendation": "استعمل وحدات متوافقة: ملي تكون C بـ μF و u بـ V، كتخرج q بـ μC والطاقة بـ μJ.",
+      "explanation": "q = C × U = 10 × 6 = 60 μC. E_e = (1/2) × C × U² = 0,5 × 10 × 36 = 180 μJ.",
+      "learning": {
+        "group": "Diagnostic initial",
+        "stage": "Diagnostic 1 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "q",
+            "label": "Charge q (μC)",
+            "options": [],
+            "accepted": [
+              "60"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "ee",
+            "label": "Énergie E_e (μJ)",
+            "options": [],
+            "accepted": [
+              "180"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "q",
+          "description": "Charge q (μC)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "ee",
+          "description": "Énergie E_e (μJ)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "text": "Un dipôle RC a une résistance R = 2 kΩ et une capacité C = 50 μF. Calcule la constante de temps τ (en ms) et choisis son unité dans le système international (SI).",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Diagnostic initial",
+      "skill": "C2 · Constante de temps RC",
+      "image": "",
+      "gap": "صعوبة في حساب ثابتة الزمن τ أو نسيان تحويل الوحدات (kΩ و μF).",
+      "recommendation": "حول R إلى Ω (ضرب في 10³) و C إلى F (ضرب في 10⁻⁶) قبل الحساب.",
+      "explanation": "τ = R × C = (2 × 10³) × (50 × 10⁻⁶) = 0,1 s = 100 ms. L’unité SI de τ est la seconde (s).",
+      "learning": {
+        "group": "Diagnostic initial",
+        "stage": "Diagnostic 2 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "tau",
+            "label": "Constante de temps τ (ms)",
+            "options": [],
+            "accepted": [
+              "100"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "unit",
+            "label": "Unité SI de τ",
+            "options": [
+              "s",
+              "Ω",
+              "F",
+              "Hz"
+            ],
+            "accepted": [
+              "s"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "tau",
+          "description": "Constante de temps τ (ms)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "unit",
+          "description": "Unité SI de τ",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "text": "En régime permanent, une bobine (L = 0,5 H ; r = 10 Ω) est parcourue par un courant constant I = 0,4 A. Calcule la tension u_b à ses bornes et l’énergie magnétique E_m emmagasinée.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Diagnostic initial",
+      "skill": "C3 · Comportement d’une bobine en régime permanent",
+      "image": "",
+      "gap": "خلط بين دور الوشيعة في النظام الانتقالي ودورها في النظام الدائم.",
+      "recommendation": "في النظام الدائم، شدة التيار ثابتة، إذن di/dt = 0 وكتولي u_b = r·I.",
+      "explanation": "En régime permanent, di/dt = 0, donc u_b = r × I = 10 × 0,4 = 4 V. L’énergie vaut E_m = (1/2) × L × I² = 0,5 × 0,5 × 0,16 = 0,04 J.",
+      "learning": {
+        "group": "Diagnostic initial",
+        "stage": "Diagnostic 3 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "ub",
+            "label": "Tension u_b (V)",
+            "options": [],
+            "accepted": [
+              "4"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "em",
+            "label": "Énergie magnétique E_m (J)",
+            "options": [],
+            "accepted": [
+              "0,04",
+              "0.04"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "ub",
+          "description": "Tension u_b (V)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "em",
+          "description": "Énergie magnétique E_m (J)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "text": "Dans un circuit LC idéal (résistance totale nulle), quelle est l’évolution de l’énergie totale E_T au cours des oscillations ? Après ces quatre réponses, consacre 10 min à la mise en commun avec l’enseignant.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Diagnostic initial",
+      "skill": "C4 · Conservation de l’énergie dans RLC",
+      "image": "",
+      "gap": "صعوبة في التمييز بين انحفاظ الطاقة في دارة مثالية LC وتبددها بفعل جول في دارة RLC.",
+      "recommendation": "شوف واش كاينة مقاومة فالدّارة: إلا ما كانتش (R_T = 0)، الطاقة الكلية كتبقى ثابتة.",
+      "explanation": "En absence de résistance (circuit LC idéal), il n’y a pas de dissipation par effet Joule : l’énergie totale se conserve et reste constante.",
+      "learning": {
+        "group": "Diagnostic initial",
+        "stage": "Diagnostic 4 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "nature",
+            "label": "L’énergie totale E_T…",
+            "options": [
+              "reste constante",
+              "diminue par effet Joule"
+            ],
+            "accepted": [
+              "reste constante"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "regime",
+            "label": "Régime des oscillations",
+            "options": [
+              "périodique",
+              "pseudo-périodique",
+              "apériodique"
+            ],
+            "accepted": [
+              "périodique"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "nature",
+          "description": "L’énergie totale E_T…",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "regime",
+          "description": "Régime des oscillations",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "text": "Atelier A · 20 min en binôme. Deux condensateurs de capacités C₁ = 4 μF et C₂ = 6 μF sont montés en parallèle (dérivation), puis en série. Calcule la capacité équivalente dans chaque cas.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier A · Condensateur et dipôle RC",
+      "skill": "C1 · Relier q, C, u et E_e",
+      "image": "",
+      "gap": "خلط بين قانوني تجميع المكثفات على التوازي وعلى التوالي.",
+      "recommendation": "على التوازي كنجمعو السعات مباشرة، وعلى التوالي كنجمعو المقلوب ديالهم.",
+      "explanation": "En parallèle : C_eq = C₁ + C₂ = 4 + 6 = 10 μF. En série : 1/C_eq = 1/4 + 1/6 = 5/12, donc C_eq = 12/5 = 2,4 μF.",
+      "learning": {
+        "group": "Atelier A · Condensateur et dipôle RC",
+        "stage": "Association de condensateurs",
+        "hints": [
+          "En dérivation, les capacités s’additionnent.",
+          "En série, ce sont les inverses qui s’additionnent."
+        ],
+        "slots": [
+          {
+            "id": "par",
+            "label": "C_eq en parallèle (μF)",
+            "options": [],
+            "accepted": [
+              "10"
+            ],
+            "points": 0.5
+          },
+          {
+            "id": "ser",
+            "label": "C_eq en série (μF)",
+            "options": [],
+            "accepted": [
+              "2,4",
+              "2.4"
+            ],
+            "points": 0.5
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "par",
+          "description": "C_eq en parallèle (μF)",
+          "points": 0.5,
+          "automatic": true
+        },
+        {
+          "id": "ser",
+          "description": "C_eq en série (μF)",
+          "points": 0.5,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "text": "On charge un condensateur initialement déchargé à travers un conducteur ohmique R à l’aide d’un générateur de tension E. En convention récepteur, quelle est l’équation différentielle vérifiée par u_C ?",
+      "options": [
+        "u_C + RC·(du_C/dt) = E",
+        "u_C − RC·(du_C/dt) = E",
+        "RC·u_C + (du_C/dt) = E",
+        "u_C + RC·(du_C/dt) = 0"
+      ],
+      "correct": 0,
+      "points": 1,
+      "domain": "Atelier A · Condensateur et dipôle RC",
+      "skill": "C2 · Constante de temps RC",
+      "image": "",
+      "gap": "صعوبة في تطبيق قانون إضافية التوترات أو تعويض i = C·du_C/dt.",
+      "recommendation": "ابدا بـ u_R + u_C = E وعوض u_R بـ R·i و i بـ C·(du_C/dt).",
+      "explanation": "D’après la loi d’additivité des tensions : u_R + u_C = E. Or u_R = R·i et i = C·(du_C/dt), d’où u_C + RC·(du_C/dt) = E.",
+      "learning": {
+        "group": "Atelier A · Condensateur et dipôle RC",
+        "stage": "Équation différentielle de charge",
+        "hints": [
+          "Écris d’abord la loi d’additivité des tensions.",
+          "Remplace i par dq/dt = C·(du_C/dt)."
+        ]
+      },
+      "response_type": "choice",
+      "practice": [
+        {
+          "id": "A2-P",
+          "text": "Lors de la décharge du même condensateur dans R (sans générateur), le second membre de l’équation différentielle vaut :",
+          "options": [
+            "E",
+            "−E",
+            "0",
+            "RC"
+          ],
+          "correct": 2,
+          "response_type": "choice",
+          "points": 1,
+          "domain": "Atelier A · Condensateur et dipôle RC",
+          "skill": "C2 · Constante de temps RC",
+          "gap": "صعوبة في تطبيق قانون إضافية التوترات أثناء التفريغ.",
+          "recommendation": "في التفريغ ما كاينش مولد، إذن u_R + u_C = 0.",
+          "explanation": "En absence de générateur, u_R + u_C = 0, soit u_C + RC·(du_C/dt) = 0."
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "text": "Atelier B · 20 min. La courbe représente la tension u_C(t) aux bornes d’un condensateur lors de sa charge avec un générateur de f.é.m. E = 6 V. L’axe horizontal donne t en ms, l’axe vertical u_C en V. Utilise la courbe pour repérer le point à t = τ (où u_C ≈ 0,63·E) et l’asymptote.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier B · Étude graphique du dipôle RC",
+      "skill": "C2 · Constante de temps RC",
+      "image": "",
+      "gap": "صعوبة في التحديد المبياني لثابتة الزمن τ انطلاقاً من منحنى الشحن.",
+      "recommendation": "في الشحن، عند t = τ كتكون u_C كتساوي تقريباً 0,63 × E (يعني 3,78 V هنا).",
+      "explanation": "Pour E = 6 V, u_C(τ) = 0,63 × 6 = 3,78 V. La courbe atteint environ 3,78 V à t = 2 ms, d’où τ = 2 ms. À t = 0, u_C(0) = 0 V.",
+      "learning": {
+        "group": "Atelier B · Étude graphique du dipôle RC",
+        "stage": "Lecture graphique de τ",
+        "hints": [
+          "Place d’abord P₁ à l’instant initial t = 0.",
+          "Calcule 0,63 × 6 ≈ 3,78 V puis repère le point P₂ correspondant sur la courbe."
+        ],
+        "graph": {
+          "xMin": 0,
+          "xMax": 10,
+          "yMin": 0,
+          "yMax": 7,
+          "xLabel": "t (ms)",
+          "yLabel": "u_C (V)",
+          "curve": [
+            { "x": 0.0, "y": 0.0 },
+            { "x": 0.5, "y": 1.327 },
+            { "x": 1.0, "y": 2.361 },
+            { "x": 1.5, "y": 3.166 },
+            { "x": 2.0, "y": 3.793 },
+            { "x": 2.5, "y": 4.281 },
+            { "x": 3.0, "y": 4.661 },
+            { "x": 3.5, "y": 4.957 },
+            { "x": 4.0, "y": 5.188 },
+            { "x": 4.5, "y": 5.368 },
+            { "x": 5.0, "y": 5.507 },
+            { "x": 5.5, "y": 5.617 },
+            { "x": 6.0, "y": 5.701 },
+            { "x": 6.5, "y": 5.768 },
+            { "x": 7.0, "y": 5.819 },
+            { "x": 7.5, "y": 5.859 },
+            { "x": 8.0, "y": 5.890 },
+            { "x": 8.5, "y": 5.914 },
+            { "x": 9.0, "y": 5.933 },
+            { "x": 9.5, "y": 5.948 },
+            { "x": 10.0, "y": 5.960 }
+          ],
+          "targets": [
+            { "x": 0, "y": 0 },
+            { "x": 2, "y": 3.79 }
+          ],
+          "xTolerance": 0.3,
+          "yTolerance": 0.25,
+          "instruction": "Place dans l’ordre P₁ à t = 0, puis P₂ sur la courbe quand u_C = 0,63·E ≈ 3,79 V. L’abscisse de P₂ donne τ."
+        }
+      },
+      "response_type": "plot",
+      "rubric": [
+        {
+          "id": "p1",
+          "description": "Position de l’état initial",
+          "points": 0.5,
+          "automatic": true
+        },
+        {
+          "id": "p2",
+          "description": "Position correspondant à τ",
+          "points": 0.5,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "text": "Pour le circuit de la courbe précédente (τ = 2 ms) avec une résistance R = 100 Ω, détermine la capacité C du condensateur en μF.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier B · Étude graphique du dipôle RC",
+      "skill": "C2 · Constante de temps RC",
+      "image": "",
+      "gap": "صعوبة في استخراج C من τ = R·C مع تحويل الوحدات.",
+      "recommendation": "اكتب C = τ / R، حول τ إلى الثواني (2×10⁻³ s)، ثم حول النتيجة إلى μF.",
+      "explanation": "C = τ / R = (2 × 10⁻³) / 100 = 2 × 10⁻⁵ F = 20 μF.",
+      "learning": {
+        "group": "Atelier B · Étude graphique du dipôle RC",
+        "stage": "Déduire C à partir de τ",
+        "hints": [
+          "Convertis 2 ms en secondes.",
+          "1 F = 10⁶ μF."
+        ]
+      },
+      "response_type": "numeric",
+      "numeric": {
+        "value": 20,
+        "unit": "μF",
+        "units": {
+          "μF": 1,
+          "mF": 1000
+        },
+        "absoluteTolerance": 0.1,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "result",
+          "description": "Résultat exprimé dans l’unité choisie",
+          "points": 1,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "text": "Atelier C · 25 min. Une bobine d’inductance L = 0,2 H et de résistance interne r = 5 Ω est traversée par un courant i(t) tel que à un instant t₁, i = 0,6 A et di/dt = 10 A/s. Calcule la tension u_b aux bornes de la bobine à t₁.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier C · Dipôle RL",
+      "skill": "C3 · Comportement d’une bobine en régime permanent",
+      "image": "",
+      "gap": "نسيان أحد الحدين في العلاقة u_b = r·i + L·(di/dt).",
+      "recommendation": "في اصطلاح مستقبل، اجمع الجهد المقاوم r·i والجهد التحريضي L·(di/dt).",
+      "explanation": "u_b = r·i + L·(di/dt) = (5 × 0,6) + (0,2 × 10) = 3 + 2 = 5 V.",
+      "learning": {
+        "group": "Atelier C · Dipôle RL",
+        "stage": "Tension aux bornes d’une bobine",
+        "hints": [
+          "Calcule d’abord la chute ohmique r·i.",
+          "Ajoute ensuite la tension auto-induite L·(di/dt)."
+        ]
+      },
+      "response_type": "numeric",
+      "numeric": {
+        "value": 5,
+        "unit": "V",
+        "units": {
+          "V": 1
+        },
+        "absoluteTolerance": 0.01,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "result",
+          "description": "Résultat exprimé dans l’unité choisie",
+          "points": 1,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "On réalise l’établissement du courant dans un dipôle RL (R = 45 Ω, r = 5 Ω, L = 0,5 H) alimenté par E = 10 V. Calcule la constante de temps τ (en ms) et l’intensité I₀ en régime permanent (en A).",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier C · Dipôle RL",
+      "skill": "C3 · Comportement d’une bobine en régime permanent",
+      "image": "",
+      "gap": "إهمال المقاومة الداخلية r للوشيعة عند حساب R_T = R + r.",
+      "recommendation": "المقاومة الكلية هي R_T = R + r. إذن τ = L / R_T و I₀ = E / R_T.",
+      "explanation": "R_T = 45 + 5 = 50 Ω. τ = L / R_T = 0,5 / 50 = 0,01 s = 10 ms. I₀ = E / R_T = 10 / 50 = 0,2 A.",
+      "learning": {
+        "group": "Atelier C · Dipôle RL",
+        "stage": "Constante de temps et régime permanent",
+        "hints": [
+          "Additionne R et r pour obtenir la résistance totale.",
+          "τ = L / (R + r)."
+        ],
+        "slots": [
+          {
+            "id": "tau",
+            "label": "Constante de temps τ (ms)",
+            "options": [],
+            "accepted": [
+              "10"
+            ],
+            "points": 0.5
+          },
+          {
+            "id": "i0",
+            "label": "Intensité permanente I₀ (A)",
+            "options": [],
+            "accepted": [
+              "0,2",
+              "0.2"
+            ],
+            "points": 0.5
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "tau",
+          "description": "Constante de temps τ (ms)",
+          "points": 0.5,
+          "automatic": true
+        },
+        {
+          "id": "i0",
+          "description": "Intensité permanente I₀ (A)",
+          "points": 0.5,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "text": "Atelier D · 15 min. Un oscillateur LC idéal est constitué d’un condensateur C = 10 μF et d’une bobine L = 0,4 H. Calcule sa période propre T₀ (en ms). On prend π ≈ 3,14.",
+      "options": [],
+      "correct": -1,
+      "points": 1,
+      "domain": "Atelier D · Oscillations libres RLC",
+      "skill": "C4 · Conservation de l’énergie dans RLC",
+      "image": "",
+      "gap": "خطأ في صيغة الدور الخاص T₀ = 2π√(LC) أو نسيان تحويل C إلى F.",
+      "recommendation": "حول C إلى F (10×10⁻⁶)، احسب الجداء L·C، خذ الجذر المربع، وضرب في 2π.",
+      "explanation": "L·C = 0,4 × 10 × 10⁻⁶ = 4 × 10⁻⁶. √(LC) = 2 × 10⁻³ s. T₀ = 2π × 2 × 10⁻³ ≈ 12,56 × 10⁻³ s = 12,56 ms.",
+      "learning": {
+        "group": "Atelier D · Oscillations libres RLC",
+        "stage": "Période propre d’un circuit LC",
+        "hints": [
+          "Utilise la formule T₀ = 2π√(LC).",
+          "Convertis le résultat de secondes en millisecondes."
+        ]
+      },
+      "response_type": "numeric",
+      "numeric": {
+        "value": 12.56,
+        "unit": "ms",
+        "units": {
+          "ms": 1,
+          "s": 1000
+        },
+        "absoluteTolerance": 0.1,
+        "relativeTolerance": 0
+      },
+      "rubric": [
+        {
+          "id": "result",
+          "description": "Résultat exprimé dans l’unité choisie",
+          "points": 1,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "text": "Dans un circuit RLC série libre, l’amortissement est faible (régime pseudo-périodique). À quoi est due la diminution progressive de l’amplitude des oscillations ?",
+      "options": [
+        "À la perte d’énergie par effet Joule dans la résistance totale R_T.",
+        "À l’augmentation progressive de la capacité C.",
+        "À la diminution de la période propre T₀."
+      ],
+      "correct": 0,
+      "points": 1,
+      "domain": "Atelier D · Oscillations libres RLC",
+      "skill": "C4 · Conservation de l’énergie dans RLC",
+      "image": "",
+      "gap": "صعوبة في التفسير الطاقي لظاهرة الخمود في دارة RLC.",
+      "recommendation": "المقاومة كتحول جزء من الطاقة الكهربائية والمغناطيسية إلى طاقة حرارية (مفعول جول).",
+      "explanation": "La résistance totale R_T dissipe de l’énergie sous forme thermique par effet Joule (dE_T/dt = −R_T·i² < 0), ce qui réduit l’amplitude maximale.",
+      "learning": {
+        "group": "Atelier D · Oscillations libres RLC",
+        "stage": "Origine de l’amortissement",
+        "hints": [
+          "Pense au rôle énergétique de la résistance.",
+          "L’énergie totale diminue car dE_T/dt = −R_T·i²."
+        ]
+      },
+      "response_type": "choice"
+    },
+    {
+      "id": "S1",
+      "text": "Ticket de sortie · 15 min en individuel, calculatrice autorisée. Un condensateur C = 20 μF est chargé sous E = 10 V. Calcule sa charge q (en μC) et son énergie E_e (en mJ).",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Ticket de sortie",
+      "skill": "C1 · Relier q, C, u et E_e",
+      "image": "",
+      "gap": "صعوبة في تطبيق علاقتي الشحنة والطاقة مع التحويل إلى mJ.",
+      "recommendation": "احسب الطاقة بـ μJ أولاً، ثم قسم على 1000 باش تلقاها بـ mJ.",
+      "explanation": "q = 20 × 10 = 200 μC. E_e = 0,5 × 20 × 100 = 1000 μJ = 1 mJ.",
+      "learning": {
+        "group": "Ticket de sortie",
+        "stage": "Ticket de sortie 1 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "q",
+            "label": "Charge q (μC)",
+            "options": [],
+            "accepted": [
+              "200"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "ee",
+            "label": "Énergie E_e (mJ)",
+            "options": [],
+            "accepted": [
+              "1",
+              "1,0",
+              "1.0"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "q",
+          "description": "Charge q (μC)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "ee",
+          "description": "Énergie E_e (mJ)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "text": "Un dipôle RC a une constante de temps τ = 50 ms. On considère que la charge est pratiquement terminée (à 99 %) au bout d’une durée Δt = 5τ. Calcule Δt en secondes.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Ticket de sortie",
+      "skill": "C2 · Constante de temps RC",
+      "image": "",
+      "gap": "صعوبة في استغلال مدلول 5τ وتحويل الزمن من ms إلى s.",
+      "recommendation": "اضرب 50 فـ 5، ثم قسم على 1000 باش تحول للثانية.",
+      "explanation": "Δt = 5 × 50 = 250 ms = 0,25 s.",
+      "learning": {
+        "group": "Ticket de sortie",
+        "stage": "Ticket de sortie 2 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "dt_ms",
+            "label": "Durée 5τ (ms)",
+            "options": [],
+            "accepted": [
+              "250"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "dt_s",
+            "label": "Durée 5τ (s)",
+            "options": [],
+            "accepted": [
+              "0,25",
+              "0.25"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "dt_ms",
+          "description": "Durée 5τ (ms)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "dt_s",
+          "description": "Durée 5τ (s)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "text": "Une bobine (L = 0,8 H ; r = 4 Ω) est traversée par un courant permanent I = 0,5 A. Calcule son énergie magnétique E_m (en J) et la tension u_b (en V) à ses bornes.",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Ticket de sortie",
+      "skill": "C3 · Comportement d’une bobine en régime permanent",
+      "image": "",
+      "gap": "خلط بين عبارتي الطاقة المغناطيسية والتوتر في النظام الدائم.",
+      "recommendation": "E_m = 1/2·L·I² و u_b = r·I (لأن di/dt = 0).",
+      "explanation": "E_m = 0,5 × 0,8 × 0,25 = 0,1 J. u_b = 4 × 0,5 = 2 V.",
+      "learning": {
+        "group": "Ticket de sortie",
+        "stage": "Ticket de sortie 3 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "em",
+            "label": "Énergie magnétique E_m (J)",
+            "options": [],
+            "accepted": [
+              "0,1",
+              "0.1"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "ub",
+            "label": "Tension u_b (V)",
+            "options": [],
+            "accepted": [
+              "2"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "em",
+          "description": "Énergie magnétique E_m (J)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "ub",
+          "description": "Tension u_b (V)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "text": "Dans un circuit LC idéal, l’énergie totale vaut E_T = 2 mJ. Lorsque la tension u_C s’annule, que valent l’énergie électrostatique E_e et l’énergie magnétique E_m ?",
+      "options": [],
+      "correct": -1,
+      "points": 2,
+      "domain": "Ticket de sortie",
+      "skill": "C4 · Conservation de l’énergie dans RLC",
+      "image": "",
+      "gap": "صعوبة في تتبع التبادل الطاقي بين المكثف والوشيعة.",
+      "recommendation": "E_T = E_e + E_m ثابتة. ملي كتنعدم E_e، كتولي E_m قصوى وكتساوي E_T.",
+      "explanation": "Quand u_C = 0, E_e = 0 mJ. Par conservation de l’énergie, toute l’énergie est transférée à la bobine : E_m = E_T = 2 mJ.",
+      "learning": {
+        "group": "Ticket de sortie",
+        "stage": "Ticket de sortie 4 sur 4",
+        "hints": [],
+        "slots": [
+          {
+            "id": "ee",
+            "label": "E_e (mJ)",
+            "options": [],
+            "accepted": [
+              "0"
+            ],
+            "points": 1.0
+          },
+          {
+            "id": "em",
+            "label": "E_m (mJ)",
+            "options": [],
+            "accepted": [
+              "2"
+            ],
+            "points": 1.0
+          }
+        ]
+      },
+      "response_type": "slots",
+      "rubric": [
+        {
+          "id": "ee",
+          "description": "E_e (mJ)",
+          "points": 1.0,
+          "automatic": true
+        },
+        {
+          "id": "em",
+          "description": "E_m (mJ)",
+          "points": 1.0,
+          "automatic": true
+        }
+      ]
+    }
+  ]
+}
